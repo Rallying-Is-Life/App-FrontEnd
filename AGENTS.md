@@ -22,11 +22,11 @@
 ## Critical Architecture Constraints
 
 1. **Never add direct Table Storage access** — App-FrontEnd consumes App-API only.
-2. **App-API base URL configuration is inconsistent** — Multiple reading patterns with hardcoded dev fallbacks. See ROADMAP R-07 (P0 unconditional).
+2. **App-API base URL configuration standardized** — Single canonical `ApiBaseUrl` key with fail-fast validation. ✅ **R-07 COMPLETED**
 3. **Security headers middleware defined but not registered** — Must verify edge headers first (Q11). See ROADMAP R-05/R-06.
 4. **Error handling inconsistent** — Some pages throw 500, others swallow exceptions silently. See ROADMAP R-14.
 5. **Per-request `HttpClient` creation** — No centralized client with timeout/retry. See ROADMAP R-15.
-4. **External URLs rendered without validation** — `LogoUrl`, `Website`, `FlagUrl` used as `href`/`src` without scheme/host allowlist. See ROADMAP R-16.
+6. **External URLs rendered without validation** — `LogoUrl`, `Website`, `FlagUrl` used as `href`/`src` without scheme/host allowlist. See ROADMAP R-16.
 
 ---
 
@@ -97,20 +97,30 @@ App-FrontEnd/
 
 ---
 
-## App-API Base URL Configuration (Critical Issue)
+## App-API Base URL Configuration (Resolved)
 
-### Current Inconsistent Patterns
+### Previous Inconsistent Patterns (Fixed)
 | Pattern | Files | Risk |
 |---------|-------|------|
 | `Environment.GetEnvironmentVariable("apiRallyingIsLifeBaseURL")` + dev fallback | `Drivers.cshtml.cs:11-13`, `Cars.cshtml.cs:30`, `Rallies.cshtml.cs:7`, `RecoveryProfile.cshtml.cs:5` | Prod may call dev API |
 | `IConfiguration["apiRallyingIsLifeBaseURL"]` (empty default) | `ClubProfile.cshtml.cs:14-16`, `UserProfile.cshtml.cs:54` | Missing config → empty base URL |
 | `Program.cs` binds `ApiBaseUrl` but pages don't use it | `Program.cs:27-28` | Configuration exists but unused |
 
-### Required Fix (ROADMAP R-07 — P0 Unconditional)
+### Implemented Fix (R-07 — ✅ COMPLETED)
 1. **Single canonical key:** `ApiBaseUrl` (bound via `IConfiguration`)
-2. **Fail-fast validation at startup:** Throw if missing/invalid
-3. **Remove all dev fallbacks** from page models
-4. **Use `IHttpClientFactory` typed client** with base address from config (ROADMAP R-15)
+2. **Fail-fast validation at startup:** Throw if missing/invalid/non-HTTPS
+3. **Environment-specific allowlists:**
+   - Production: `rallyingislife-api.azurewebsites.net`, `api.loverallying.uk`
+   - Development: `dev-rallyingislife-api.azurewebsites.net`
+   - Cross-environment protection: Production rejects `dev-*` hosts; Development rejects Production host
+4. **All dev fallbacks removed** from page models
+5. **All page models** now inject `IConfiguration` and use `_configuration["ApiBaseUrl"]!`
+6. **Trailing slash normalized** at validation time
+7. **Validated URL registered as singleton** for DI
+
+### Future Work (R-15)
+- Use `IHttpClientFactory` typed client with base address from config
+- Add timeout/retry policies
 
 ---
 
@@ -170,7 +180,7 @@ App-FrontEnd/
 
 | Issue | Classification | Reference |
 |-------|----------------|-----------|
-| Inconsistent API base URL config | **Verified Vulnerability** | §4.7, R-07 |
+| ~~Inconsistent API base URL config~~ | ~~**Verified Vulnerability**~~ | ~~§4.7, R-07~~ ✅ **RESOLVED** |
 | Security headers middleware inactive | **Verified Fact** + **Open Question** | §4.4, R-05/R-06 |
 | API failures → 500s or silent empty data | **Verified Fact** | §4.8, R-14 |
 | UserProfile exposes raw upstream errors | **Verified Fact** | §4.8 |

@@ -84,6 +84,31 @@ if (!Uri.TryCreate(apiBaseUrlConfig, UriKind.Absolute, out var apiBaseUrlUri) ||
 var isDevelopment = builder.Environment.IsDevelopment();
 var isProduction = builder.Environment.IsProduction();
 
+// Environment-specific allowlists
+string[] allowedApiHosts;
+if (isProduction)
+{
+    allowedApiHosts = new[] { "rallyingislife-api.azurewebsites.net", "api.loverallying.uk" };
+}
+else if (isDevelopment)
+{
+    allowedApiHosts = new[] { "dev-rallyingislife-api.azurewebsites.net" };
+}
+else
+{
+    // Staging or other environments - require explicit configuration
+    allowedApiHosts = Array.Empty<string>();
+}
+
+if (!allowedApiHosts.Contains(apiBaseUrlUri.Host, StringComparer.OrdinalIgnoreCase))
+{
+    var envName = isProduction ? "Production" : isDevelopment ? "Development" : builder.Environment.EnvironmentName;
+    throw new InvalidOperationException(
+        $"ApiBaseUrl host '{apiBaseUrlUri.Host}' is not allowed for {envName} environment. " +
+        $"Allowed: {string.Join(", ", allowedApiHosts)}");
+}
+
+// Cross-environment protection (defence in depth)
 if (isProduction && apiBaseUrlUri.Host.Contains("dev-", StringComparison.OrdinalIgnoreCase))
 {
     throw new InvalidOperationException(
@@ -94,22 +119,6 @@ if (isDevelopment && apiBaseUrlUri.Host.Equals("rallyingislife-api.azurewebsites
 {
     throw new InvalidOperationException(
         "Development environment cannot use the Production API hostname.");
-}
-
-// Explicit allowlist for defence-in-depth
-var allowedApiHosts = new[]
-{
-    "dev-rallyingislife-api.azurewebsites.net",
-    "rallyingislife-api.azurewebsites.net",
-    "test-api.example.com",
-    "default-test-api.example.com"
-};
-
-if (!allowedApiHosts.Contains(apiBaseUrlUri.Host, StringComparer.OrdinalIgnoreCase))
-{
-    throw new InvalidOperationException(
-        $"ApiBaseUrl host '{apiBaseUrlUri.Host}' is not in the allowed hosts list. " +
-        $"Allowed: {string.Join(", ", allowedApiHosts)}");
 }
 
 // Register validated ApiBaseUrl as singleton for DI
