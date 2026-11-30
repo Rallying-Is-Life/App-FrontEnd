@@ -7,6 +7,7 @@ using System.Text;
 using System.Globalization;
 
 namespace App_FrontEnd.Pages;
+
 public class PersonProfile : PageModel
 {
     public string FirstName { get; set; } = string.Empty;
@@ -14,13 +15,20 @@ public class PersonProfile : PageModel
     public string Nationality { get; set; } = string.Empty;
     public string FlagUrl { get; set; } = string.Empty;
     public List<PersonEvent> Events { get; set; } = new();
+    private readonly IConfiguration _configuration;
+
+    public PersonProfile(IConfiguration configuration)
+    {
+        _configuration = configuration;
+    }
 
     public async Task OnGetAsync()
     {
         var id = Request.Query["id"].ToString();
-        var baseUrl = (HttpContext.RequestServices.GetRequiredService<IConfiguration>()["apiRallyingIsLifeBaseURL"] ?? "").TrimEnd('/');
+        var baseUrl = _configuration["ApiBaseUrl"]!;
         using var c = new HttpClient();
-        var data = await c.GetFromJsonAsync<PersonProfileApiResponse>($"{baseUrl}/profiles/person?id={id}");
+        c.BaseAddress = new Uri(baseUrl + "/");
+        var data = await c.GetFromJsonAsync<PersonProfileApiResponse>($"/profiles/person?id={id}");
         if (data != null)
         {
             FirstName = data.firstName;

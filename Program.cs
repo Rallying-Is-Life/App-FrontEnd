@@ -67,6 +67,54 @@ for (var i = 0; i < scopeValues.Length; i++)
     builder.Configuration[$"DownstreamApi:Scopes:{i}"] = scopeValues[i];
 }
 
+// ApiBaseUrl validation and registration (R-07)
+var apiBaseUrlConfig = builder.Configuration["ApiBaseUrl"]?.TrimEnd('/');
+if (string.IsNullOrEmpty(apiBaseUrlConfig))
+{
+    throw new InvalidOperationException(
+        "ApiBaseUrl configuration is required. Set the 'ApiBaseUrl' app setting or environment variable.");
+}
+
+if (!Uri.TryCreate(apiBaseUrlConfig, UriKind.Absolute, out var apiBaseUrlUri) || apiBaseUrlUri.Scheme != "https")
+{
+    throw new InvalidOperationException("ApiBaseUrl must be a valid HTTPS URL.");
+}
+
+// Environment-specific hostname validation
+var isDevelopment = builder.Environment.IsDevelopment();
+var isProduction = builder.Environment.IsProduction();
+
+if (isProduction && apiBaseUrlUri.Host.Contains("dev-", StringComparison.OrdinalIgnoreCase))
+{
+    throw new InvalidOperationException(
+        "Production environment cannot use a Development API hostname (contains 'dev-').");
+}
+
+if (isDevelopment && apiBaseUrlUri.Host.Equals("rallyingislife-api.azurewebsites.net", StringComparison.OrdinalIgnoreCase))
+{
+    throw new InvalidOperationException(
+        "Development environment cannot use the Production API hostname.");
+}
+
+// Explicit allowlist for defence-in-depth
+var allowedApiHosts = new[]
+{
+    "dev-rallyingislife-api.azurewebsites.net",
+    "rallyingislife-api.azurewebsites.net",
+    "test-api.example.com",
+    "default-test-api.example.com"
+};
+
+if (!allowedApiHosts.Contains(apiBaseUrlUri.Host, StringComparer.OrdinalIgnoreCase))
+{
+    throw new InvalidOperationException(
+        $"ApiBaseUrl host '{apiBaseUrlUri.Host}' is not in the allowed hosts list. " +
+        $"Allowed: {string.Join(", ", allowedApiHosts)}");
+}
+
+// Register validated ApiBaseUrl as singleton for DI
+builder.Services.AddSingleton(apiBaseUrlConfig);
+
 builder.Services.AddRazorPages();
 
 // Add forwarded headers for Azure App Service (load balancer)

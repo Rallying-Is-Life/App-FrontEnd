@@ -4,6 +4,7 @@ using Microsoft.Extensions.Configuration;
 using System.Linq;
 
 namespace App_FrontEnd.Pages;
+
 public class RallyProfile : PageModel
 {
     public string RallyName { get; set; } = string.Empty; 
@@ -22,14 +23,22 @@ public class RallyProfile : PageModel
     public string? LogoUrl { get; set; } 
     public string RallyRowKey { get; set; } = string.Empty;
 
+    private readonly IConfiguration _configuration;
+
+    public RallyProfile(IConfiguration configuration)
+    {
+        _configuration = configuration;
+    }
+
     public async Task OnGetAsync()
     {
         var id = Request.Query["id"].ToString();
         if (!string.IsNullOrEmpty(id))
         {
+            var baseUrl = _configuration["ApiBaseUrl"]!;
             using var c = new HttpClient();
-            var baseUrl = HttpContext.RequestServices.GetRequiredService<IConfiguration>()["apiRallyingIsLifeBaseURL"]?.TrimEnd('/') ?? "";
-            var data = await c.GetFromJsonAsync<RallyProfileItem>($"{baseUrl}/profiles/rally?id={id}");
+            c.BaseAddress = new Uri(baseUrl + "/");
+            var data = await c.GetFromJsonAsync<RallyProfileItem>($"/profiles/rally?id={id}");
             if (data != null) 
             { 
                 RallyName = data.RallyName; 
@@ -52,7 +61,7 @@ public class RallyProfile : PageModel
             { 
                 try 
                 { 
-                    var stages = await c.GetFromJsonAsync<List<StageInfo>>($"{baseUrl}/profiles/rally/stages?id={id}"); 
+                    var stages = await c.GetFromJsonAsync<List<StageInfo>>($"/profiles/rally/stages?id={id}"); 
                     if (stages != null) Stages = stages; 
                 } 
                 catch { } 
@@ -61,7 +70,7 @@ public class RallyProfile : PageModel
             // Fetch finish/retire counts from leaderboard endpoints
             try
             {
-                var lbData = await c.GetFromJsonAsync<LeaderboardResponse>($"{baseUrl}/leaderboard?id={id}");
+                var lbData = await c.GetFromJsonAsync<LeaderboardResponse>($"/leaderboard?id={id}");
                 if (lbData != null)
                 {
                     FinishCount = lbData.Items?.Count(x => string.Equals(x.Status, "Finished", StringComparison.OrdinalIgnoreCase)) ?? 0;
@@ -71,7 +80,7 @@ public class RallyProfile : PageModel
 
             try
             {
-                var retData = await c.GetFromJsonAsync<RetirementsResponse>($"{baseUrl}/leaderboard/retirements?id={id}");
+                var retData = await c.GetFromJsonAsync<RetirementsResponse>($"/leaderboard/retirements?id={id}");
                 if (retData != null)
                 {
                     RetireCount = retData.Count;
