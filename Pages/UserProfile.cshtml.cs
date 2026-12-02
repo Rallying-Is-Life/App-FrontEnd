@@ -51,7 +51,7 @@ public class UserProfile : PageModel
     {
         await LoadReferenceDataAsync();
 
-        var baseUrl = (_configuration["apiRallyingIsLifeBaseURL"] ?? "").TrimEnd('/');
+        var baseUrl = _configuration["ApiBaseUrl"]!;
         var scopes = GetScopes("Write");
 
         try
@@ -117,7 +117,7 @@ public class UserProfile : PageModel
 
     private async Task LoadReferenceDataAsync()
     {
-        var baseUrl = (_configuration["apiRallyingIsLifeBaseURL"] ?? "").TrimEnd('/');
+        var baseUrl = _configuration["ApiBaseUrl"]!;
         var scopes = GetScopes("Read");
 
         try
@@ -167,7 +167,7 @@ public class UserProfile : PageModel
 
     private async Task LoadProfileAsync()
     {
-        var baseUrl = (_configuration["apiRallyingIsLifeBaseURL"] ?? "").TrimEnd('/');
+        var baseUrl = _configuration["ApiBaseUrl"]!;
         var scopes = GetScopes("Read");
 
         try

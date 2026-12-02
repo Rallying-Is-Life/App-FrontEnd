@@ -17,6 +17,13 @@ namespace App_FrontEnd.Pages
         public List<StageUnitLink> RecoveryUnits { get; set; } = new();
         public List<StageLeaderboardItem> Leaderboard { get; set; } = new();
 
+        private readonly IConfiguration _configuration;
+
+        public StageProfile(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
         public async Task OnGetAsync()
         {
             RallyRowKey = Request.Query["id"].ToString();
@@ -27,16 +34,14 @@ namespace App_FrontEnd.Pages
 
             StageSeq = seq;
 
+            var baseUrl = _configuration["ApiBaseUrl"]!;
             using var c = new HttpClient();
-            var baseUrl = HttpContext.RequestServices.GetRequiredService<IConfiguration>()["apiRallyingIsLifeBaseURL"]?.TrimEnd('/') ?? "";
-
-            if (string.IsNullOrEmpty(baseUrl))
-                return;
+            c.BaseAddress = new Uri(baseUrl + "/");
 
             // Get rally profile for name/date
             try
             {
-                var rally = await c.GetFromJsonAsync<RallyProfileItem>($"{baseUrl}/profiles/rally?id={RallyRowKey}");
+                var rally = await c.GetFromJsonAsync<RallyProfileItem>($"/profiles/rally?id={RallyRowKey}");
                 if (rally != null)
                 {
                     RallyName = rally.RallyName;
@@ -48,7 +53,7 @@ namespace App_FrontEnd.Pages
             // Get stage profile (details + rescue/recovery + leaderboard)
             try
             {
-                var data = await c.GetFromJsonAsync<StageProfileResponse>($"{baseUrl}/profiles/stage?id={RallyRowKey}&stageSeq={StageSeq}");
+                var data = await c.GetFromJsonAsync<StageProfileResponse>($"/profiles/stage?id={RallyRowKey}&stageSeq={StageSeq}");
                 if (data != null)
                 {
                     Stage = data.Stage ?? new();
