@@ -59,10 +59,10 @@ namespace App_FrontEnd.Pages
                 var stages = await c.GetFromJsonAsync<List<StageInfo>>($"/profiles/rally/stages?id={RallyRowKey}");
                 if (stages != null)
                 {
-                    StageList = stages.Select(s => new StageSelectorItem 
-                    { 
-                        StageNumber = s.StageNumber, 
-                        StageName = s.StageName 
+                    StageList = stages.Select(s => new StageSelectorItem
+                    {
+                        StageNumber = s.StageNumber,
+                        StageName = s.StageName
                     }).ToList();
                 }
             }

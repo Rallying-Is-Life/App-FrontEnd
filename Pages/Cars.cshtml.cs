@@ -10,14 +10,21 @@ namespace App_FrontEnd.Pages;
 
 class CountResp { public int count { get; set; } }
 
-public class CarsModel : PageModel 
+public class CarsModel : PageModel
 {
-    public static string LogoKey(string make) 
+    private readonly IConfiguration _configuration;
+
+    public CarsModel(IConfiguration configuration)
+    {
+        _configuration = configuration;
+    }
+
+    public static string LogoKey(string make)
     {
         if (string.IsNullOrEmpty(make)) return "";
         var normalized = make.Normalize(NormalizationForm.FormD);
         var sb = new StringBuilder();
-        foreach (var c in normalized) 
+        foreach (var c in normalized)
         {
             if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark) sb.Append(c);
         }
@@ -32,14 +39,7 @@ public class CarsModel : PageModel
 
     public int TotalCount { get; set; } = 0;
 
-    private readonly IConfiguration _configuration;
-
-    public CarsModel(IConfiguration configuration)
-    {
-        _configuration = configuration;
-    }
-
-    public async Task OnGetAsync() 
+    public async Task OnGetAsync()
     {
         int qPage = 1;
         int.TryParse(Request.Query["p"], out qPage);
@@ -49,13 +49,13 @@ public class CarsModel : PageModel
         var baseUrl = _configuration["ApiBaseUrl"]!;
         using var client = new HttpClient();
         client.BaseAddress = new Uri(baseUrl + "/");
-        
+
         var url = $"cars?page={Page}&pageSize=20";
-        if (!string.IsNullOrWhiteSpace(Request.Query["q"])) 
+        if (!string.IsNullOrWhiteSpace(Request.Query["q"]))
             url += $"&q={Uri.EscapeDataString(Request.Query["q"])}";
 
         var countUrl = "cars?countOnly=true";
-        if (!string.IsNullOrWhiteSpace(Request.Query["q"])) 
+        if (!string.IsNullOrWhiteSpace(Request.Query["q"]))
             countUrl += $"&q={Uri.EscapeDataString(Request.Query["q"])}";
 
         var countRespRaw = await client.GetAsync(countUrl);
