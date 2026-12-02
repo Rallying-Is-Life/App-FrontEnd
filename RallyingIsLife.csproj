@@ -7,6 +7,9 @@
     <!-- Disable Microsoft.Identity.Web.UI source generator to avoid conflict with Razor Pages source generator -->
     <IncludeMicrosoftIdentityWebUISourceGenerator>false</IncludeMicrosoftIdentityWebUISourceGenerator>
     <MicrosoftIdentityWebUISourceGenerator>false</MicrosoftIdentityWebUISourceGenerator>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DisableImplicitFrameworkAttributes>true</DisableImplicitFrameworkAttributes>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
   </PropertyGroup>
 
   <ItemGroup>

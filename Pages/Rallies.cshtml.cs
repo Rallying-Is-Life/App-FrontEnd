@@ -6,11 +6,11 @@ using System.Net.Http.Json;
 using System.Threading.Tasks;
 using System;
 
-namespace RallyingIsLife.Pages 
+namespace RallyingIsLife.Pages
 {
-    public class RallyItem 
-    { 
-        public int Year { get; set; } 
+    public class RallyItem
+    {
+        public int Year { get; set; }
         public string EventName { get; set; } = "";
         public string RowKey { get; set; } = "";
         public double CompetitiveDistanceKm { get; set; }
@@ -20,7 +20,7 @@ namespace RallyingIsLife.Pages
         public string? FlagCode { get; set; }
     }
 
-    public class RalliesModel : PageModel 
+    public class RalliesModel : PageModel
     {
         public System.Collections.Generic.List<RallyItem> Rallies { get; set; } = new();
         public int Page { get; set; } = 1;
