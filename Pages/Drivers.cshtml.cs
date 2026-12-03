@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Collections.Generic;
+using App_FrontEnd.Helpers;
 
 namespace App_FrontEnd.Pages;
 
@@ -32,8 +33,9 @@ public class PersonItem
     public string firstName { get; set; } 
     public string surname { get; set; } 
     public string nationality { get; set; } 
-    public string flag { get; set; } 
-    public int eventCount { get; set; } 
+    public string flagCode { get; set; } 
+    public int eventCount { get; set; }
+    public string FlagUrl => FlagHelper.GetFlagUrl(flagCode);
 }
 
 public class PeopleResp 
