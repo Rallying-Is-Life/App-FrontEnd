@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Net.Http.Json;
 using Microsoft.Extensions.Configuration;
 using System.Linq;
+using App_FrontEnd.Helpers;
 
 namespace App_FrontEnd.Pages;
 
@@ -19,7 +20,8 @@ public class RallyProfile : PageModel
     public List<StageInfo> Stages { get; set; } = new();
     public string? Country { get; set; }
     public string? Region { get; set; }
-    public string? FlagUrl { get; set; }
+    public string? FlagCode { get; set; }
+    public string FlagUrl => FlagHelper.GetFlagUrl(FlagCode);
     public string? LogoUrl { get; set; }
     public string RallyRowKey { get; set; } = string.Empty;
 
@@ -54,7 +56,7 @@ public class RallyProfile : PageModel
                 Stages = data.Stages ?? new();
                 Country = data.Country;
                 Region = data.Region;
-                FlagUrl = data.FlagUrl;
+                FlagCode = data.FlagCode;
                 RallyRowKey = data.RallyRowKey;
             }
             if (!Stages.Any() && !string.IsNullOrEmpty(id))
