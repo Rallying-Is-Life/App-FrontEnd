@@ -8,6 +8,7 @@ using Microsoft.Identity.Web.Resource;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using App_FrontEnd.Helpers;
 
 namespace App_FrontEnd.Pages;
 
@@ -26,7 +27,8 @@ public class UserProfile : PageModel
     public string EntraOid { get; set; } = string.Empty;
     public string CompetitorLicense { get; set; } = string.Empty;
     public string MarshalLicense { get; set; } = string.Empty;
-    public string FlagUrl { get; set; } = string.Empty;
+    public string FlagCode { get; set; } = string.Empty;
+    public string FlagUrl => FlagHelper.GetFlagUrl(FlagCode);
     public string PersonRowKey { get; set; } = string.Empty;
     public string ErrorMessage { get; set; } = string.Empty;
     public string SuccessMessage { get; set; } = string.Empty;
@@ -191,7 +193,7 @@ public class UserProfile : PageModel
                     EntraOid = data.entraOid;
                     CompetitorLicense = data.competitorLicense;
                     MarshalLicense = data.marshalLicense;
-                    FlagUrl = data.flagUrl;
+                    FlagCode = data.flagCode;
                 }
             }
             else
@@ -239,6 +241,6 @@ public class UserProfile : PageModel
         public string entraOid { get; set; } = string.Empty;
         public string competitorLicense { get; set; } = string.Empty;
         public string marshalLicense { get; set; } = string.Empty;
-        public string flagUrl { get; set; } = string.Empty;
+        public string flagCode { get; set; } = string.Empty;
     }
 }

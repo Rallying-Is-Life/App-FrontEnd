@@ -1,5 +1,6 @@
 @page
 @model App_FrontEnd.Pages.CoDriversModel
+@using App_FrontEnd.Helpers
 @{
     ViewData["Title"] = "Co-Drivers";
 }
@@ -12,7 +13,7 @@
 <tbody>
 @foreach (var p in Model.People.OrderBy(x => x.surname))
 {
-    <tr><td><a class="text-decoration-none" href="/PersonProfile?id=@p.personRowKey">@p.firstName @p.surname</a></td><td>@if (!string.IsNullOrEmpty(p.flag)) { <img src="@p.flag" alt="Flag" style="height:20px; width:auto;" /> }</td><td class="text-center">@p.eventCount</td></tr>
+    <tr><td><a class="text-decoration-none" href="/PersonProfile?id=@p.personRowKey">@p.firstName @p.surname</a></td><td>@if (!string.IsNullOrEmpty(p.FlagUrl)) { <img src="@p.FlagUrl" alt="Flag" style="height:20px; width:auto;" /> }</td><td class="text-center">@p.eventCount</td></tr>
 }
 </tbody>
 </table>

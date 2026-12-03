@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Globalization;
+using App_FrontEnd.Helpers;
 
 namespace App_FrontEnd.Pages;
 
@@ -13,7 +14,8 @@ public class PersonProfile : PageModel
     public string FirstName { get; set; } = string.Empty;
     public string Surname { get; set; } = string.Empty;
     public string Nationality { get; set; } = string.Empty;
-    public string FlagUrl { get; set; } = string.Empty;
+    public string FlagCode { get; set; } = string.Empty;
+    public string FlagUrl => FlagHelper.GetFlagUrl(FlagCode);
     public List<PersonEvent> Events { get; set; } = new();
     private readonly IConfiguration _configuration;
 
@@ -34,7 +36,7 @@ public class PersonProfile : PageModel
             FirstName = data.firstName;
             Surname = data.surname;
             Nationality = data.nationality;
-            FlagUrl = data.flagUrl;
+            FlagCode = data.flagCode;
             Events = data.events ?? new();
         }
     }
@@ -72,7 +74,7 @@ public class PersonProfile : PageModel
         public string firstName { get; set; } = "";
         public string surname { get; set; } = "";
         public string nationality { get; set; } = "";
-        public string flagUrl { get; set; } = "";
+        public string flagCode { get; set; } = "";
         public List<PersonEvent> events { get; set; } = new();
     }
 }
