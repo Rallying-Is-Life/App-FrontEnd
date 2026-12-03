@@ -5,22 +5,34 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace App_FrontEnd.Pages;
-public class CarProfile : PageModel {
+
+public class CarProfile : PageModel
+{
+    private readonly IConfiguration _configuration;
+
+    public CarProfile(IConfiguration configuration)
+    {
+        _configuration = configuration;
+    }
+
     public string Make { get; set; } = string.Empty;
     public string Model { get; set; } = string.Empty;
     public string VRM { get; set; } = string.Empty;
     public List<CarRally> Rallies { get; set; } = new();
 
-    public async Task OnGetAsync() {
+    public async Task OnGetAsync()
+    {
         var id = Request.Query["id"].ToString();
-        var baseUrl = (HttpContext.RequestServices.GetRequiredService<IConfiguration>()["apiRallyingIsLifeBaseURL"] ?? "").TrimEnd('/');
+        var baseUrl = _configuration["ApiBaseUrl"]!;
         using var c = new HttpClient();
-        var data = await c.GetFromJsonAsync<CarProfileApiResponse>($"{baseUrl}/profiles/car?id={id}");
-        if (data != null) { 
-            Make = data.make; 
-            Model = data.model; 
-            VRM = data.vrm; 
-            Rallies = data.rallies ?? new(); 
+        c.BaseAddress = new Uri(baseUrl + "/");
+        var data = await c.GetFromJsonAsync<CarProfileApiResponse>($"/profiles/car?id={id}");
+        if (data != null)
+        {
+            Make = data.make;
+            Model = data.model;
+            VRM = data.vrm;
+            Rallies = data.rallies ?? new();
         }
 
         // For each rally, fetch leaderboard to get position/status for this car
@@ -30,7 +42,7 @@ public class CarProfile : PageModel {
             {
                 try
                 {
-                    var lbData = await c.GetFromJsonAsync<LeaderboardResponse>($"{baseUrl}/leaderboard?id={rally.rallyRowKey}");
+                    var lbData = await c.GetFromJsonAsync<LeaderboardResponse>($"/leaderboard?id={rally.rallyRowKey}");
                     if (lbData != null)
                     {
                         var entrant = lbData.Items.FirstOrDefault(x =>
@@ -48,20 +60,23 @@ public class CarProfile : PageModel {
         }
     }
 
-    public class CarRally { 
-        public string rallyName { get; set; } = ""; 
-        public int year { get; set; } 
-        public string rallyRowKey { get; set; } = ""; 
+    public class CarRally
+    {
+        public string rallyName { get; set; } = "";
+        public int year { get; set; }
+        public string rallyRowKey { get; set; } = "";
         public string? EntrantId { get; set; }
         public string? Status { get; set; }
         public int? OverallPosition { get; set; }
         public int? ClassPosition { get; set; }
     }
-    public class CarProfileApiResponse { 
-        public string make { get; set; } = ""; 
-        public string model { get; set; } = ""; 
-        public string vrm { get; set; } = ""; 
-        public string rowKey { get; set; } = ""; 
-        public List<CarRally>? rallies { get; set; } 
+
+    public class CarProfileApiResponse
+    {
+        public string make { get; set; } = "";
+        public string model { get; set; } = "";
+        public string vrm { get; set; } = "";
+        public string rowKey { get; set; } = "";
+        public List<CarRally>? rallies { get; set; }
     }
 }

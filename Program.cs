@@ -67,6 +67,63 @@ for (var i = 0; i < scopeValues.Length; i++)
     builder.Configuration[$"DownstreamApi:Scopes:{i}"] = scopeValues[i];
 }
 
+// ApiBaseUrl validation and registration (R-07)
+var apiBaseUrlConfig = builder.Configuration["ApiBaseUrl"]?.TrimEnd('/');
+if (string.IsNullOrEmpty(apiBaseUrlConfig))
+{
+    throw new InvalidOperationException(
+        "ApiBaseUrl configuration is required. Set the 'ApiBaseUrl' app setting or environment variable.");
+}
+
+if (!Uri.TryCreate(apiBaseUrlConfig, UriKind.Absolute, out var apiBaseUrlUri) || apiBaseUrlUri.Scheme != "https")
+{
+    throw new InvalidOperationException("ApiBaseUrl must be a valid HTTPS URL.");
+}
+
+// Environment-specific hostname validation
+var isDevelopment = builder.Environment.IsDevelopment();
+var isProduction = builder.Environment.IsProduction();
+
+// Environment-specific allowlists
+string[] allowedApiHosts;
+if (isProduction)
+{
+    allowedApiHosts = new[] { "rallyingislife-api.azurewebsites.net", "api.loverallying.uk" };
+}
+else if (isDevelopment)
+{
+    allowedApiHosts = new[] { "dev-rallyingislife-api.azurewebsites.net" };
+}
+else
+{
+    // Staging or other environments - require explicit configuration
+    allowedApiHosts = Array.Empty<string>();
+}
+
+if (!allowedApiHosts.Contains(apiBaseUrlUri.Host, StringComparer.OrdinalIgnoreCase))
+{
+    var envName = isProduction ? "Production" : isDevelopment ? "Development" : builder.Environment.EnvironmentName;
+    throw new InvalidOperationException(
+        $"ApiBaseUrl host '{apiBaseUrlUri.Host}' is not allowed for {envName} environment. " +
+        $"Allowed: {string.Join(", ", allowedApiHosts)}");
+}
+
+// Cross-environment protection (defence in depth)
+if (isProduction && apiBaseUrlUri.Host.Contains("dev-", StringComparison.OrdinalIgnoreCase))
+{
+    throw new InvalidOperationException(
+        "Production environment cannot use a Development API hostname (contains 'dev-').");
+}
+
+if (isDevelopment && apiBaseUrlUri.Host.Equals("rallyingislife-api.azurewebsites.net", StringComparison.OrdinalIgnoreCase))
+{
+    throw new InvalidOperationException(
+        "Development environment cannot use the Production API hostname.");
+}
+
+// Register validated ApiBaseUrl as singleton for DI
+builder.Services.AddSingleton(apiBaseUrlConfig);
+
 builder.Services.AddRazorPages();
 
 // Add forwarded headers for Azure App Service (load balancer)
@@ -162,6 +219,9 @@ builder.Services.AddSession(options =>
 });
 
 var app = builder.Build();
+
+// Initialize FlagHelper with configuration for CDN flag URLs
+App_FrontEnd.Helpers.FlagHelper.Initialize(app.Configuration);
 
 // Use forwarded headers BEFORE authentication middleware
 app.UseForwardedHeaders();

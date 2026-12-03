@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Net.Http.Json;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using App_FrontEnd.Helpers;
 
 namespace App_FrontEnd.Pages
 {
@@ -25,10 +26,12 @@ namespace App_FrontEnd.Pages
         public int TotalStages { get; set; }
         public string Status { get; set; } = string.Empty;
 
+        private readonly IConfiguration _configuration;
         private readonly ILogger<CrewDetail> _logger;
 
-        public CrewDetail(ILogger<CrewDetail> logger)
+        public CrewDetail(IConfiguration configuration, ILogger<CrewDetail> logger)
         {
+            _configuration = configuration;
             _logger = logger;
         }
 
@@ -40,20 +43,15 @@ namespace App_FrontEnd.Pages
             if (string.IsNullOrEmpty(RallyRowKey) || string.IsNullOrEmpty(EntrantId))
                 return;
 
+            var baseUrl = _configuration["ApiBaseUrl"]!;
             using var c = new HttpClient();
-            var baseUrl = HttpContext.RequestServices.GetRequiredService<IConfiguration>()["apiRallyingIsLifeBaseURL"]?.TrimEnd('/') ?? "";
+            c.BaseAddress = new Uri(baseUrl + "/");
             _logger.LogInformation("CrewDetail baseUrl={BaseUrl} rallyRowKey={RallyRowKey} entrantId={EntrantId}", baseUrl, RallyRowKey, EntrantId);
-
-            if (string.IsNullOrEmpty(baseUrl))
-            {
-                _logger.LogError("apiRallyingIsLifeBaseURL config is missing or empty");
-                return;
-            }
 
             // Get crew detail data (includes stages, status, total time)
             try
             {
-                var data = await c.GetFromJsonAsync<CrewDetailResponse>($"{baseUrl}/leaderboard/entrant?id={RallyRowKey}&entrantId={EntrantId}");
+                var data = await c.GetFromJsonAsync<CrewDetailResponse>($"/leaderboard/entrant?id={RallyRowKey}&entrantId={EntrantId}");
                 if (data != null)
                 {
                     Stages = data.Stages ?? new();
@@ -72,7 +70,7 @@ namespace App_FrontEnd.Pages
             // Get rally profile for name/date
             try
             {
-                var rally = await c.GetFromJsonAsync<RallyProfileItem>($"{baseUrl}/profiles/rally?id={RallyRowKey}");
+                var rally = await c.GetFromJsonAsync<RallyProfileItem>($"/profiles/rally?id={RallyRowKey}");
                 if (rally != null)
                 {
                     RallyName = rally.RallyName;
@@ -87,7 +85,7 @@ namespace App_FrontEnd.Pages
             // Get driver/co-driver info from leaderboard (includes nationality for flags)
             try
             {
-                var lbData = await c.GetFromJsonAsync<LeaderboardResponse>($"{baseUrl}/leaderboard?id={RallyRowKey}");
+                var lbData = await c.GetFromJsonAsync<LeaderboardResponse>($"/leaderboard?id={RallyRowKey}");
                 if (lbData != null)
                 {
                     var entrant = lbData.Items.FirstOrDefault(x => string.Equals(x.EntrantId, EntrantId, StringComparison.OrdinalIgnoreCase));
@@ -152,13 +150,7 @@ namespace App_FrontEnd.Pages
         public string GetFlagUrl(string countryCode)
         {
             if (string.IsNullOrEmpty(countryCode)) return "";
-            var code = countryCode.ToLowerInvariant();
-            // Handle GB regions
-            if (code.StartsWith("gb"))
-            {
-                return $"/images/flags/4x3/{code}.svg";
-            }
-            return $"/images/flags/4x3/{code}.svg";
+            return FlagHelper.GetFlagUrl(countryCode);
         }
 
         public string GetTrophyEmoji(int? position)

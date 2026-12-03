@@ -1,3 +1,5 @@
+using App_FrontEnd.Helpers;
+
 namespace App_FrontEnd.Pages
 {
     public class EntryItem
@@ -38,7 +40,7 @@ namespace App_FrontEnd.Pages
         public List<StageInfo>? Stages { get; set; }
         public string? Country { get; set; }
         public string? Region { get; set; }
-        public string? FlagUrl { get; set; }
+        public string? FlagCode { get; set; }
         public string? LogoUrl { get; set; }
         public int FinishCount { get; set; }
         public int RetireCount { get; set; }
@@ -50,11 +52,12 @@ namespace App_FrontEnd.Pages
         public string StageName { get; set; } = string.Empty;
         public string StageLength { get; set; } = string.Empty;
         public string StageType { get; set; } = string.Empty;
-        public string? FlagUrl { get; set; }
+        public string? FlagCode { get; set; }
         public DateTimeOffset? StageDate { get; set; }
         public string? Leg { get; set; }
         public double? BogeyTimeSeconds { get; set; }
         public double? MaxTimeSeconds { get; set; }
+        public string FlagUrl => FlagHelper.GetFlagUrl(FlagCode);
     }
 
     // Leaderboard models

@@ -18,6 +18,13 @@ namespace App_FrontEnd.Pages
         public List<StageClassificationItem> Entries { get; set; } = new();
         public StageInfo? SelectedStageInfo { get; set; }
 
+        private readonly IConfiguration _configuration;
+
+        public StageClassification(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
         public async Task OnGetAsync()
         {
             RallyRowKey = Request.Query["id"].ToString();
@@ -30,13 +37,14 @@ namespace App_FrontEnd.Pages
             if (int.TryParse(stageSeqStr, out var seq))
                 SelectedStageSeq = seq;
 
+            var baseUrl = _configuration["ApiBaseUrl"]!;
             using var c = new HttpClient();
-            var baseUrl = HttpContext.RequestServices.GetRequiredService<IConfiguration>()["apiRallyingIsLifeBaseURL"]?.TrimEnd('/') ?? "";
+            c.BaseAddress = new Uri(baseUrl + "/");
 
             // Get rally profile for name/date
             try
             {
-                var rally = await c.GetFromJsonAsync<RallyProfileItem>($"{baseUrl}/profiles/rally?id={RallyRowKey}");
+                var rally = await c.GetFromJsonAsync<RallyProfileItem>($"/profiles/rally?id={RallyRowKey}");
                 if (rally != null)
                 {
                     RallyName = rally.RallyName;
@@ -48,13 +56,13 @@ namespace App_FrontEnd.Pages
             // Get stage list for dropdown
             try
             {
-                var stages = await c.GetFromJsonAsync<List<StageInfo>>($"{baseUrl}/profiles/rally/stages?id={RallyRowKey}");
+                var stages = await c.GetFromJsonAsync<List<StageInfo>>($"/profiles/rally/stages?id={RallyRowKey}");
                 if (stages != null)
                 {
-                    StageList = stages.Select(s => new StageSelectorItem 
-                    { 
-                        StageNumber = s.StageNumber, 
-                        StageName = s.StageName 
+                    StageList = stages.Select(s => new StageSelectorItem
+                    {
+                        StageNumber = s.StageNumber,
+                        StageName = s.StageName
                     }).ToList();
                 }
             }
@@ -65,7 +73,7 @@ namespace App_FrontEnd.Pages
             {
                 try
                 {
-                    var stages = await c.GetFromJsonAsync<List<StageInfo>>($"{baseUrl}/profiles/rally/stages?id={RallyRowKey}");
+                    var stages = await c.GetFromJsonAsync<List<StageInfo>>($"/profiles/rally/stages?id={RallyRowKey}");
                     if (stages != null)
                     {
                         SelectedStageInfo = stages.FirstOrDefault(s => s.StageNumber == SelectedStageSeq.Value);
@@ -76,7 +84,7 @@ namespace App_FrontEnd.Pages
                 // Get stage classification if stage selected
                 try
                 {
-                    var url = $"{baseUrl}/leaderboard/stage?id={RallyRowKey}&stageSeq={SelectedStageSeq.Value}";
+                    var url = $"/leaderboard/stage?id={RallyRowKey}&stageSeq={SelectedStageSeq.Value}";
                     if (!string.IsNullOrEmpty(ClassId))
                         url += $"&classId={ClassId}";
 

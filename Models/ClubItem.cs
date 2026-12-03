@@ -1,4 +1,5 @@
 namespace App_FrontEnd.Models;
+
 public class ClubItem
 {
     public string ClubName { get; set; } = "";

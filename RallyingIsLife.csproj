@@ -7,12 +7,23 @@
     <!-- Disable Microsoft.Identity.Web.UI source generator to avoid conflict with Razor Pages source generator -->
     <IncludeMicrosoftIdentityWebUISourceGenerator>false</IncludeMicrosoftIdentityWebUISourceGenerator>
     <MicrosoftIdentityWebUISourceGenerator>false</MicrosoftIdentityWebUISourceGenerator>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DisableImplicitFrameworkAttributes>true</DisableImplicitFrameworkAttributes>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="11.0.0" />
     <PackageReference Include="Microsoft.Identity.Web" Version="4.18.0" />
     <PackageReference Include="Microsoft.Identity.Web.UI" Version="4.18.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Exclude test project from main project build -->
+    <Compile Remove="App-FrontEnd.Tests\**" />
+    <Content Remove="App-FrontEnd.Tests\**" />
+    <EmbeddedResource Remove="App-FrontEnd.Tests\**" />
+    <None Remove="App-FrontEnd.Tests\**" />
   </ItemGroup>
 
 </Project>

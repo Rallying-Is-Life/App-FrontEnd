@@ -10,14 +10,22 @@ namespace App_FrontEnd.Pages
         public List<MissingCanHelpItem> Items { get; set; } = new();
         public int Count { get; set; }
 
+        private readonly IConfiguration _configuration;
+
+        public CanHelpModel(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
         public async Task OnGetAsync()
         {
+            var baseUrl = _configuration["ApiBaseUrl"]!;
             using var c = new HttpClient();
-            var baseUrl = HttpContext.RequestServices.GetRequiredService<IConfiguration>()["apiRallyingIsLifeBaseURL"]?.TrimEnd('/') ?? "";
+            c.BaseAddress = new Uri(baseUrl + "/");
 
             try
             {
-                var data = await c.GetFromJsonAsync<MissingCanHelpResponse>($"{baseUrl}/helpneeded/cars");
+                var data = await c.GetFromJsonAsync<MissingCanHelpResponse>("/helpneeded/cars");
                 if (data != null)
                 {
                     Items = data.Items ?? new();
