@@ -220,6 +220,9 @@ builder.Services.AddSession(options =>
 
 var app = builder.Build();
 
+// Initialize FlagHelper with configuration for CDN flag URLs
+App_FrontEnd.Helpers.FlagHelper.Initialize(app.Configuration);
+
 // Use forwarded headers BEFORE authentication middleware
 app.UseForwardedHeaders();
 

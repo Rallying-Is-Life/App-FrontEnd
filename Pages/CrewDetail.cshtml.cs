@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Net.Http.Json;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using App_FrontEnd.Helpers;
 
 namespace App_FrontEnd.Pages
 {
@@ -149,13 +150,7 @@ namespace App_FrontEnd.Pages
         public string GetFlagUrl(string countryCode)
         {
             if (string.IsNullOrEmpty(countryCode)) return "";
-            var code = countryCode.ToLowerInvariant();
-            // Handle GB regions
-            if (code.StartsWith("gb"))
-            {
-                return $"/images/flags/4x3/{code}.svg";
-            }
-            return $"/images/flags/4x3/{code}.svg";
+            return FlagHelper.GetFlagUrl(countryCode);
         }
 
         public string GetTrophyEmoji(int? position)
