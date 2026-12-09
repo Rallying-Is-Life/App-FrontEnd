@@ -18,6 +18,7 @@
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Index">Home</a></li>
                         <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/CanHelp">Can You Help</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Statistics">Statistics</a></li>
                         <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Directories</a>
                         <ul class="dropdown-menu"><li><a class="dropdown-item" asp-area="" asp-page="/Cars">Cars</a></li><li><a class="dropdown-item" asp-area="" asp-page="/Clubs">Clubs</a></li>
                         <li><a class="dropdown-item" asp-area="" asp-page="/Drivers">Drivers</a></li>
@@ -41,7 +42,7 @@
         </nav>
     </header>
     <div class="container"><main role="main" class="pb-3">@RenderBody()</main></div>
-    <footer class="border-top footer text-muted"><div class="container">&copy; @DateTime.Now.Year - Love Rallying - <a asp-area="" asp-page="/Clubs">Clubs</a> | <a asp-area="" asp-page="/Rallies">Rallies</a> | <a asp-area="" asp-page="/Cars">Cars</a> | <a asp-area="" asp-page="/Drivers">Drivers</a> | <a asp-area="" asp-page="/CoDrivers">Co-Drivers</a> | <a asp-area="" asp-page="/RescueUnits">Rescue Units</a> | <a asp-area="" asp-page="/RecoveryUnits">Recovery Units</a> | <a asp-area="" asp-page="/Privacy">Privacy</a></div></footer>
+    <footer class="border-top footer text-muted"><div class="container">&copy; @DateTime.Now.Year - Love Rallying - <a asp-area="" asp-page="/Statistics">Statistics</a> | <a asp-area="" asp-page="/Clubs">Clubs</a> | <a asp-area="" asp-page="/Rallies">Rallies</a> | <a asp-area="" asp-page="/Cars">Cars</a> | <a asp-area="" asp-page="/Drivers">Drivers</a> | <a asp-area="" asp-page="/CoDrivers">Co-Drivers</a> | <a asp-area="" asp-page="/RescueUnits">Rescue Units</a> | <a asp-area="" asp-page="/RecoveryUnits">Recovery Units</a> | <a asp-area="" asp-page="/Privacy">Privacy</a></div></footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

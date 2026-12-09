@@ -1,0 +1,64 @@
+@model App_FrontEnd.Pages.StatCardData
+@using App_FrontEnd.Helpers
+
+<div class="card stat-card h-100 shadow-sm">
+    <div class="card-header">
+        <div class="d-flex align-items-center justify-content-between">
+            <span>@Model.Title</span>
+            <small class="text-muted">Top 10</small>
+        </div>
+    </div>
+    <div class="card-body">
+        @if (Model.Items == null || Model.Items.Count == 0)
+        {
+            <div class="empty-state">
+                <div class="icon">—</div>
+                <p class="mb-0">No data</p>
+            </div>
+        }
+        else
+        {
+            <ul class="ranked-list">
+                @foreach (var item in Model.Items)
+                {
+                    var rankClass = item.Rank switch
+                    {
+                        1 => "rank-1",
+                        2 => "rank-2",
+                        3 => "rank-3",
+                        _ => "rank-other"
+                    };
+
+                    <li class="ranked-item">
+                        <span class="rank-badge @rankClass">@item.Rank</span>
+
+                        @if (Model.ShowFlag && !string.IsNullOrEmpty(item.FlagCode))
+                        {
+                            <img src="@FlagHelper.GetFlagUrl(item.FlagCode)" 
+                                 alt="@item.Name flag" 
+                                 class="flag-icon me-2"
+                                 loading="lazy" />
+                        }
+
+                        <a href="@item.ProfileUrl" class="item-name" title="@(Model.ShowFlag ? "View driver profile" : "View car profile")">
+                            @item.Name
+                            @if (!Model.ShowFlag && !string.IsNullOrEmpty(item.VRM))
+                            {
+                                <span class="item-vrm d-block">@item.VRM</span>
+                            }
+                        </a>
+
+                        <div class="item-stats">
+                            <span class="stat-value">@item.Value</span>
+                            <span class="stat-starts">@item.Starts starts</span>
+                            @if (item.WinRate > 0)
+                            {
+                                <span class="stat-rate">@(Math.Round(item.WinRate * 100, 1))%</span>
+                            }
+                        </div>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</div>
