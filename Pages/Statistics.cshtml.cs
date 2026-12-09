@@ -60,6 +60,12 @@ public class StatisticsModel : PageModel
         "drivers-bogey" => "Most Bogey Hits",
         "codrivers-bogey" => "Most Bogey Hits",
         "cars-bogey" => "Most Bogey Hits",
+        "drivers-events-entered" => "Events Entered",
+        "codrivers-events-entered" => "Events Entered",
+        "cars-events-entered" => "Events Entered",
+        "drivers-events-finished" => "Events Finished",
+        "codrivers-events-finished" => "Events Finished",
+        "cars-events-finished" => "Events Finished",
         _ => category
     };
 
@@ -201,6 +207,80 @@ public class StatisticsModel : PageModel
         }).ToList() ?? new(),
 
         "cars-bogey" => Data.BogeyTimes?.Cars?.Select((x, i) => new RankedItem
+        {
+            Rank = i + 1,
+            Name = $"{x.Make} {x.Model}".Trim(),
+            FlagCode = "",
+            Value = x.Value,
+            Starts = x.Starts,
+            WinRate = x.WinRate,
+            ProfileUrl = $"/CarProfile?id={x.CarRowKey}",
+            IsPerson = false,
+            VRM = x.VRM
+        }).ToList() ?? new(),
+
+        "drivers-events-entered" => Data.EventsEntered?.Drivers?.Select((x, i) => new RankedItem
+        {
+            Rank = i + 1,
+            Name = $"{x.FirstName} {x.Surname}".Trim(),
+            FlagCode = x.FlagCode,
+            Value = x.Value,
+            Starts = x.Starts,
+            WinRate = x.WinRate,
+            ProfileUrl = $"/PersonProfile?id={x.PersonRowKey}",
+            IsPerson = true
+        }).ToList() ?? new(),
+
+        "codrivers-events-entered" => Data.EventsEntered?.CoDrivers?.Select((x, i) => new RankedItem
+        {
+            Rank = i + 1,
+            Name = $"{x.FirstName} {x.Surname}".Trim(),
+            FlagCode = x.FlagCode,
+            Value = x.Value,
+            Starts = x.Starts,
+            WinRate = x.WinRate,
+            ProfileUrl = $"/PersonProfile?id={x.PersonRowKey}",
+            IsPerson = true
+        }).ToList() ?? new(),
+
+        "cars-events-entered" => Data.EventsEntered?.Cars?.Select((x, i) => new RankedItem
+        {
+            Rank = i + 1,
+            Name = $"{x.Make} {x.Model}".Trim(),
+            FlagCode = "",
+            Value = x.Value,
+            Starts = x.Starts,
+            WinRate = x.WinRate,
+            ProfileUrl = $"/CarProfile?id={x.CarRowKey}",
+            IsPerson = false,
+            VRM = x.VRM
+        }).ToList() ?? new(),
+
+        "drivers-events-finished" => Data.EventsFinished?.Drivers?.Select((x, i) => new RankedItem
+        {
+            Rank = i + 1,
+            Name = $"{x.FirstName} {x.Surname}".Trim(),
+            FlagCode = x.FlagCode,
+            Value = x.Value,
+            Starts = x.Starts,
+            WinRate = x.WinRate,
+            ProfileUrl = $"/PersonProfile?id={x.PersonRowKey}",
+            IsPerson = true
+        }).ToList() ?? new(),
+
+        "codrivers-events-finished" => Data.EventsFinished?.CoDrivers?.Select((x, i) => new RankedItem
+        {
+            Rank = i + 1,
+            Name = $"{x.FirstName} {x.Surname}".Trim(),
+            FlagCode = x.FlagCode,
+            Value = x.Value,
+            Starts = x.Starts,
+            WinRate = x.WinRate,
+            ProfileUrl = $"/PersonProfile?id={x.PersonRowKey}",
+            IsPerson = true
+        }).ToList() ?? new(),
+
+        "cars-events-finished" => Data.EventsFinished?.Cars?.Select((x, i) => new RankedItem
         {
             Rank = i + 1,
             Name = $"{x.Make} {x.Model}".Trim(),
