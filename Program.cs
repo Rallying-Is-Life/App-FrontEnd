@@ -223,6 +223,9 @@ var app = builder.Build();
 // Initialize FlagHelper with configuration for CDN flag URLs
 App_FrontEnd.Helpers.FlagHelper.Initialize(app.Configuration);
 
+// Initialize SiteLogoHelper with configuration for site logo/favicon URLs
+App_FrontEnd.Helpers.SiteLogoHelper.Initialize(app.Configuration);
+
 // Use forwarded headers BEFORE authentication middleware
 app.UseForwardedHeaders();
 
