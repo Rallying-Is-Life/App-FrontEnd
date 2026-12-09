@@ -21,6 +21,8 @@ public class StatisticsResponse
     public CarCategoryStats Cars { get; set; } = new();
     public WoodenSpoonsStats WoodenSpoons { get; set; } = new();
     public BogeyTimesStats BogeyTimes { get; set; } = new();
+    public EventsEnteredStats EventsEntered { get; set; } = new();
+    public EventsFinishedStats EventsFinished { get; set; } = new();
     public DateTimeOffset GeneratedAt { get; set; }
 }
 
@@ -44,6 +46,20 @@ public class WoodenSpoonsStats
 }
 
 public class BogeyTimesStats
+{
+    public List<RankedPerson> Drivers { get; set; } = new();
+    public List<RankedPerson> CoDrivers { get; set; } = new();
+    public List<RankedCar> Cars { get; set; } = new();
+}
+
+public class EventsEnteredStats
+{
+    public List<RankedPerson> Drivers { get; set; } = new();
+    public List<RankedPerson> CoDrivers { get; set; } = new();
+    public List<RankedCar> Cars { get; set; } = new();
+}
+
+public class EventsFinishedStats
 {
     public List<RankedPerson> Drivers { get; set; } = new();
     public List<RankedPerson> CoDrivers { get; set; } = new();
