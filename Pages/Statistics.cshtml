@@ -1,0 +1,299 @@
+@page
+@model App_FrontEnd.Pages.StatisticsModel
+@using App_FrontEnd.Models
+@using App_FrontEnd.Helpers
+@using App_FrontEnd.Pages
+@{
+    ViewData["Title"] = "Statistics & Leaderboards";
+}
+
+<style>
+    .stat-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        height: 100%;
+    }
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .stat-card .card-header {
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 0.75rem 1rem;
+    }
+    .stat-card .card-body {
+        padding: 0.75rem 1rem 1rem;
+    }
+    .ranked-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .ranked-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .ranked-item:last-child {
+        border-bottom: none;
+    }
+    .rank-badge {
+        width: 2.25rem;
+        height: 2.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.875rem;
+        border-radius: 0.375rem;
+        flex-shrink: 0;
+    }
+    .rank-1 { background: linear-gradient(135deg, #ffd700, #ffb300); color: #000; }
+    .rank-2 { background: linear-gradient(135deg, #c0c0c0, #a0a0a0); color: #000; }
+    .rank-3 { background: linear-gradient(135deg, #cd7f32, #b87333); color: #fff; }
+    .rank-other { background: var(--secondary-bg); color: var(--foreground); }
+    .flag-icon {
+        width: 1.5rem;
+        height: 1rem;
+        border-radius: 2px;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+    .item-name {
+        flex: 1;
+        min-width: 0;
+        font-weight: 500;
+        text-decoration: none;
+        color: var(--foreground);
+    }
+    .item-name:hover {
+        color: var(--accent);
+    }
+    .item-vrm {
+        font-size: 0.75rem;
+        color: var(--muted-foreground);
+        font-family: monospace;
+    }
+    .item-stats {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 0.8rem;
+        color: var(--muted-foreground);
+        flex-shrink: 0;
+    }
+    .stat-value {
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--foreground);
+    }
+    .stat-starts {
+        color: var(--muted-foreground);
+    }
+    .stat-rate {
+        color: var(--accent);
+        font-weight: 500;
+    }
+    .card-header-success { background: linear-gradient(135deg, rgba(25,135,84,0.15), rgba(21,107,66,0.15)); border-bottom: 2px solid #198754; }
+    .card-header-primary { background: linear-gradient(135deg, rgba(13,110,253,0.15), rgba(10,88,202,0.15)); border-bottom: 2px solid #0d6efd; }
+    .card-header-info { background: linear-gradient(135deg, rgba(13,202,240,0.15), rgba(10,161,191,0.15)); border-bottom: 2px solid #0dcaf0; }
+    .card-header-danger { background: linear-gradient(135deg, rgba(220,53,69,0.15), rgba(176,42,55,0.15)); border-bottom: 2px solid #dc3545; }
+    .card-header-warning { background: linear-gradient(135deg, rgba(255,193,7,0.15), rgba(217,164,6,0.15)); border-bottom: 2px solid #ffc107; }
+    .empty-state {
+        text-align: center;
+        padding: 2rem;
+        color: var(--muted-foreground);
+    }
+    .empty-state .icon {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+        opacity: 0.5;
+    }
+    .generated-info {
+        font-size: 0.75rem;
+        color: var(--muted-foreground);
+        text-align: right;
+        margin-top: 1rem;
+    }
+</style>
+
+<div class="page-header mb-4">
+    <h1 class="display-5 fw-bold mb-1">Statistics &amp; Leaderboards</h1>
+    <p class="text-muted mb-0">All-time records across all rallies — wins, wooden spoons &amp; bogey times</p>
+</div>
+
+@if (Model.Data == null || 
+    (Model.Data.Drivers?.OverallWins?.Count == 0 && 
+     Model.Data.CoDrivers?.OverallWins?.Count == 0 && 
+     Model.Data.Cars?.OverallWins?.Count == 0))
+{
+    <div class="text-center py-5">
+        <div class="icon">📊</div>
+        <h3>No statistics available yet</h3>
+        <p class="text-muted">Leaderboards will appear once rally results are imported.</p>
+    </div>
+}
+else
+{
+    @* Driver Leaderboards *@
+    <section class="mb-5">
+        <h2 class="h4 mb-3 text-success"><i class="bi bi-trophy-fill me-2"></i>Driver Leaderboards</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_StatCard", new StatCardData 
+                { 
+                    Title = Model.GetCardTitle("drivers-overall"),
+                    ColorClass = "card-header-success",
+                    ValueLabel = Model.GetValueLabel("drivers-overall"),
+                    Items = Model.GetItems("drivers-overall"),
+                    ShowFlag = true
+                })
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_StatCard", new StatCardData 
+                { 
+                    Title = Model.GetCardTitle("drivers-class"),
+                    ColorClass = "card-header-success",
+                    ValueLabel = Model.GetValueLabel("drivers-class"),
+                    Items = Model.GetItems("drivers-class"),
+                    ShowFlag = true
+                })
+            </div>
+        </div>
+    </section>
+
+    @* Co-Driver Leaderboards *@
+    <section class="mb-5">
+        <h2 class="h4 mb-3 text-primary"><i class="bi bi-person-badge-fill me-2"></i>Co-Driver Leaderboards</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_StatCard", new StatCardData 
+                { 
+                    Title = Model.GetCardTitle("codrivers-overall"),
+                    ColorClass = "card-header-primary",
+                    ValueLabel = Model.GetValueLabel("codrivers-overall"),
+                    Items = Model.GetItems("codrivers-overall"),
+                    ShowFlag = true
+                })
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_StatCard", new StatCardData 
+                { 
+                    Title = Model.GetCardTitle("codrivers-class"),
+                    ColorClass = "card-header-primary",
+                    ValueLabel = Model.GetValueLabel("codrivers-class"),
+                    Items = Model.GetItems("codrivers-class"),
+                    ShowFlag = true
+                })
+            </div>
+        </div>
+    </section>
+
+    @* Car Leaderboards *@
+    <section class="mb-5">
+        <h2 class="h4 mb-3 text-info"><i class="bi bi-car-front-fill me-2"></i>Car Leaderboards (by VRM)</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_StatCard", new StatCardData 
+                { 
+                    Title = Model.GetCardTitle("cars-overall"),
+                    ColorClass = "card-header-info",
+                    ValueLabel = Model.GetValueLabel("cars-overall"),
+                    Items = Model.GetItems("cars-overall"),
+                    ShowFlag = false
+                })
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_StatCard", new StatCardData 
+                { 
+                    Title = Model.GetCardTitle("cars-class"),
+                    ColorClass = "card-header-info",
+                    ValueLabel = Model.GetValueLabel("cars-class"),
+                    Items = Model.GetItems("cars-class"),
+                    ShowFlag = false
+                })
+            </div>
+        </div>
+    </section>
+
+    @* Wooden Spoons *@
+    <section class="mb-5">
+        <h2 class="h4 mb-3 text-danger"><i class="bi bi-emoji-frown-fill me-2"></i>Wooden Spoons — Most Retirements</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_StatCard", new StatCardData 
+                { 
+                    Title = Model.GetCardTitle("drivers-retirements"),
+                    ColorClass = "card-header-danger",
+                    ValueLabel = Model.GetValueLabel("drivers-retirements"),
+                    Items = Model.GetItems("drivers-retirements"),
+                    ShowFlag = true
+                })
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_StatCard", new StatCardData 
+                { 
+                    Title = Model.GetCardTitle("codrivers-retirements"),
+                    ColorClass = "card-header-danger",
+                    ValueLabel = Model.GetValueLabel("codrivers-retirements"),
+                    Items = Model.GetItems("codrivers-retirements"),
+                    ShowFlag = true
+                })
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_StatCard", new StatCardData 
+                { 
+                    Title = Model.GetCardTitle("cars-retirements"),
+                    ColorClass = "card-header-danger",
+                    ValueLabel = Model.GetValueLabel("cars-retirements"),
+                    Items = Model.GetItems("cars-retirements"),
+                    ShowFlag = false
+                })
+            </div>
+        </div>
+    </section>
+
+    @* Bogey Times *@
+    <section class="mb-5">
+        <h2 class="h4 mb-3 text-warning"><i class="bi bi-lightning-fill me-2"></i>Bogey Times — Most Hits</h2>
+        <p class="text-muted small mb-3">Bogey time = fastest allowed time on a stage. Hitting it is a <strong>positive</strong> achievement!</p>
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_StatCard", new StatCardData 
+                { 
+                    Title = Model.GetCardTitle("drivers-bogey"),
+                    ColorClass = "card-header-warning",
+                    ValueLabel = Model.GetValueLabel("drivers-bogey"),
+                    Items = Model.GetItems("drivers-bogey"),
+                    ShowFlag = true
+                })
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_StatCard", new StatCardData 
+                { 
+                    Title = Model.GetCardTitle("codrivers-bogey"),
+                    ColorClass = "card-header-warning",
+                    ValueLabel = Model.GetValueLabel("codrivers-bogey"),
+                    Items = Model.GetItems("codrivers-bogey"),
+                    ShowFlag = true
+                })
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_StatCard", new StatCardData 
+                { 
+                    Title = Model.GetCardTitle("cars-bogey"),
+                    ColorClass = "card-header-warning",
+                    ValueLabel = Model.GetValueLabel("cars-bogey"),
+                    Items = Model.GetItems("cars-bogey"),
+                    ShowFlag = false
+                })
+            </div>
+        </div>
+    </section>
+
+    <div class="generated-info">
+        Data generated: @Model.Data.GeneratedAt.ToLocalTime():yyyy-MM-dd HH:mm
+    </div>
+}
