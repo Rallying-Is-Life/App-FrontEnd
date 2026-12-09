@@ -138,7 +138,7 @@ public class StatisticsModel : PageModel
             Value = x.Value,
             Starts = x.Starts,
             WinRate = x.WinRate,
-            ProfileUrl = $"/CarProfile?id={x.VRM}",
+            ProfileUrl = $"/CarProfile?id={x.CarRowKey}",
             IsPerson = false,
             VRM = x.VRM
         }).ToList() ?? new(),
@@ -151,7 +151,7 @@ public class StatisticsModel : PageModel
             Value = x.Value,
             Starts = x.Starts,
             WinRate = x.WinRate,
-            ProfileUrl = $"/CarProfile?id={x.VRM}",
+            ProfileUrl = $"/CarProfile?id={x.CarRowKey}",
             IsPerson = false,
             VRM = x.VRM
         }).ToList() ?? new(),
@@ -188,7 +188,7 @@ public class StatisticsModel : PageModel
             Value = x.Value,
             Starts = x.Starts,
             WinRate = x.WinRate,
-            ProfileUrl = $"/CarProfile?id={x.VRM}",
+            ProfileUrl = $"/CarProfile?id={x.CarRowKey}",
             IsPerson = false,
             VRM = x.VRM
         }).ToList() ?? new(),
@@ -225,7 +225,7 @@ public class StatisticsModel : PageModel
             Value = x.Value,
             Starts = x.Starts,
             WinRate = x.WinRate,
-            ProfileUrl = $"/CarProfile?id={x.VRM}",
+            ProfileUrl = $"/CarProfile?id={x.CarRowKey}",
             IsPerson = false,
             VRM = x.VRM
         }).ToList() ?? new(),

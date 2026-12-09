@@ -68,6 +68,7 @@ public class RankedCar
     public string VRM { get; set; } = "";
     public string Make { get; set; } = "";
     public string Model { get; set; } = "";
+    public string CarRowKey { get; set; } = "";
     public int Value { get; set; }
     public int Starts { get; set; }
     public double WinRate { get; set; }
