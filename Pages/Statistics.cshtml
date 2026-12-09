@@ -20,6 +20,8 @@
         font-weight: 600;
         font-size: 1rem;
         padding: 0.75rem 1rem;
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
     }
     .stat-card .card-body {
         padding: 0.75rem 1rem 1rem;
@@ -96,11 +98,6 @@
         color: var(--accent);
         font-weight: 500;
     }
-    .card-header-success { background: linear-gradient(135deg, rgba(25,135,84,0.15), rgba(21,107,66,0.15)); border-bottom: 2px solid #198754; }
-    .card-header-primary { background: linear-gradient(135deg, rgba(13,110,253,0.15), rgba(10,88,202,0.15)); border-bottom: 2px solid #0d6efd; }
-    .card-header-info { background: linear-gradient(135deg, rgba(13,202,240,0.15), rgba(10,161,191,0.15)); border-bottom: 2px solid #0dcaf0; }
-    .card-header-danger { background: linear-gradient(135deg, rgba(220,53,69,0.15), rgba(176,42,55,0.15)); border-bottom: 2px solid #dc3545; }
-    .card-header-warning { background: linear-gradient(135deg, rgba(255,193,7,0.15), rgba(217,164,6,0.15)); border-bottom: 2px solid #ffc107; }
     .empty-state {
         text-align: center;
         padding: 2rem;
@@ -139,14 +136,12 @@ else
 {
     @* Driver Leaderboards *@
     <section class="mb-5">
-        <h2 class="h4 mb-3 text-success"><i class="bi bi-trophy-fill me-2"></i>Driver Leaderboards</h2>
+        <h2 class="h4 mb-3"><i class="bi bi-trophy-fill me-2"></i>Drivers</h2>
         <div class="row g-4">
             <div class="col-12 col-md-6 col-lg-4">
                 @await Html.PartialAsync("_StatCard", new StatCardData 
                 { 
                     Title = Model.GetCardTitle("drivers-overall"),
-                    ColorClass = "card-header-success",
-                    ValueLabel = Model.GetValueLabel("drivers-overall"),
                     Items = Model.GetItems("drivers-overall"),
                     ShowFlag = true
                 })
@@ -155,8 +150,6 @@ else
                 @await Html.PartialAsync("_StatCard", new StatCardData 
                 { 
                     Title = Model.GetCardTitle("drivers-class"),
-                    ColorClass = "card-header-success",
-                    ValueLabel = Model.GetValueLabel("drivers-class"),
                     Items = Model.GetItems("drivers-class"),
                     ShowFlag = true
                 })
@@ -166,14 +159,12 @@ else
 
     @* Co-Driver Leaderboards *@
     <section class="mb-5">
-        <h2 class="h4 mb-3 text-primary"><i class="bi bi-person-badge-fill me-2"></i>Co-Driver Leaderboards</h2>
+        <h2 class="h4 mb-3"><i class="bi bi-person-badge-fill me-2"></i>Co-Drivers</h2>
         <div class="row g-4">
             <div class="col-12 col-md-6 col-lg-4">
                 @await Html.PartialAsync("_StatCard", new StatCardData 
                 { 
                     Title = Model.GetCardTitle("codrivers-overall"),
-                    ColorClass = "card-header-primary",
-                    ValueLabel = Model.GetValueLabel("codrivers-overall"),
                     Items = Model.GetItems("codrivers-overall"),
                     ShowFlag = true
                 })
@@ -182,8 +173,6 @@ else
                 @await Html.PartialAsync("_StatCard", new StatCardData 
                 { 
                     Title = Model.GetCardTitle("codrivers-class"),
-                    ColorClass = "card-header-primary",
-                    ValueLabel = Model.GetValueLabel("codrivers-class"),
                     Items = Model.GetItems("codrivers-class"),
                     ShowFlag = true
                 })
@@ -193,14 +182,12 @@ else
 
     @* Car Leaderboards *@
     <section class="mb-5">
-        <h2 class="h4 mb-3 text-info"><i class="bi bi-car-front-fill me-2"></i>Car Leaderboards (by VRM)</h2>
+        <h2 class="h4 mb-3"><i class="bi bi-car-front-fill me-2"></i>Cars (by VRM)</h2>
         <div class="row g-4">
             <div class="col-12 col-md-6 col-lg-4">
                 @await Html.PartialAsync("_StatCard", new StatCardData 
                 { 
                     Title = Model.GetCardTitle("cars-overall"),
-                    ColorClass = "card-header-info",
-                    ValueLabel = Model.GetValueLabel("cars-overall"),
                     Items = Model.GetItems("cars-overall"),
                     ShowFlag = false
                 })
@@ -209,8 +196,6 @@ else
                 @await Html.PartialAsync("_StatCard", new StatCardData 
                 { 
                     Title = Model.GetCardTitle("cars-class"),
-                    ColorClass = "card-header-info",
-                    ValueLabel = Model.GetValueLabel("cars-class"),
                     Items = Model.GetItems("cars-class"),
                     ShowFlag = false
                 })
@@ -220,14 +205,12 @@ else
 
     @* Wooden Spoons *@
     <section class="mb-5">
-        <h2 class="h4 mb-3 text-danger"><i class="bi bi-emoji-frown-fill me-2"></i>Wooden Spoons — Most Retirements</h2>
+        <h2 class="h4 mb-3"><i class="bi bi-emoji-frown-fill me-2"></i>Wooden Spoons</h2>
         <div class="row g-4">
             <div class="col-12 col-md-6 col-lg-4">
                 @await Html.PartialAsync("_StatCard", new StatCardData 
                 { 
                     Title = Model.GetCardTitle("drivers-retirements"),
-                    ColorClass = "card-header-danger",
-                    ValueLabel = Model.GetValueLabel("drivers-retirements"),
                     Items = Model.GetItems("drivers-retirements"),
                     ShowFlag = true
                 })
@@ -236,8 +219,6 @@ else
                 @await Html.PartialAsync("_StatCard", new StatCardData 
                 { 
                     Title = Model.GetCardTitle("codrivers-retirements"),
-                    ColorClass = "card-header-danger",
-                    ValueLabel = Model.GetValueLabel("codrivers-retirements"),
                     Items = Model.GetItems("codrivers-retirements"),
                     ShowFlag = true
                 })
@@ -246,8 +227,6 @@ else
                 @await Html.PartialAsync("_StatCard", new StatCardData 
                 { 
                     Title = Model.GetCardTitle("cars-retirements"),
-                    ColorClass = "card-header-danger",
-                    ValueLabel = Model.GetValueLabel("cars-retirements"),
                     Items = Model.GetItems("cars-retirements"),
                     ShowFlag = false
                 })
@@ -257,15 +236,13 @@ else
 
     @* Bogey Times *@
     <section class="mb-5">
-        <h2 class="h4 mb-3 text-warning"><i class="bi bi-lightning-fill me-2"></i>Bogey Times — Most Hits</h2>
+        <h2 class="h4 mb-3"><i class="bi bi-lightning-fill me-2"></i>Bogey Times</h2>
         <p class="text-muted small mb-3">Bogey time = fastest allowed time on a stage. Hitting it is a <strong>positive</strong> achievement!</p>
         <div class="row g-4">
             <div class="col-12 col-md-6 col-lg-4">
                 @await Html.PartialAsync("_StatCard", new StatCardData 
                 { 
                     Title = Model.GetCardTitle("drivers-bogey"),
-                    ColorClass = "card-header-warning",
-                    ValueLabel = Model.GetValueLabel("drivers-bogey"),
                     Items = Model.GetItems("drivers-bogey"),
                     ShowFlag = true
                 })
@@ -274,8 +251,6 @@ else
                 @await Html.PartialAsync("_StatCard", new StatCardData 
                 { 
                     Title = Model.GetCardTitle("codrivers-bogey"),
-                    ColorClass = "card-header-warning",
-                    ValueLabel = Model.GetValueLabel("codrivers-bogey"),
                     Items = Model.GetItems("codrivers-bogey"),
                     ShowFlag = true
                 })
@@ -284,8 +259,6 @@ else
                 @await Html.PartialAsync("_StatCard", new StatCardData 
                 { 
                     Title = Model.GetCardTitle("cars-bogey"),
-                    ColorClass = "card-header-warning",
-                    ValueLabel = Model.GetValueLabel("cars-bogey"),
                     Items = Model.GetItems("cars-bogey"),
                     ShowFlag = false
                 })

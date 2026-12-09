@@ -48,36 +48,19 @@ public class StatisticsModel : PageModel
 
     public string GetCardTitle(string category) => category switch
     {
-        "drivers-overall" => "Drivers — Overall Wins",
-        "drivers-class" => "Drivers — Class Wins",
-        "codrivers-overall" => "Co-Drivers — Overall Wins",
-        "codrivers-class" => "Co-Drivers — Class Wins",
-        "cars-overall" => "Cars — Overall Wins",
-        "cars-class" => "Cars — Class Wins",
-        "drivers-retirements" => "Wooden Spoon — Drivers (Most Retirements)",
-        "codrivers-retirements" => "Wooden Spoon — Co-Drivers (Most Retirements)",
-        "cars-retirements" => "Wooden Spoon — Cars (Most Retirements)",
-        "drivers-bogey" => "Bogey Times — Drivers (Most Hits)",
-        "codrivers-bogey" => "Bogey Times — Co-Drivers (Most Hits)",
-        "cars-bogey" => "Bogey Times — Cars (Most Hits)",
+        "drivers-overall" => "Overall Wins",
+        "drivers-class" => "Class Wins",
+        "codrivers-overall" => "Overall Wins",
+        "codrivers-class" => "Class Wins",
+        "cars-overall" => "Overall Wins",
+        "cars-class" => "Class Wins",
+        "drivers-retirements" => "Most Retirements",
+        "codrivers-retirements" => "Most Retirements",
+        "cars-retirements" => "Most Retirements",
+        "drivers-bogey" => "Most Bogey Hits",
+        "codrivers-bogey" => "Most Bogey Hits",
+        "cars-bogey" => "Most Bogey Hits",
         _ => category
-    };
-
-    public string GetCardColor(string category) => category switch
-    {
-        var c when c.EndsWith("-overall") || c.EndsWith("-class") => "success",
-        var c when c.EndsWith("-retirements") => "danger",
-        var c when c.EndsWith("-bogey") => "warning",
-        _ => "secondary"
-    };
-
-    public string GetValueLabel(string category) => category switch
-    {
-        var c when c.EndsWith("-overall") => "Overall Wins",
-        var c when c.EndsWith("-class") => "Class Wins",
-        var c when c.EndsWith("-retirements") => "Retirements",
-        var c when c.EndsWith("-bogey") => "Bogey Hits",
-        _ => "Value"
     };
 
     public List<RankedItem> GetItems(string category) => category switch
