@@ -1,12 +1,23 @@
 @page
 @model App_FrontEnd.Pages.CarProfile
 @{
-ViewData["Title"] = "Car Profile";
+    ViewData["Title"] = "Car Profile";
 }
 <div class="card-modern p-4 mb-4">
 <h2>Car Profile</h2>
 <div class="row align-items-center g-3 mb-3">
-<div class="col"><h3 class="mb-1">@Model.Make @Model.Model</h3><p class="card-text mb-0">VRM: @Model.VRM</p></div>
+<div class="col">
+<h3 class="mb-1">@Model.Make @Model.Model</h3>
+<p class="card-text mb-0">VRM: @Model.VRM</p>
+</div>
+<div class="col-auto">
+    <!-- DVLA Status Badge -->
+    <span class="badge @Model.DvlaStatusBadgeClass fs-6 px-3 py-2 d-inline-flex align-items-center gap-2"
+          title="@Model.DvlaStatusLabel">
+        <span>@Model.DvlaStatusIcon</span>
+        <span>@Model.DvlaStatusLabel</span>
+    </span>
+</div>
 </div>
 <div class="row g-3">
 <div class="col-12">

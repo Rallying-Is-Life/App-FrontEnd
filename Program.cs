@@ -4,9 +4,12 @@ using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
-using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.Extensions.Http.Resilience;
+using Microsoft.Extensions.Options;
 using Microsoft.Identity.Web;
 using Microsoft.Identity.Web.UI;
+using Polly;
+using App_FrontEnd.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -123,6 +126,33 @@ if (isDevelopment && apiBaseUrlUri.Host.Equals("rallyingislife-api.azurewebsites
 
 // Register validated ApiBaseUrl as singleton for DI
 builder.Services.AddSingleton(apiBaseUrlConfig);
+
+// Bind DVLA Vehicle Service configuration
+builder.Services.Configure<DvlaVehicleServiceOptions>(builder.Configuration.GetSection("DvlaVehicleService"));
+
+// Register DVLA Vehicle Enquiry Service with named HttpClient and resilience
+builder.Services.AddHttpClient("Dvla", (sp, client) =>
+{
+    var opts = sp.GetRequiredService<IOptions<DvlaVehicleServiceOptions>>().Value;
+    client.BaseAddress = new Uri(opts.BaseUrl);
+    client.DefaultRequestHeaders.Add("x-api-key", opts.ApiKey);
+    client.Timeout = opts.Timeout;
+})
+.AddStandardResilienceHandler(options =>
+{
+    // Retry on 429/5xx with exponential backoff
+    options.Retry.MaxRetryAttempts = 3;
+    options.Retry.Delay = TimeSpan.FromSeconds(1);
+    options.Retry.BackoffType = DelayBackoffType.Exponential;
+    options.Retry.UseJitter = true;
+    options.Retry.ShouldHandle = args => ValueTask.FromResult(
+        args.Outcome.Result?.StatusCode is System.Net.HttpStatusCode.TooManyRequests
+        or System.Net.HttpStatusCode.InternalServerError
+        or System.Net.HttpStatusCode.ServiceUnavailable
+    );
+});
+
+builder.Services.AddScoped<IDvlaVehicleService, DvlaVehicleService>();
 
 builder.Services.AddRazorPages();
 
