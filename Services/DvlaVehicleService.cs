@@ -18,11 +18,11 @@ namespace App_FrontEnd.Services
         private static DateTime _lastRequestTime = DateTime.MinValue;
 
         public DvlaVehicleService(
-            HttpClient httpClient,
+            IHttpClientFactory httpClientFactory,
             IOptions<DvlaVehicleServiceOptions> options,
             ILogger<DvlaVehicleService> logger)
         {
-            _httpClient = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
+            _httpClient = httpClientFactory?.CreateClient("Dvla") ?? throw new ArgumentNullException(nameof(httpClientFactory));
             _options = options?.Value ?? throw new ArgumentNullException(nameof(options));
             _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
