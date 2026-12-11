@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Microsoft.Extensions.Options;
 using App_FrontEnd.Models;
 
@@ -80,7 +81,7 @@ namespace App_FrontEnd.Services
                 {
                     case HttpStatusCode.OK:
                         var responseJson = await response.Content.ReadAsStringAsync(ct);
-                        var vehicle = JsonSerializer.Deserialize<DvlaVehicleResponse>(responseJson, JsonOptions);
+                        var vehicle = ParseDvlaResponse(responseJson);
                         if (vehicle != null)
                         {
                             _logger.LogInformation("DVLA lookup success for VRM {Vrm}: {Make} {Colour}", MaskVrm(normalizedVrm), vehicle.Make, vehicle.Colour);
@@ -137,6 +138,48 @@ namespace App_FrontEnd.Services
             PropertyNameCaseInsensitive = true,
             AllowTrailingCommas = true
         };
+
+        private static DvlaVehicleResponse? ParseDvlaResponse(string json)
+        {
+            try
+            {
+                var node = JsonNode.Parse(json);
+                if (node == null) return null;
+
+                return new DvlaVehicleResponse
+                {
+                    RegistrationNumber = node["registrationNumber"]?.GetValue<string>() ?? string.Empty,
+                    Make = node["make"]?.GetValue<string>() ?? string.Empty,
+                    EngineCapacity = node["engineCapacity"]?.GetValue<int?>(),
+                    Colour = node["colour"]?.GetValue<string>() ?? string.Empty,
+                    FuelType = node["fuelType"]?.GetValue<string>() ?? string.Empty,
+                    YearOfFirstRegistration = node["yearOfFirstRegistration"]?.GetValue<int?>(),
+                    YearOfManufacture = node["yearOfManufacture"]?.GetValue<int?>(),
+                    Co2Emissions = node["co2Emissions"]?.GetValue<int?>(),
+                    EuroStatus = node["euroStatus"]?.GetValue<string>() ?? string.Empty,
+                    MotStatus = node["motStatus"]?.GetValue<string>() ?? string.Empty,
+                    TaxStatus = node["taxStatus"]?.GetValue<string>() ?? string.Empty,
+                    VehicleStatus = node["vehicleStatus"]?.GetValue<string>() ?? string.Empty,
+                    MarkedAsScrapped = node["markedAsScrapped"]?.GetValue<bool>() ?? false,
+                    MarkedForExport = node["markedForExport"]?.GetValue<bool>() ?? false,
+                    RevenueWeight = node["revenueWeight"]?.GetValue<int?>(),
+                    TypeApproval = node["typeApproval"]?.GetValue<string>() ?? string.Empty,
+                    WheelPlan = node["wheelPlan"]?.GetValue<string>() ?? string.Empty,
+                    RealDrivingEmissions = node["realDrivingEmissions"]?.GetValue<string>() ?? string.Empty,
+                    AutomatedVehicle = node["automatedVehicle"]?.GetValue<bool>() ?? false,
+                    ArtEndDate = node["artEndDate"]?.GetValue<string>() ?? string.Empty,
+                    DateOfLastV5CIssued = node["dateOfLastV5CIssued"]?.GetValue<string>() ?? string.Empty,
+                    MonthOfFirstRegistration = node["monthOfFirstRegistration"]?.GetValue<int?>(),
+                    MonthOfFirstRegistrationWithDVLA = node["monthOfFirstRegistrationWithDVLA"]?.GetValue<int?>(),
+                    TaxDueDate = node["taxDueDate"]?.GetValue<string>() ?? string.Empty,
+                    MotExpiry = node["motExpiry"]?.GetValue<string>() ?? string.Empty,
+                };
+            }
+            catch
+            {
+                return null;
+            }
+        }
 
         /// <summary>
         /// Normalizes a VRM by removing spaces and non-alphanumeric characters, converting to uppercase.
