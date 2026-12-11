@@ -148,37 +148,75 @@ namespace App_FrontEnd.Services
 
                 return new DvlaVehicleResponse
                 {
-                    RegistrationNumber = node["registrationNumber"]?.GetValue<string>() ?? string.Empty,
-                    Make = node["make"]?.GetValue<string>() ?? string.Empty,
-                    EngineCapacity = node["engineCapacity"]?.GetValue<int?>(),
-                    Colour = node["colour"]?.GetValue<string>() ?? string.Empty,
-                    FuelType = node["fuelType"]?.GetValue<string>() ?? string.Empty,
-                    YearOfFirstRegistration = node["yearOfFirstRegistration"]?.GetValue<int?>(),
-                    YearOfManufacture = node["yearOfManufacture"]?.GetValue<int?>(),
-                    Co2Emissions = node["co2Emissions"]?.GetValue<int?>(),
-                    EuroStatus = node["euroStatus"]?.GetValue<string>() ?? string.Empty,
-                    MotStatus = node["motStatus"]?.GetValue<string>() ?? string.Empty,
-                    TaxStatus = node["taxStatus"]?.GetValue<string>() ?? string.Empty,
-                    VehicleStatus = node["vehicleStatus"]?.GetValue<string>() ?? string.Empty,
-                    MarkedAsScrapped = node["markedAsScrapped"]?.GetValue<bool>() ?? false,
-                    MarkedForExport = node["markedForExport"]?.GetValue<bool>() ?? false,
-                    RevenueWeight = node["revenueWeight"]?.GetValue<int?>(),
-                    TypeApproval = node["typeApproval"]?.GetValue<string>() ?? string.Empty,
-                    WheelPlan = node["wheelPlan"]?.GetValue<string>() ?? string.Empty,
-                    RealDrivingEmissions = node["realDrivingEmissions"]?.GetValue<string>() ?? string.Empty,
-                    AutomatedVehicle = node["automatedVehicle"]?.GetValue<bool>() ?? false,
-                    ArtEndDate = node["artEndDate"]?.GetValue<string>() ?? string.Empty,
-                    DateOfLastV5CIssued = node["dateOfLastV5CIssued"]?.GetValue<string>() ?? string.Empty,
-                    MonthOfFirstRegistration = node["monthOfFirstRegistration"]?.GetValue<int?>(),
-                    MonthOfFirstRegistrationWithDVLA = node["monthOfFirstRegistrationWithDVLA"]?.GetValue<int?>(),
-                    TaxDueDate = node["taxDueDate"]?.GetValue<string>() ?? string.Empty,
-                    MotExpiry = node["motExpiry"]?.GetValue<string>() ?? string.Empty,
+                    RegistrationNumber = GetString(node, "registrationNumber"),
+                    Make = GetString(node, "make"),
+                    EngineCapacity = GetInt(node, "engineCapacity"),
+                    Colour = GetString(node, "colour"),
+                    FuelType = GetString(node, "fuelType"),
+                    YearOfFirstRegistration = GetInt(node, "yearOfFirstRegistration"),
+                    YearOfManufacture = GetInt(node, "yearOfManufacture"),
+                    Co2Emissions = GetInt(node, "co2Emissions"),
+                    EuroStatus = GetString(node, "euroStatus"),
+                    MotStatus = GetString(node, "motStatus"),
+                    TaxStatus = GetString(node, "taxStatus"),
+                    VehicleStatus = GetString(node, "vehicleStatus"),
+                    MarkedAsScrapped = GetBool(node, "markedAsScrapped"),
+                    MarkedForExport = GetBool(node, "markedForExport"),
+                    RevenueWeight = GetInt(node, "revenueWeight"),
+                    TypeApproval = GetString(node, "typeApproval"),
+                    WheelPlan = GetString(node, "wheelPlan"),
+                    RealDrivingEmissions = GetString(node, "realDrivingEmissions"),
+                    AutomatedVehicle = GetBool(node, "automatedVehicle"),
+                    ArtEndDate = GetString(node, "artEndDate"),
+                    DateOfLastV5CIssued = GetString(node, "dateOfLastV5CIssued"),
+                    MonthOfFirstRegistration = GetInt(node, "monthOfFirstRegistration"),
+                    MonthOfFirstRegistrationWithDVLA = GetInt(node, "monthOfFirstRegistrationWithDVLA"),
+                    TaxDueDate = GetString(node, "taxDueDate"),
+                    MotExpiry = GetString(node, "motExpiry"),
                 };
             }
             catch
             {
                 return null;
             }
+        }
+
+        private static string GetString(JsonNode node, string propertyName)
+        {
+            var value = node[propertyName];
+            if (value == null) return string.Empty;
+            return value.GetValue<string>() ?? string.Empty;
+        }
+
+        private static int? GetInt(JsonNode node, string propertyName)
+        {
+            var value = node[propertyName];
+            if (value == null) return null;
+
+            // Handle both numeric and string representations
+            if (value is JsonValue jsonValue)
+            {
+                if (jsonValue.TryGetValue<int>(out int intResult))
+                    return intResult;
+                if (jsonValue.TryGetValue<string>(out string strResult) && int.TryParse(strResult, out int parsed))
+                    return parsed;
+            }
+            return null;
+        }
+
+        private static bool GetBool(JsonNode node, string propertyName)
+        {
+            var value = node[propertyName];
+            if (value == null) return false;
+
+            if (value is JsonValue jsonValue)
+            {
+                if (jsonValue.TryGetValue<bool>(out bool boolResult))
+                    return boolResult;
+                if (jsonValue.TryGetValue<string>(out string strResult))
+                    return bool.TryParse(strResult, out bool parsed) && parsed;
+            }
+            return false;
         }
 
         /// <summary>
