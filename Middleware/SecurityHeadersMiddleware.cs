@@ -84,6 +84,19 @@ public class SecurityHeadersMiddleware
             }
         }
 
+        // Automatically include ApiBaseUrl in connect-src if configured
+        var apiBaseUrl = configuration["ApiBaseUrl"]
+                         ?? Environment.GetEnvironmentVariable("ApiBaseUrl");
+        var connectSources = new List<string>(options.ConnectSources ?? Array.Empty<string>());
+        if (!string.IsNullOrEmpty(apiBaseUrl))
+        {
+            var baseHost = new Uri(apiBaseUrl).GetLeftPart(UriPartial.Authority);
+            if (!connectSources.Contains(baseHost, StringComparer.OrdinalIgnoreCase))
+            {
+                connectSources.Add(baseHost);
+            }
+        }
+
         var directives = new List<string>
         {
             "default-src 'self'",
@@ -94,7 +107,7 @@ public class SecurityHeadersMiddleware
             "img-src 'self' data: " + Join(imageSources),
             "script-src 'self' " + Join(options.ScriptSources),
             "style-src 'self' " + Join(options.StyleSources),
-            "connect-src 'self' " + Join(options.ConnectSources),
+            "connect-src 'self' " + Join(connectSources),
             "frame-src 'self' " + Join(options.FrameSources),
             "form-action 'self' " + Join(options.FormActionSources),
             "manifest-src 'self'",
