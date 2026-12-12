@@ -44,7 +44,6 @@
                                 <tbody>
                                     @foreach (var e in Model.Events)
                                     {
-                                        var logoUrl = App_FrontEnd.Helpers.CarLogoHelper.GetLogoUrl(e.carMake);
                                         <tr>
                                             <td>@e.year</td>
                                             <td>
@@ -62,7 +61,11 @@
                                             <td>
                                                 @if (!string.IsNullOrEmpty(e.carMake))
                                                 {
-                                                    <img src="@logoUrl" alt="@e.carMake" style="height:22px; width:auto; object-fit:contain; vertical-align:middle; margin-right:6px;" onerror="this.style.display='none'" />
+                                                    var logoUrl = App_FrontEnd.Helpers.CarLogoHelper.GetLogoUrl(e.carMake);
+                                                    if (!string.IsNullOrEmpty(logoUrl))
+                                                    {
+                                                        <img src="@logoUrl" alt="@e.carMake" style="height:22px; width:auto; object-fit:contain; vertical-align:middle; margin-right:6px;" onerror="this.style.display='none'" />
+                                                    }
                                                     <strong>@e.carMake @e.carModel</strong>
                                                 }
                                                 else
