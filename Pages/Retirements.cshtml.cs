@@ -1,3 +1,4 @@
+using App_FrontEnd.Helpers;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Net.Http.Json;
 using Microsoft.Extensions.Configuration;
@@ -47,9 +48,7 @@ namespace App_FrontEnd.Pages
             // Get retirements data
             try
             {
-                var url = $"/leaderboard/retirements?id={RallyRowKey}";
-                if (!string.IsNullOrEmpty(ClassId))
-                    url += $"&classId={ClassId}";
+                var url = $"/leaderboard/retirements?id={RallyRowKey}" + ClassFilterUrl.QueryFragment(ClassId);
 
                 var data = await c.GetFromJsonAsync<RetirementsResponse>(url);
                 if (data != null)

@@ -29,7 +29,7 @@
                 {
                     var isActive = string.Equals(cls, Model.ClassId, StringComparison.OrdinalIgnoreCase);
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link @(isActive ? "active" : "")" href="/Retirements?id=@Model.RallyRowKey&classId=@cls" role="tab">Class @cls</a>
+                        <a class="nav-link @(isActive ? "active" : "")" href="@App_FrontEnd.Helpers.ClassFilterUrl.PageUrl("/Retirements", Model.RallyRowKey, cls)" role="tab">Class @cls</a>
                     </li>
                 }
             }

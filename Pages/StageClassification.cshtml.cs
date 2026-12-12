@@ -1,3 +1,4 @@
+using App_FrontEnd.Helpers;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Net.Http.Json;
 using Microsoft.Extensions.Configuration;
@@ -84,9 +85,7 @@ namespace App_FrontEnd.Pages
                 // Get stage classification if stage selected
                 try
                 {
-                    var url = $"/leaderboard/stage?id={RallyRowKey}&stageSeq={SelectedStageSeq.Value}";
-                    if (!string.IsNullOrEmpty(ClassId))
-                        url += $"&classId={ClassId}";
+                    var url = $"/leaderboard/stage?id={RallyRowKey}&stageSeq={SelectedStageSeq.Value}" + ClassFilterUrl.QueryFragment(ClassId);
 
                     var data = await c.GetFromJsonAsync<StageClassificationResponse>(url);
                     if (data != null)
