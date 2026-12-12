@@ -64,7 +64,7 @@
                                                     var logoUrl = App_FrontEnd.Helpers.CarLogoHelper.GetLogoUrl(e.carMake);
                                                     if (!string.IsNullOrEmpty(logoUrl))
                                                     {
-                                                        <img src="@logoUrl" alt="@e.carMake" class="ril-logo-car-inline" onerror="this.style.display='none'" />
+                                                        <img src="@logoUrl" alt="@e.carMake" class="ril-logo-car-inline ril-img-hide-on-error" />
                                                     }
                                                     <strong>@e.carMake @e.carModel</strong>
                                                 }

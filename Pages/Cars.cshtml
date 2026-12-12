@@ -19,7 +19,7 @@ var qv = Request.Query["q"].ToString() ?? "";
         var logoUrl = App_FrontEnd.Helpers.CarLogoHelper.GetLogoUrl(c.Make);
         if (!string.IsNullOrEmpty(logoUrl))
         {
-            <img src="@logoUrl" alt="@c.Make" class="ril-logo-car" onerror="this.style.display='none'" />
+            <img src="@logoUrl" alt="@c.Make" class="ril-logo-car ril-img-hide-on-error" />
         }
     }
     <a class="text-decoration-none" href="/CarProfile?id=@c.RowKey"><strong>@c.Make @c.Model</strong></a></td><td><span class="reg-plate">@c.VRM</span></td></tr>
