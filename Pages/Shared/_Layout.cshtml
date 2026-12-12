@@ -48,7 +48,7 @@
                         }
                     </ul>
                 </div>
-                <button onclick="toggleTheme()" class="btn btn-sm btn-outline-secondary">Light/Dark</button>
+                <button class="btn btn-sm btn-outline-secondary" id="themeToggle" aria-label="Toggle theme">Light/Dark</button>
             </div>
         </nav>
     </header>
@@ -58,6 +58,7 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/image-error-handling.js" asp-append-version="true"></script>
+    <script src="~/js/theme-toggle.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

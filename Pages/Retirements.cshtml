@@ -40,11 +40,11 @@
         <table class="table table-sm table-striped table-hover table-bordered rounded table-container">
             <thead class="table-dark">
                 <tr>
-                    <th class="text-center" style="width:80px;">Car #</th>
+                    <th class="text-center w-col-80">Car #</th>
                     <th>Driver</th>
                     <th>Co-Driver</th>
-                    <th class="text-center" style="width:100px;">Class</th>
-                    <th class="text-center" style="width:100px;">Stages Done</th>
+                    <th class="text-center w-col-100">Class</th>
+                    <th class="text-center w-col-100">Stages Done</th>
                     <th>Status / Reason</th>
                 </tr>
             </thead>
@@ -77,7 +77,3 @@
     }
     <p class="text-muted small mt-2">Total retirements: @Model.TotalCount</p>
 </div>
-<style>
-.hover-lift { transition: transform .15s ease, box-shadow .15s ease; }
-.hover-lift:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.15); }
-</style>
