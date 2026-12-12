@@ -1,7 +1,10 @@
 @page
 @model App_FrontEnd.Pages.CrewDetail
 @{
-    ViewData["Title"] = "Crew Detail";
+    var driver = string.IsNullOrEmpty(Model.DriverName) ? "Driver" : Model.DriverName;
+    var coDriver = string.IsNullOrEmpty(Model.CoDriverName) ? "Co-Driver" : Model.CoDriverName;
+    var rally = string.IsNullOrEmpty(Model.RallyName) ? "Rally" : Model.RallyName;
+    ViewData["Title"] = $"{driver} / {coDriver} - {rally}";
 }
 <div class="card-modern p-4 mb-4">
     @if (!string.IsNullOrEmpty(Model.RallyName))
