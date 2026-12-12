@@ -12,9 +12,7 @@
     }
     string DateDisplay = FormatDateRange();
     bool IsMultiDay = Model.EndDate.HasValue && Model.EndDate.Value != Model.EventDate;
-}
-@{
-    ViewData["Title"] = "Rally Profile";
+    ViewData["Title"] = $"{Model.EventDate.Year} {Model.RallyName}";
 }
 <div class="card-modern p-4 mb-4">
     @if (!string.IsNullOrEmpty(Model.LogoUrl) && !string.IsNullOrEmpty(Model.RallyName) && Model.EventDate != null)
