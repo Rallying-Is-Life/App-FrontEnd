@@ -39,9 +39,12 @@
                         <td>@e.Driver</td>
                         <td>@e.CoDriver</td>
                         <td>
-                            @if (!string.IsNullOrEmpty(e.Car.LogoUrl))
+                            @{
+                                var logoUrl = App_FrontEnd.Helpers.CarLogoHelper.GetLogoUrl(e.Car.Make);
+                            }
+                            @if (!string.IsNullOrEmpty(logoUrl))
                             {
-                                <img src="@e.Car.LogoUrl" alt="@e.Car.Make" style="height:22px; object-fit:contain;" onerror="this.style.display='none'" />
+                                <img src="@logoUrl" alt="@e.Car.Make" class="ril-logo-car ril-img-hide-on-error" />
                             }
                             <strong>@e.Car.Make @e.Car.Model</strong>
                         </td>

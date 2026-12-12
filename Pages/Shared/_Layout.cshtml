@@ -7,7 +7,6 @@
     <link rel="icon" type="image/svg+xml" href="@App_FrontEnd.Helpers.SiteLogoHelper.GetFaviconUrl()" />
     <link rel="apple-touch-icon" href="@App_FrontEnd.Helpers.SiteLogoHelper.GetFaviconUrl()" />
 }
-<script type="importmap"></script>
 <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
 <link rel="stylesheet" href="~/css/brand.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -20,7 +19,7 @@
                 <a class="navbar-brand d-flex align-items-center" asp-area="" asp-page="/Index">
                     @if (App_FrontEnd.Helpers.SiteLogoHelper.IsConfigured)
                     {
-                        <img src="@App_FrontEnd.Helpers.SiteLogoHelper.GetLogoUrl()" alt="Love Rallying logo" class="me-2" style="height: 32px; width: auto;" />
+                        <img src="@App_FrontEnd.Helpers.SiteLogoHelper.GetLogoUrl()" alt="Love Rallying logo" class="me-2 ril-logo-site" />
                     }
                     Love Rallying
                 </a>
@@ -48,7 +47,7 @@
                         }
                     </ul>
                 </div>
-                <button onclick="toggleTheme()" class="btn btn-sm btn-outline-secondary">Light/Dark</button>
+                <button class="btn btn-sm btn-outline-secondary" id="themeToggle" aria-label="Toggle theme">Light/Dark</button>
             </div>
         </nav>
     </header>
@@ -57,6 +56,8 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/image-error-handling.js" asp-append-version="true"></script>
+    <script src="~/js/theme-toggle.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -17,11 +17,11 @@
                     <div class="d-flex align-items-center gap-2">
                         @if (!string.IsNullOrEmpty(c.LogoUrl))
                         {
-                            <img loading="lazy" src="@c.LogoUrl" alt="" style="width:32px;height:32px;object-fit:contain;" />
+                            <img loading="lazy" src="@c.LogoUrl" alt="" class="ril-logo-club-small" />
                         }
                         else
                         {
-                            <span style="display:inline-block;width:32px;height:32px;" aria-label="no logo"></span>
+                            <span class="ril-logo-club-small ril-logo-club-small-placeholder" aria-label="no logo"></span>
                         }
                         <a class="text-decoration-none" href="/ClubProfile?id=@c.RowKey">@c.ClubName</a>
                     </div>

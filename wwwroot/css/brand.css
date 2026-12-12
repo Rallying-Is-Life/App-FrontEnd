@@ -373,6 +373,173 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
   vertical-align: middle;
 }
 
+/* ---- Image sizing classes (avoid inline styles blocked by CSP) ---- */
+.ril-logo-site {
+  height: 32px;
+  width: auto;
+}
+
+.ril-logo-car {
+  height: 22px;
+  width: auto;
+  object-fit: contain;
+}
+
+.ril-logo-car-inline {
+  height: 22px;
+  width: auto;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.ril-logo-rally {
+  max-width: 150px;
+  max-height: 150px;
+  object-fit: contain;
+}
+
+.ril-logo-club {
+  max-width: 120px;
+  max-height: 120px;
+  object-fit: contain;
+}
+
+.ril-logo-club-small {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.ril-flag-user {
+  height: 48px;
+  width: auto;
+}
+
+.ril-flag-crew {
+  width: 24px;
+  height: 16px;
+}
+
+.ril-flag-crew-small {
+  width: 20px;
+  height: 14px;
+}
+
+.ril-flag {
+  height: 20px;
+  width: auto;
+}
+
+.ril-flag-inline {
+  height: 20px;
+  width: auto;
+  margin-left: 8px;
+}
+
+/* ---- Statistics page ---- */
+.ranked-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ranked-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.ranked-item:last-child {
+  border-bottom: none;
+}
+.rank-badge {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: 0.375rem;
+  flex-shrink: 0;
+}
+.rank-1 { background: linear-gradient(135deg, #ffd700, #ffb300); color: #000; }
+.rank-2 { background: linear-gradient(135deg, #c0c0c0, #a0a0a0); color: #000; }
+.rank-3 { background: linear-gradient(135deg, #cd7f32, #b87333); color: #fff; }
+.rank-other { background: var(--secondary-bg); color: var(--foreground); }
+.item-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--foreground);
+}
+.item-name:hover {
+  color: var(--accent);
+}
+.item-vrm {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  font-family: monospace;
+}
+.item-stats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+.stat-value {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--foreground);
+}
+.stat-starts {
+  color: var(--muted-foreground);
+}
+.stat-rate {
+  color: var(--accent);
+  font-weight: 500;
+}
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted-foreground);
+}
+.empty-state .icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  opacity: 0.5;
+}
+.generated-info {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  text-align: right;
+  margin-top: 1rem;
+}
+
+/* Statistics page - card styles */
+.stat-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.stat-card .card-header {
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+.stat-card .card-body {
+  padding: 0.75rem 1rem 1rem;
+}
+
 /* ---- Footer ---- */
 .ril-footer {
   border-top: 1px solid var(--ril-border);
@@ -384,4 +551,19 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
   .ril-card-link {
     transition: none;
   }
+}
+
+/* Table column width utilities */
+.w-col-60 { width: 60px !important; }
+.w-col-80 { width: 80px !important; }
+.w-col-100 { width: 100px !important; }
+.w-col-120 { width: 120px !important; }
+.w-col-200 { width: 200px !important; }
+
+/* Club logo placeholder */
+.ril-logo-club-small-placeholder {
+  display: inline-block;
+  background: var(--ril-border);
+  width: 32px;
+  height: 32px;
 }

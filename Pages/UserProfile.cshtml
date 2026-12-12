@@ -53,7 +53,7 @@
     <div class="col-12">
         @if (!string.IsNullOrEmpty(Model.FlagUrl))
         {
-            <img src="@Model.FlagUrl" alt="Flag" style="height: 48px; width: auto;" />
+            <img src="@Model.FlagUrl" alt="Flag" class="ril-flag-user" />
         }
         else
         {
@@ -84,21 +84,5 @@
 </form>
 
 @section Scripts {
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const countrySelect = document.getElementById('countrySelect');
-            const regionSelect = document.getElementById('regionSelect');
-            const showRegionCheckbox = document.getElementById('showRegion');
-
-            function updateRegionVisibility() {
-                const isGB = countrySelect.value === 'GB';
-                regionSelect.disabled = !isGB;
-                showRegionCheckbox.disabled = !isGB;
-                showRegionCheckbox.checked = isGB;
-            }
-
-            countrySelect.addEventListener('change', updateRegionVisibility);
-            updateRegionVisibility();
-        });
-    </script>
+    <script src="~/js/user-profile.js" asp-append-version="true"></script>
 }
