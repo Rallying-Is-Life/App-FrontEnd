@@ -2,9 +2,10 @@
 // Loaded from same-origin script file (CSP compliant)
 
 document.addEventListener('DOMContentLoaded', function () {
-    const apiBase = window.RallyApiBaseUrl;
+    const meta = document.querySelector('meta[name="rally-api-base-url"]');
+    const apiBase = meta ? meta.getAttribute('content') : null;
     if (!apiBase) {
-        console.error("ApiBaseUrl not configured (window.RallyApiBaseUrl not set)");
+        console.error("ApiBaseUrl not configured (meta[name='rally-api-base-url'] not found)");
         return;
     }
 

@@ -2,7 +2,7 @@
 // Loaded from same-origin script file (CSP compliant)
 
 document.addEventListener('DOMContentLoaded', function () {
-    const toggleButton = document.querySelector('button[aria-label="Toggle theme"], button:has-text("Light/Dark")');
+    const toggleButton = document.getElementById('themeToggle');
     if (toggleButton) {
         toggleButton.addEventListener('click', toggleTheme);
     }
