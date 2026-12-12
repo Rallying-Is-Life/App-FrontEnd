@@ -22,8 +22,6 @@
 </div>
 
 @section Scripts {
-    <script>
-        window.RallyApiBaseUrl = '@Model.ApiBaseUrl';
-    </script>
+    <meta name="rally-api-base-url" content="@Model.ApiBaseUrl" />
     <script src="~/js/homepage-stats.js" asp-append-version="true"></script>
 }
