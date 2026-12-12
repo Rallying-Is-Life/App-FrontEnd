@@ -1,4 +1,6 @@
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
+using System;
 
 namespace RallyingIsLife.Middleware;
 
@@ -40,13 +42,15 @@ public class SecurityHeadersMiddleware
 {
     private readonly RequestDelegate _next;
     private readonly SecurityHeadersOptions _options;
+    private readonly IConfiguration _configuration;
     private readonly string _contentSecurityPolicy;
 
-    public SecurityHeadersMiddleware(RequestDelegate next, IOptions<SecurityHeadersOptions> options)
+    public SecurityHeadersMiddleware(RequestDelegate next, IOptions<SecurityHeadersOptions> options, IConfiguration configuration)
     {
         _next = next;
         _options = options.Value;
-        _contentSecurityPolicy = BuildContentSecurityPolicy(_options);
+        _configuration = configuration;
+        _contentSecurityPolicy = BuildContentSecurityPolicy(_options, _configuration);
     }
 
     public Task InvokeAsync(HttpContext context)
@@ -65,8 +69,21 @@ public class SecurityHeadersMiddleware
         return _next(context);
     }
 
-    private static string BuildContentSecurityPolicy(SecurityHeadersOptions options)
+    private static string BuildContentSecurityPolicy(SecurityHeadersOptions options, IConfiguration configuration)
     {
+        // Automatically include AzureStoragePublicBaseUrl in img-src if configured
+        var publicBaseUrl = configuration["AzureStoragePublicBaseUrl"]
+                            ?? Environment.GetEnvironmentVariable("AzureStoragePublicBaseUrl");
+        var imageSources = new List<string>(options.ImageSources ?? Array.Empty<string>());
+        if (!string.IsNullOrEmpty(publicBaseUrl))
+        {
+            var baseHost = new Uri(publicBaseUrl).GetLeftPart(UriPartial.Authority);
+            if (!imageSources.Contains(baseHost, StringComparer.OrdinalIgnoreCase))
+            {
+                imageSources.Add(baseHost);
+            }
+        }
+
         var directives = new List<string>
         {
             "default-src 'self'",
@@ -74,7 +91,7 @@ public class SecurityHeadersMiddleware
             "object-src 'none'",
             "frame-ancestors " + options.FrameAncestors,
             "font-src 'self' data:",
-            "img-src 'self' data: " + Join(options.ImageSources),
+            "img-src 'self' data: " + Join(imageSources),
             "script-src 'self' " + Join(options.ScriptSources),
             "style-src 'self' " + Join(options.StyleSources),
             "connect-src 'self' " + Join(options.ConnectSources),
