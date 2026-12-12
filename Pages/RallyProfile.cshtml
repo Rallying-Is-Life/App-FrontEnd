@@ -18,7 +18,7 @@
     @if (!string.IsNullOrEmpty(Model.LogoUrl) && !string.IsNullOrEmpty(Model.RallyName) && Model.EventDate != null)
     {
         <div class="text-center mb-3">
-            <img src="@Model.LogoUrl" alt="Rally logo" style="max-width:150px;max-height:150px;object-fit:contain;" />
+            <img src="@Model.LogoUrl" alt="Rally logo" class="ril-logo-rally" />
             <h2>@Model.EventDate.Year @Model.RallyName</h2>
         </div>
     }
@@ -56,7 +56,7 @@
                     </p>
                     @if (!string.IsNullOrEmpty(Model.Country))
                     {
-                        <p class="card-text"><strong>Country:</strong> <span><img src="@Model.FlagUrl" alt="Flag" style="height:20px; width:auto; margin-left:8px;" /></span></p>
+                        <p class="card-text"><strong>Country:</strong> <span><img src="@Model.FlagUrl" alt="Flag" class="ril-flag-inline" /></span></p>
                     }
                     @if (Model.EntryCount > 0)
                     {
@@ -97,7 +97,7 @@
                             {
                                 <tr>
                                     <td>@stage.StageNumber</td>
-                                    <td>@if (!string.IsNullOrEmpty(stage.FlagUrl)) { <img src="@stage.FlagUrl" alt="Flag" style="height:20px; width:auto;" /> }</td>
+                                    <td>@if (!string.IsNullOrEmpty(stage.FlagUrl)) { <img src="@stage.FlagUrl" alt="Flag" class="ril-flag" /> }</td>
                                     <td>@stage.Leg</td>
                                     @if (IsMultiDay)
                                     {

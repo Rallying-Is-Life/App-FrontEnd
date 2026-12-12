@@ -41,7 +41,7 @@
                         <td>
                             @if (!string.IsNullOrEmpty(e.Car.LogoUrl))
                             {
-                                <img src="@e.Car.LogoUrl" alt="@e.Car.Make" style="height:22px; object-fit:contain;" onerror="this.style.display='none'" />
+                                <img src="@e.Car.LogoUrl" alt="@e.Car.Make" class="ril-logo-car" onerror="this.style.display='none'" />
                             }
                             <strong>@e.Car.Make @e.Car.Model</strong>
                         </td>
