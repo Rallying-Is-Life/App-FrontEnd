@@ -44,9 +44,7 @@
                                 <tbody>
                                     @foreach (var e in Model.Events)
                                     {
-                                        var logoKey = string.IsNullOrEmpty(e.carMake) ? "" : PersonProfile.LogoKey(e.carMake);
-                                        var storageAccount = Environment.GetEnvironmentVariable("StorageAccountName") ?? "rallyingislife";
-                                        var logoUrl = $"https://{storageAccount}.blob.core.windows.net/mfrlogo/{logoKey}.png";
+                                        var logoUrl = App_FrontEnd.Helpers.CarLogoHelper.GetLogoUrl(e.carMake);
                                         <tr>
                                             <td>@e.year</td>
                                             <td>
@@ -76,7 +74,8 @@
                                             <td class="text-center">
                                                 @if (!string.IsNullOrEmpty(e.status))
                                                 {
-                                                    var badgeClass = e.status.ToLowerInvariant() switch {
+                                                    var badgeClass = e.status.ToLowerInvariant() switch
+                                                    {
                                                         "finished" => "bg-success",
                                                         "retired" => "bg-danger",
                                                         "running" => "bg-primary",

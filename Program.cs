@@ -239,6 +239,9 @@ builder.Services.AddCors(options => options.AddPolicy("AllowFE", p => p.WithOrig
 
 builder.Services.AddAuthorization();
 
+// Configure Security Headers (CSP, etc.) — reads from "Security" section (appsettings / Azure App Settings)
+builder.Services.Configure<RallyingIsLife.Middleware.SecurityHeadersOptions>(builder.Configuration.GetSection("Security"));
+
 // Session required by AddDistributedTokenCaches() (stores tokens in distributed cache).
 builder.Services.AddSession(options =>
 {
@@ -256,8 +259,14 @@ App_FrontEnd.Helpers.FlagHelper.Initialize(app.Configuration);
 // Initialize SiteLogoHelper with configuration for site logo/favicon URLs
 App_FrontEnd.Helpers.SiteLogoHelper.Initialize(app.Configuration);
 
+// Initialize CarLogoHelper with configuration for car manufacturer logo URLs
+App_FrontEnd.Helpers.CarLogoHelper.Initialize(app.Configuration);
+
 // Use forwarded headers BEFORE authentication middleware
 app.UseForwardedHeaders();
+
+// Security headers (CSP, etc.) — must be early to apply to all responses
+app.UseMiddleware<RallyingIsLife.Middleware.SecurityHeadersMiddleware>();
 
 if (!app.Environment.IsDevelopment())
 {
