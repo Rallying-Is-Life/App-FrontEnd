@@ -24,15 +24,23 @@
         if (!apiBase) {
             console.error("ApiBaseUrl not configured");
         } else {
-            fetch(apiBase + '/stats').then(r => r.json()).then(d => {
-                document.getElementById('clubs-count').textContent = d.clubs;
-                document.getElementById('rallies-count').textContent = d.rallies;
-                document.getElementById('cars-count').textContent = d.cars;
-                document.getElementById('drivers-count').textContent = d.drivers;
-                document.getElementById('rescue-units-count').textContent = d.rescueUnits;
-                document.getElementById('recovery-units-count').textContent = d.recoveryUnits;
-                document.getElementById('coDrivers-count').textContent = d.coDrivers;
-            }).catch(_ => {});
+            fetch(apiBase + '/stats')
+                .then(r => {
+                    if (!r.ok) throw new Error("HTTP " + r.status);
+                    return r.json();
+                })
+                .then(d => {
+                    document.getElementById('clubs-count').textContent = d.clubs;
+                    document.getElementById('rallies-count').textContent = d.rallies;
+                    document.getElementById('cars-count').textContent = d.cars;
+                    document.getElementById('drivers-count').textContent = d.drivers;
+                    document.getElementById('rescue-units-count').textContent = d.rescueUnits;
+                    document.getElementById('recovery-units-count').textContent = d.recoveryUnits;
+                    document.getElementById('coDrivers-count').textContent = d.coDrivers;
+                })
+                .catch(err => {
+                    console.error("Failed to load stats:", err);
+                });
         }
     </script>
     <style>.hover-lift{transition:transform .15s ease, box-shadow .15s ease;}.hover-lift:hover{transform:translateY(-3px);box-shadow:0 .5rem 1rem rgba(0,0,0,.15);}</style>
