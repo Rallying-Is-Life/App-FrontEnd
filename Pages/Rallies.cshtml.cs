@@ -5,6 +5,7 @@ using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
 using System;
+using App_FrontEnd.Helpers;
 
 namespace RallyingIsLife.Pages
 {
@@ -15,6 +16,7 @@ namespace RallyingIsLife.Pages
         public string RowKey { get; set; } = "";
         public double CompetitiveDistanceKm { get; set; }
         public string DistanceUnit { get; set; } = "";
+        public string FormattedDistance => DistanceUnits.Format(CompetitiveDistanceKm, DistanceUnit);
         public string? Country { get; set; }
         public string? Region { get; set; }
         public string? FlagCode { get; set; }
