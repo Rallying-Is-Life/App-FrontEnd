@@ -552,3 +552,10 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
     transition: none;
   }
 }
+
+/* Table column width utilities */
+.w-col-60 { width: 60px !important; }
+.w-col-80 { width: 80px !important; }
+.w-col-100 { width: 100px !important; }
+.w-col-120 { width: 120px !important; }
+.w-col-200 { width: 200px !important; }
