@@ -14,7 +14,7 @@
                 Nationality: @Model.Nationality
                 @if (!string.IsNullOrEmpty(Model.FlagUrl))
                 {
-                    <img src="@Model.FlagUrl" alt="Flag" style="height:20px; width:auto; margin-left:8px;" />
+                    <img src="@Model.FlagUrl" alt="Flag" class="ril-flag-inline" />
                 }
             </p>
         </div>
@@ -64,7 +64,7 @@
                                                     var logoUrl = App_FrontEnd.Helpers.CarLogoHelper.GetLogoUrl(e.carMake);
                                                     if (!string.IsNullOrEmpty(logoUrl))
                                                     {
-                                                        <img src="@logoUrl" alt="@e.carMake" style="height:22px; width:auto; object-fit:contain; vertical-align:middle; margin-right:6px;" onerror="this.style.display='none'" />
+                                                        <img src="@logoUrl" alt="@e.carMake" class="ril-logo-car-inline" onerror="this.style.display='none'" />
                                                     }
                                                     <strong>@e.carMake @e.carModel</strong>
                                                 }

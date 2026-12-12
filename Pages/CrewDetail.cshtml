@@ -25,7 +25,7 @@
                     <h4>
                         @if (!string.IsNullOrEmpty(Model.DriverCountry))
                         {
-                            <img src="@Model.GetFlagUrl(Model.DriverCountry)" class="flag-icon me-2" style="width:24px;height:16px;" alt="@Model.DriverCountry" />
+                            <img src="@Model.GetFlagUrl(Model.DriverCountry)" class="flag-icon me-2 ril-flag-crew" alt="@Model.DriverCountry" />
                         }
                         @Model.DriverName
                         @if (!string.IsNullOrEmpty(Model.CoDriverName))
@@ -33,7 +33,7 @@
                             <text> / </text>
                             @if (!string.IsNullOrEmpty(Model.CoDriverCountry))
                             {
-                                <img src="@Model.GetFlagUrl(Model.CoDriverCountry)" class="flag-icon me-2" style="width:20px;height:14px;" alt="@Model.CoDriverCountry" />
+                                <img src="@Model.GetFlagUrl(Model.CoDriverCountry)" class="flag-icon me-2 ril-flag-crew-small" alt="@Model.CoDriverCountry" />
                             }
                             @Model.CoDriverName
                         }
