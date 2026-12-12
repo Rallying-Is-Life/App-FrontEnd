@@ -18,6 +18,7 @@ namespace RallyingIsLife.Pages
         public void OnGet()
         {
             ApiBaseUrl = _configuration["ApiBaseUrl"]?.TrimEnd('/') ?? "";
+            ViewData["ApiBaseUrl"] = ApiBaseUrl;
         }
     }
 }

@@ -67,23 +67,23 @@
     </nav>
 
     <div class="row mb-4">
-            <label class="form-label">Select Stage</label>
-            <select class="form-select" id="stageSelector" onchange="window.location.href = '/StageClassification?id=@Model.RallyRowKey&stageSeq=' + this.value + '@(hasClassFilter ? "&classId=" + Model.ClassId : "")'">
-                @Html.Raw(stageOptions.ToString())
-            </select>
-        </div>
-        @if (hasStageSelected && Model.Entries.Any())
-        {
-            <div class="col-md-6 d-flex align-items-end">
-                <div class="w-100">
-                    <label class="form-label">Filter by Class</label>
-                    <select class="form-select" id="classFilter" onchange="window.location.href = '/StageClassification?id=@Model.RallyRowKey&stageSeq=@Model.SelectedStageSeq&classId=' + this.value">
-                        @Html.Raw(classOptions.ToString())
-                    </select>
-                </div>
-            </div>
-        }
+        <label class="form-label">Select Stage</label>
+        <select class="form-select" id="stageSelector" data-rally-row-key="@Model.RallyRowKey">
+            @Html.Raw(stageOptions.ToString())
+        </select>
     </div>
+    @if (hasStageSelected && Model.Entries.Any())
+    {
+        <div class="col-md-6 d-flex align-items-end">
+            <div class="w-100">
+                <label class="form-label">Filter by Class</label>
+                <select class="form-select" id="classFilter" data-rally-row-key="@Model.RallyRowKey">
+                    @Html.Raw(classOptions.ToString())
+                </select>
+            </div>
+        </div>
+    }
+</div>
 
     @if (hasStageSelected)
     {
@@ -145,3 +145,7 @@
         </div>
     }
 </div>
+
+@section Scripts {
+    <script src="~/js/stage-classification.js" asp-append-version="true"></script>
+}
