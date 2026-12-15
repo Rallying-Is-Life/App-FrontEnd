@@ -108,17 +108,17 @@
                         },
                         new DataTableCell
                         {
-                            Content = s.MaxTimeSeconds.HasValue
-                                ? $"<small>{Model.FormatStageTime(s.MaxTimeSeconds)}</small>"
-                                  + (s.MaxTimeHit == true ? "<span class=\"badge bg-danger\">Max Time Hit</span>" : "")
+                            Content = s.BogeyTimeSeconds.HasValue
+                                ? $"<small>{Model.FormatStageTime(s.BogeyTimeSeconds)}</small>"
+                                  + (s.BogeyTimeHit == true ? "<span class=\"badge bg-warning text-dark\">Bogey Time Hit</span>" : "")
                                 : "—",
                             CssClass = "text-center"
                         },
                         new DataTableCell
                         {
-                            Content = s.BogeyTimeSeconds.HasValue
-                                ? $"<small>{Model.FormatStageTime(s.BogeyTimeSeconds)}</small>"
-                                  + (s.BogeyTimeHit == true ? "<span class=\"badge bg-warning text-dark\">Bogey Time Hit</span>" : "")
+                            Content = s.MaxTimeSeconds.HasValue
+                                ? $"<small>{Model.FormatStageTime(s.MaxTimeSeconds)}</small>"
+                                  + (s.MaxTimeHit == true ? "<span class=\"badge bg-danger\">Max Time Hit</span>" : "")
                                 : "—",
                             CssClass = "text-center"
                         }
