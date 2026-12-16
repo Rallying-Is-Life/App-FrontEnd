@@ -64,7 +64,7 @@ public class MissingCanHelpResponseTests
         // a response with lowercase keys would fail to deserialize into PascalCase model.
         var options = new JsonSerializerOptions();
         var result = JsonSerializer.Deserialize<MissingCanHelpResponse>(
-            "{"count":12}", options); // no options = default case-sensitive
+            "{\"count\":12}", options); // no options = default case-sensitive
         Assert.Equal(0, result.Count);
         Assert.Empty(result.Items);
     }
