@@ -1,3 +1,6 @@
+using System.Text.Json;
+using System.Net.Http;
+using System.Net;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 using App_FrontEnd.Services;
@@ -22,7 +25,7 @@ public class CanHelpModel : PageModel
     {
         try
         {
-            var data = await _apiClient.GetFromJsonAsync<MissingCanHelpResponse>("/helpneeded/cars");
+            var data = await _apiClient.GetFromJsonAsync<MissingCanHelpResponse>("/entries/helpneeded/cars", new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
             if (data != null)
             {
                 Items = data.Items ?? new();

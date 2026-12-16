@@ -1,4 +1,5 @@
 using System.Net.Http;
+using System.Text.Json;
 
 namespace App_FrontEnd.Services;
 
@@ -11,7 +12,7 @@ public interface IApiClient
     /// <summary>
     /// GET request with JSON deserialization.
     /// </summary>
-    Task<T?> GetFromJsonAsync<T>(string path, CancellationToken ct = default) where T : class;
+    Task<T?> GetFromJsonAsync<T>(string path, JsonSerializerOptions? options = null, CancellationToken ct = default) where T : class;
 
     /// <summary>
     /// GET request returning raw response for custom handling.
