@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -21,12 +22,12 @@ public class ApiClient : IApiClient
     }
 
     /// <inheritdoc />
-    public async Task<T?> GetFromJsonAsync<T>(string path, CancellationToken ct = default) where T : class
+    public async Task<T?> GetFromJsonAsync<T>(string path, JsonSerializerOptions? options = null, CancellationToken ct = default) where T : class
     {
         try
         {
             _logger.LogDebug("API GET {Path}", path);
-            var result = await _httpClient.GetFromJsonAsync<T>(path, ct);
+            var result = await _httpClient.GetFromJsonAsync<T>(path, options, ct);
             _logger.LogDebug("API GET {Path} succeeded", path);
             return result;
         }
