@@ -25,7 +25,7 @@ public class CanHelpModel : PageModel
     {
         try
         {
-            var data = await _apiClient.GetFromJsonAsync<MissingCanHelpResponse>("/helpneeded/cars", new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            var data = await _apiClient.GetFromJsonAsync<MissingCanHelpResponse>("/entries/helpneeded/cars", new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
             if (data != null)
             {
                 Items = data.Items ?? new();
