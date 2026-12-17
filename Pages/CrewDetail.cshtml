@@ -94,6 +94,28 @@
                     timeDisplay = Model.FormatStageTime(s.TimeSeconds);
                 }
                 
+                // Determine display status: if stage has a time, it's Completed; otherwise use API status
+                string displayStatus = "—";
+                string statusBadgeClass = "";
+                if (!isPenaltyOnly && !string.IsNullOrEmpty(s.Status))
+                {
+                    if (s.TimeSeconds.HasValue)
+                    {
+                        displayStatus = "Completed";
+                        statusBadgeClass = "bg-success";
+                    }
+                    else if (string.Equals(s.Status, "Running", StringComparison.OrdinalIgnoreCase))
+                    {
+                        displayStatus = "Running";
+                        statusBadgeClass = "bg-info";
+                    }
+                    else
+                    {
+                        displayStatus = s.Status;
+                        statusBadgeClass = StatusBadgeHelper.GetBadgeClass(s.Status).Replace("badge-", "bg-");
+                    }
+                }
+                
                 return new DataTableRow
                 {
                     Cells = new List<DataTableCell>
@@ -103,8 +125,8 @@
                         new DataTableCell { Content = timeDisplay, CssClass = "text-center" },
                         new DataTableCell
                         {
-                            Content = isPenaltyOnly ? "—" : (!string.IsNullOrEmpty(s.Status)
-                                ? StatusBadgeHelper.GetBadgeHtml(s.Status)
+                            Content = isPenaltyOnly ? "—" : (!string.IsNullOrEmpty(displayStatus)
+                                ? $"<span class=\"badge {statusBadgeClass}\">{displayStatus}</span>"
                                 : "—"),
                             CssClass = "text-center"
                         },
