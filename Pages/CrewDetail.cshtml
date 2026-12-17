@@ -64,9 +64,7 @@
             {
                 new DataTableColumn { Title = "Stage", CssClass = "text-center w-col-60" },
                 new DataTableColumn { Title = "Stage Name", CssClass = "w-col-200" },
-                new DataTableColumn { Title = "Type", CssClass = "text-center w-col-100" },
                 new DataTableColumn { Title = "Time (mm:ss)", CssClass = "text-center w-col-120" },
-                new DataTableColumn { Title = "Pen", CssClass = "text-center w-col-80" },
                 new DataTableColumn { Title = "Status", CssClass = "text-center w-col-100" },
                 new DataTableColumn { Title = "Ovr Pos", CssClass = "text-center w-col-80" },
                 new DataTableColumn { Title = "Cls Pos", CssClass = "text-center w-col-80" },
@@ -96,27 +94,13 @@
                     timeDisplay = Model.FormatStageTime(s.TimeSeconds);
                 }
                 
-                // Single Pen column showing any penalty time
-                string penDisplay;
-                if (s.TotalPenaltySeconds > 0)
-                {
-                    var ts = TimeSpan.FromSeconds(s.TotalPenaltySeconds);
-                    penDisplay = $"{ts.Minutes:D2}:{ts.Seconds:D2}";
-                }
-                else
-                {
-                    penDisplay = "—";
-                }
-                
                 return new DataTableRow
                 {
                     Cells = new List<DataTableCell>
                     {
-                        new DataTableCell { Content = isPenaltyOnly ? "Penalty" : $"SS{s.StageSequence}", CssClass = "text-center fw-bold" },
+                        new DataTableCell { Content = isPenaltyOnly ? "—" : $"SS{s.StageSequence}", CssClass = "text-center fw-bold" },
                         new DataTableCell { Content = s.StageName, CssClass = "" },
-                        new DataTableCell { Content = s.StageType, CssClass = "text-center" },
                         new DataTableCell { Content = timeDisplay, CssClass = "text-center" },
-                        new DataTableCell { Content = penDisplay, CssClass = "text-center" },
                         new DataTableCell
                         {
                             Content = isPenaltyOnly ? "—" : (!string.IsNullOrEmpty(s.Status)
