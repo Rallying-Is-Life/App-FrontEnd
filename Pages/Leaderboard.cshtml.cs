@@ -1,3 +1,4 @@
+using App_FrontEnd.Helpers;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 using System.Collections.Generic;
@@ -54,9 +55,7 @@ public class Leaderboard : PageModel
         // Get leaderboard data
         try
         {
-            var url = $"/leaderboard?id={RallyRowKey}";
-            if (!string.IsNullOrEmpty(ClassId))
-                url += $"&classId={ClassId}";
+            var url = $"/leaderboard?id={RallyRowKey}" + ClassFilterUrl.QueryFragment(ClassId);
 
             var data = await _apiClient.GetFromJsonAsync<LeaderboardResponse>(url);
             if (data != null)

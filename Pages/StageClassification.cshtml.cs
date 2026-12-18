@@ -1,3 +1,4 @@
+using App_FrontEnd.Helpers;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 using System.Collections.Generic;
@@ -103,9 +104,7 @@ public class StageClassification : PageModel
             // Get stage classification if stage selected
             try
             {
-                var url = $"/leaderboard/stage?id={RallyRowKey}&stageSeq={SelectedStageSeq.Value}";
-                if (!string.IsNullOrEmpty(ClassId))
-                    url += $"&classId={ClassId}";
+                var url = $"/leaderboard/stage?id={RallyRowKey}&stageSeq={SelectedStageSeq.Value}" + ClassFilterUrl.QueryFragment(ClassId);
 
                 var data = await _apiClient.GetFromJsonAsync<StageClassificationResponse>(url);
                 if (data != null)

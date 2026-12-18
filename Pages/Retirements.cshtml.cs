@@ -1,3 +1,4 @@
+using App_FrontEnd.Helpers;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 using App_FrontEnd.Services;
@@ -52,9 +53,7 @@ public class Retirements : PageModel
         // Get retirements data
         try
         {
-            var url = $"/leaderboard/retirements?id={RallyRowKey}";
-            if (!string.IsNullOrEmpty(ClassId))
-                url += $"&classId={ClassId}";
+            var url = $"/leaderboard/retirements?id={RallyRowKey}" + ClassFilterUrl.QueryFragment(ClassId);
 
             var data = await _apiClient.GetFromJsonAsync<RetirementsResponse>(url);
             if (data != null)
