@@ -33,13 +33,14 @@
         var flagHtml = !string.IsNullOrEmpty(p.flagCode)
             ? $@"<img src=""{FlagHelper.GetFlagUrl(p.flagCode)}"" alt=""Flag"" class=""ril-flag"" />"
             : "";
+        var display = p.displayName ?? $"{p.firstName} {p.surname}";
         return new DataTableRow
         {
             Cells = new List<DataTableCell>
             {
                 new DataTableCell
                 {
-                    Content = $@"<a class=""text-decoration-none"" href=""/PersonProfile?id={p.personRowKey}"">{p.firstName} {p.surname}</a>",
+                    Content = $@"<a class=""text-decoration-none"" href=""/PersonProfile?id={p.personRowKey}"">{display}</a>",
                     CssClass = ""
                 },
                 new DataTableCell
