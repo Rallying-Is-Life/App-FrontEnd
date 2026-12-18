@@ -22,6 +22,9 @@ public class UserProfile : PageModel
 
     public string FirstName { get; set; } = string.Empty;
     public string Surname { get; set; } = string.Empty;
+    public string Nickname { get; set; } = string.Empty;
+    public string NicknamePosition { get; set; } = string.Empty;
+    public string DisplayName { get; set; } = string.Empty;
     public string Country { get; set; } = string.Empty;
     public string Region { get; set; } = string.Empty;
     public string EntraOid { get; set; } = string.Empty;
@@ -49,7 +52,7 @@ public class UserProfile : PageModel
         await LoadProfileAsync();
     }
 
-    public async Task<IActionResult> OnPostAsync(string firstName, string surname, string country, string region)
+    public async Task<IActionResult> OnPostAsync(string firstName, string surname, string country, string region, string nickname, string nicknamePosition)
     {
         await LoadReferenceDataAsync();
 
@@ -67,7 +70,9 @@ public class UserProfile : PageModel
                 FirstName = firstName,
                 Surname = surname,
                 Country = country,
-                Region = region
+                Region = region,
+                Nickname = nickname,
+                NicknamePosition = nicknamePosition
             };
 
             var response = await client.PatchAsJsonAsync($"{baseUrl}/api/userprofile", request);
@@ -188,6 +193,9 @@ public class UserProfile : PageModel
                     PersonRowKey = data.personRowKey;
                     FirstName = data.firstName;
                     Surname = data.surname;
+                    Nickname = data.nickname;
+                    NicknamePosition = data.nicknamePosition;
+                    DisplayName = data.displayName;
                     Country = data.country;
                     Region = data.region;
                     EntraOid = data.entraOid;
@@ -233,14 +241,17 @@ public class UserProfile : PageModel
 
     public class UserProfileApiResponse
     {
-        public string personRowKey { get; set; } = string.Empty;
-        public string firstName { get; set; } = string.Empty;
-        public string surname { get; set; } = string.Empty;
-        public string country { get; set; } = string.Empty;
-        public string region { get; set; } = string.Empty;
-        public string entraOid { get; set; } = string.Empty;
-        public string competitorLicense { get; set; } = string.Empty;
-        public string marshalLicense { get; set; } = string.Empty;
-        public string flagCode { get; set; } = string.Empty;
+        public string personRowKey { get; set; } = "";
+        public string firstName { get; set; } = "";
+        public string surname { get; set; } = "";
+        public string nickname { get; set; } = "";
+        public string nicknamePosition { get; set; } = "";
+        public string displayName { get; set; } = "";
+        public string country { get; set; } = "";
+        public string region { get; set; } = "";
+        public string entraOid { get; set; } = "";
+        public string competitorLicense { get; set; } = "";
+        public string marshalLicense { get; set; } = "";
+        public string flagCode { get; set; } = "";
     }
 }
