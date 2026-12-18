@@ -12,6 +12,9 @@ public class PersonProfile : PageModel
 {
     public string FirstName { get; set; } = string.Empty;
     public string Surname { get; set; } = string.Empty;
+    public string Nickname { get; set; } = string.Empty;
+    public string NicknamePosition { get; set; } = string.Empty;
+    public string DisplayName { get; set; } = string.Empty;
     public string Nationality { get; set; } = string.Empty;
     public string FlagCode { get; set; } = string.Empty;
     public string FlagUrl => FlagHelper.GetFlagUrl(FlagCode);
@@ -36,6 +39,9 @@ public class PersonProfile : PageModel
             {
                 FirstName = data.firstName;
                 Surname = data.surname;
+                Nickname = data.nickname;
+                NicknamePosition = data.nicknamePosition;
+                DisplayName = data.displayName;
                 Nationality = data.nationality;
                 FlagCode = data.flagCode;
                 Events = data.events ?? new();
@@ -83,6 +89,9 @@ public class PersonProfile : PageModel
         public string personRowKey { get; set; } = "";
         public string firstName { get; set; } = "";
         public string surname { get; set; } = "";
+        public string nickname { get; set; } = "";
+        public string nicknamePosition { get; set; } = "";
+        public string displayName { get; set; } = "";
         public string nationality { get; set; } = "";
         public string flagCode { get; set; } = "";
         public List<PersonEvent> events { get; set; } = new();

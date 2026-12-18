@@ -4,17 +4,20 @@
 @using App_FrontEnd.Helpers
 @using App_FrontEnd.Pages.Shared
 @{
-    ViewData["Title"] = $"{Model.FirstName} {Model.Surname}";
+    var displayTitle = string.IsNullOrWhiteSpace(Model.DisplayName)
+        ? $"{Model.FirstName} {Model.Surname}".Trim()
+        : Model.DisplayName;
+    ViewData["Title"] = displayTitle;
 }
 @await Html.PartialAsync("_PageHeader", new PageHeaderModel
 {
     Title = "Person Profile",
-    Subtitle = $"{Model.FirstName} {Model.Surname}",
+    Subtitle = displayTitle,
     TitleLevel = "h2"
 })
 <div class="row align-items-center g-3 mb-3">
     <div class="col">
-        <h3 class="mb-1">@Model.FirstName @Model.Surname</h3>
+        <h3 class="mb-1">@displayTitle</h3>
         <p class="card-text mb-0">
             Nationality: @Model.Nationality
             @if (!string.IsNullOrEmpty(Model.FlagUrl))
