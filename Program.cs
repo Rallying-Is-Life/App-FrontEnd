@@ -11,6 +11,7 @@ using Microsoft.Identity.Web.UI;
 using Polly;
 using System.Net.Http.Headers;
 using App_FrontEnd.Services;
+using RallyingIsLife.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
