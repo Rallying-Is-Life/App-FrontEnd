@@ -16,8 +16,8 @@ public class PersonItem
     public string personRowKey { get; set; }
     public string firstName { get; set; }
     public string surname { get; set; }
-    public string nickname { get; set; }
-    public string nicknamePosition { get; set; }
+    public string? nickname { get; set; }
+    public string? nicknamePosition { get; set; }
     public string displayName { get; set; }
     public string nationality { get; set; }
     public string flagCode { get; set; }
