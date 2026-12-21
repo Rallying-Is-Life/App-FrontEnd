@@ -276,6 +276,9 @@ builder.Services.AddAuthorization();
 // Configure Security Headers (CSP, etc.) — reads from "Security" section (appsettings / Azure App Settings)
 builder.Services.Configure<RallyingIsLife.Middleware.SecurityHeadersOptions>(builder.Configuration.GetSection("Security"));
 
+// Sanitize all log output before it is written (Issue #368: REPO-LOGS-ZIP)
+builder.Logging.AddSanitizingLogger();
+
 // Session required by AddDistributedTokenCaches() (stores tokens in distributed cache).
 builder.Services.AddSession(options =>
 {
