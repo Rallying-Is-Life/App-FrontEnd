@@ -416,7 +416,3 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
-
-# Production log bundles — never commit (Issue #368: REPO-LOGS-ZIP)
-webapp_logs.zip
-sanitized_webapp_logs.zip
