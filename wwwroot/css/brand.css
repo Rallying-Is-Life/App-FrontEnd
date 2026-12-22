@@ -174,7 +174,7 @@
 
 /* ---- Base typography & layout (responsive font-size, sticky footer support) ---- */
 html {
-  font-size: 14px;
+  font-size: 16px;
   position: relative;
   min-height: 100%;
 }
@@ -935,4 +935,98 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
   border-top: 1px solid var(--ril-border);
   font-size: 0.875rem;
   color: var(--bs-secondary-color);
+}
+/* ---- Layout ---- */
+@media (min-width: 992px) {
+  .sidebar {
+    display: block !important;
+  }
+  .drawer {
+    display: none !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .sidebar {
+    display: none !important;
+  }
+  .drawer {
+    display: block !important;
+  }
+}
+
+.sidebar,
+.drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1050;
+    background: var(--ril-sidebar-bg);
+    border-right: 1px solid var(--ril-border);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+}
+
+/* Desktop sidebar */
+.sidebar-open ~ .layout-main .layout-main-inner,
+.drawer-open ~ .layout-main .layout-main-inner {
+    margin-left: 260px;
+}
+
+.drawer-open .drawer {
+    transform: translateX(0);
+}
+
+/* Breadcrumb */
+.ril-breadcrumb {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+}
+
+.ril-breadcrumb .breadcrumb {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Focus states */
+:focus-visible {
+    outline: 3px solid var(--ril-accent-text);
+    outline-offset: 2px;
+}
+
+/* ---- Phase 2 accessibility fixes (verification findings) ----
+   Mobile body text: 16px default (constraint: 16px preferred mobile body text size)
+   Touch targets: minimum 44x44px */
+
+/* Ensure drawer toggle button meets 44x44 minimum touch target */
+#drawer-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ensure drawer nav links meet 44px minimum height */
+#drawer .drawer-content a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+}
+
+/* Ensure sidebar nav links meet 44px minimum height */
+#sidebar a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
 }
