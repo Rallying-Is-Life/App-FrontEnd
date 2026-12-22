@@ -1,0 +1,122 @@
+[
+  {
+    "page": "",
+    "viewport": "mobile",
+    "ttfbMs": 10,
+    "lcpMs": 1624,
+    "cls": 0.0017,
+    "tbtMs": 0,
+    "loadMs": 303,
+    "wallMs": 2360
+  },
+  {
+    "page": "",
+    "viewport": "tablet",
+    "ttfbMs": 10,
+    "lcpMs": 148,
+    "cls": 0.0077,
+    "tbtMs": 0,
+    "loadMs": 132,
+    "wallMs": 2160
+  },
+  {
+    "page": "",
+    "viewport": "desktop",
+    "ttfbMs": 3,
+    "lcpMs": 188,
+    "cls": 0.0072,
+    "tbtMs": 0,
+    "loadMs": 170,
+    "wallMs": 2194
+  },
+  {
+    "page": "/CanHelp",
+    "viewport": "mobile",
+    "ttfbMs": 145,
+    "lcpMs": 392,
+    "cls": 0.0003,
+    "tbtMs": 0,
+    "loadMs": 499,
+    "wallMs": 2543
+  },
+  {
+    "page": "/CanHelp",
+    "viewport": "tablet",
+    "ttfbMs": 61,
+    "lcpMs": 352,
+    "cls": 0.0023,
+    "tbtMs": 21,
+    "loadMs": 343,
+    "wallMs": 2383
+  },
+  {
+    "page": "/CanHelp",
+    "viewport": "desktop",
+    "ttfbMs": 41,
+    "lcpMs": 308,
+    "cls": 0.0049,
+    "tbtMs": 0,
+    "loadMs": 282,
+    "wallMs": 2306
+  },
+  {
+    "page": "/Statistics",
+    "viewport": "mobile",
+    "ttfbMs": 25,
+    "lcpMs": 224,
+    "cls": 0.0003,
+    "tbtMs": 0,
+    "loadMs": 251,
+    "wallMs": 2277
+  },
+  {
+    "page": "/Statistics",
+    "viewport": "tablet",
+    "ttfbMs": 23,
+    "lcpMs": 248,
+    "cls": 0.0002,
+    "tbtMs": 0,
+    "loadMs": 278,
+    "wallMs": 2314
+  },
+  {
+    "page": "/Statistics",
+    "viewport": "desktop",
+    "ttfbMs": 22,
+    "lcpMs": 264,
+    "cls": 0.0011,
+    "tbtMs": 0,
+    "loadMs": 244,
+    "wallMs": 2267
+  },
+  {
+    "page": "/Cars",
+    "viewport": "mobile",
+    "ttfbMs": 72,
+    "lcpMs": 200,
+    "cls": 0.0003,
+    "tbtMs": 0,
+    "loadMs": 204,
+    "wallMs": 2227
+  },
+  {
+    "page": "/Cars",
+    "viewport": "tablet",
+    "ttfbMs": 57,
+    "lcpMs": 296,
+    "cls": 0.003,
+    "tbtMs": 0,
+    "loadMs": 293,
+    "wallMs": 2325
+  },
+  {
+    "page": "/Cars",
+    "viewport": "desktop",
+    "ttfbMs": 72,
+    "lcpMs": 320,
+    "cls": 0.0037,
+    "tbtMs": 0,
+    "loadMs": 337,
+    "wallMs": 2367
+  }
+]

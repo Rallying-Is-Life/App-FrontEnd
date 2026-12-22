@@ -1,0 +1,583 @@
+{
+  "total": 72,
+  "overflows": 38,
+  "method": "strict documentElement.scrollWidth > window.innerWidth",
+  "results": [
+    {
+      "page": "/",
+      "viewport": "mobile",
+      "overflow": true,
+      "docWidth": 386,
+      "viewportWidth": 375,
+      "excess": 11
+    },
+    {
+      "page": "/",
+      "viewport": "tablet",
+      "overflow": true,
+      "docWidth": 780,
+      "viewportWidth": 768,
+      "excess": 12
+    },
+    {
+      "page": "/",
+      "viewport": "desktop",
+      "overflow": true,
+      "docWidth": 1932,
+      "viewportWidth": 1920,
+      "excess": 12
+    },
+    {
+      "page": "/CanHelp",
+      "viewport": "mobile",
+      "overflow": false,
+      "docWidth": 375,
+      "viewportWidth": 375,
+      "excess": 0
+    },
+    {
+      "page": "/CanHelp",
+      "viewport": "tablet",
+      "overflow": false,
+      "docWidth": 768,
+      "viewportWidth": 768,
+      "excess": 0
+    },
+    {
+      "page": "/CanHelp",
+      "viewport": "desktop",
+      "overflow": false,
+      "docWidth": 1920,
+      "viewportWidth": 1920,
+      "excess": 0
+    },
+    {
+      "page": "/Statistics",
+      "viewport": "mobile",
+      "overflow": true,
+      "docWidth": 386,
+      "viewportWidth": 375,
+      "excess": 11
+    },
+    {
+      "page": "/Statistics",
+      "viewport": "tablet",
+      "overflow": true,
+      "docWidth": 780,
+      "viewportWidth": 768,
+      "excess": 12
+    },
+    {
+      "page": "/Statistics",
+      "viewport": "desktop",
+      "overflow": true,
+      "docWidth": 1932,
+      "viewportWidth": 1920,
+      "excess": 12
+    },
+    {
+      "page": "/Cars",
+      "viewport": "mobile",
+      "overflow": true,
+      "docWidth": 379,
+      "viewportWidth": 375,
+      "excess": 4
+    },
+    {
+      "page": "/Cars",
+      "viewport": "tablet",
+      "overflow": true,
+      "docWidth": 772,
+      "viewportWidth": 768,
+      "excess": 4
+    },
+    {
+      "page": "/Cars",
+      "viewport": "desktop",
+      "overflow": true,
+      "docWidth": 1924,
+      "viewportWidth": 1920,
+      "excess": 4
+    },
+    {
+      "page": "/Clubs",
+      "viewport": "mobile",
+      "overflow": true,
+      "docWidth": 379,
+      "viewportWidth": 375,
+      "excess": 4
+    },
+    {
+      "page": "/Clubs",
+      "viewport": "tablet",
+      "overflow": true,
+      "docWidth": 772,
+      "viewportWidth": 768,
+      "excess": 4
+    },
+    {
+      "page": "/Clubs",
+      "viewport": "desktop",
+      "overflow": true,
+      "docWidth": 1924,
+      "viewportWidth": 1920,
+      "excess": 4
+    },
+    {
+      "page": "/Drivers",
+      "viewport": "mobile",
+      "overflow": true,
+      "docWidth": 379,
+      "viewportWidth": 375,
+      "excess": 4
+    },
+    {
+      "page": "/Drivers",
+      "viewport": "tablet",
+      "overflow": true,
+      "docWidth": 772,
+      "viewportWidth": 768,
+      "excess": 4
+    },
+    {
+      "page": "/Drivers",
+      "viewport": "desktop",
+      "overflow": true,
+      "docWidth": 1924,
+      "viewportWidth": 1920,
+      "excess": 4
+    },
+    {
+      "page": "/CoDrivers",
+      "viewport": "mobile",
+      "overflow": true,
+      "docWidth": 379,
+      "viewportWidth": 375,
+      "excess": 4
+    },
+    {
+      "page": "/CoDrivers",
+      "viewport": "tablet",
+      "overflow": true,
+      "docWidth": 772,
+      "viewportWidth": 768,
+      "excess": 4
+    },
+    {
+      "page": "/CoDrivers",
+      "viewport": "desktop",
+      "overflow": true,
+      "docWidth": 1924,
+      "viewportWidth": 1920,
+      "excess": 4
+    },
+    {
+      "page": "/Rallies",
+      "viewport": "mobile",
+      "overflow": true,
+      "docWidth": 379,
+      "viewportWidth": 375,
+      "excess": 4
+    },
+    {
+      "page": "/Rallies",
+      "viewport": "tablet",
+      "overflow": true,
+      "docWidth": 772,
+      "viewportWidth": 768,
+      "excess": 4
+    },
+    {
+      "page": "/Rallies",
+      "viewport": "desktop",
+      "overflow": true,
+      "docWidth": 1924,
+      "viewportWidth": 1920,
+      "excess": 4
+    },
+    {
+      "page": "/RecoveryUnits",
+      "viewport": "mobile",
+      "overflow": true,
+      "docWidth": 379,
+      "viewportWidth": 375,
+      "excess": 4
+    },
+    {
+      "page": "/RecoveryUnits",
+      "viewport": "tablet",
+      "overflow": true,
+      "docWidth": 772,
+      "viewportWidth": 768,
+      "excess": 4
+    },
+    {
+      "page": "/RecoveryUnits",
+      "viewport": "desktop",
+      "overflow": true,
+      "docWidth": 1924,
+      "viewportWidth": 1920,
+      "excess": 4
+    },
+    {
+      "page": "/RescueUnits",
+      "viewport": "mobile",
+      "overflow": true,
+      "docWidth": 379,
+      "viewportWidth": 375,
+      "excess": 4
+    },
+    {
+      "page": "/RescueUnits",
+      "viewport": "tablet",
+      "overflow": true,
+      "docWidth": 772,
+      "viewportWidth": 768,
+      "excess": 4
+    },
+    {
+      "page": "/RescueUnits",
+      "viewport": "desktop",
+      "overflow": true,
+      "docWidth": 1924,
+      "viewportWidth": 1920,
+      "excess": 4
+    },
+    {
+      "page": "/Privacy",
+      "viewport": "mobile",
+      "overflow": false,
+      "docWidth": 375,
+      "viewportWidth": 375,
+      "excess": 0
+    },
+    {
+      "page": "/Privacy",
+      "viewport": "tablet",
+      "overflow": false,
+      "docWidth": 768,
+      "viewportWidth": 768,
+      "excess": 0
+    },
+    {
+      "page": "/Privacy",
+      "viewport": "desktop",
+      "overflow": false,
+      "docWidth": 1920,
+      "viewportWidth": 1920,
+      "excess": 0
+    },
+    {
+      "page": "/About",
+      "viewport": "mobile",
+      "overflow": false,
+      "docWidth": 375,
+      "viewportWidth": 375,
+      "excess": 0
+    },
+    {
+      "page": "/About",
+      "viewport": "tablet",
+      "overflow": false,
+      "docWidth": 768,
+      "viewportWidth": 768,
+      "excess": 0
+    },
+    {
+      "page": "/About",
+      "viewport": "desktop",
+      "overflow": false,
+      "docWidth": 1920,
+      "viewportWidth": 1920,
+      "excess": 0
+    },
+    {
+      "page": "/RallyProfile",
+      "viewport": "mobile",
+      "overflow": false,
+      "docWidth": 375,
+      "viewportWidth": 375,
+      "excess": 0
+    },
+    {
+      "page": "/RallyProfile",
+      "viewport": "tablet",
+      "overflow": false,
+      "docWidth": 768,
+      "viewportWidth": 768,
+      "excess": 0
+    },
+    {
+      "page": "/RallyProfile",
+      "viewport": "desktop",
+      "overflow": false,
+      "docWidth": 1920,
+      "viewportWidth": 1920,
+      "excess": 0
+    },
+    {
+      "page": "/Leaderboard",
+      "viewport": "mobile",
+      "overflow": false,
+      "docWidth": 375,
+      "viewportWidth": 375,
+      "excess": 0
+    },
+    {
+      "page": "/Leaderboard",
+      "viewport": "tablet",
+      "overflow": false,
+      "docWidth": 768,
+      "viewportWidth": 768,
+      "excess": 0
+    },
+    {
+      "page": "/Leaderboard",
+      "viewport": "desktop",
+      "overflow": false,
+      "docWidth": 1920,
+      "viewportWidth": 1920,
+      "excess": 0
+    },
+    {
+      "page": "/UserProfile",
+      "viewport": "mobile",
+      "overflow": true,
+      "docWidth": 1081,
+      "viewportWidth": 375,
+      "excess": 706
+    },
+    {
+      "page": "/UserProfile",
+      "viewport": "tablet",
+      "overflow": true,
+      "docWidth": 1081,
+      "viewportWidth": 768,
+      "excess": 313
+    },
+    {
+      "page": "/UserProfile",
+      "viewport": "desktop",
+      "overflow": false,
+      "docWidth": 1920,
+      "viewportWidth": 1920,
+      "excess": 0
+    },
+    {
+      "page": "/CarProfile",
+      "viewport": "mobile",
+      "overflow": false,
+      "docWidth": 375,
+      "viewportWidth": 375,
+      "excess": 0
+    },
+    {
+      "page": "/CarProfile",
+      "viewport": "tablet",
+      "overflow": false,
+      "docWidth": 768,
+      "viewportWidth": 768,
+      "excess": 0
+    },
+    {
+      "page": "/CarProfile",
+      "viewport": "desktop",
+      "overflow": false,
+      "docWidth": 1920,
+      "viewportWidth": 1920,
+      "excess": 0
+    },
+    {
+      "page": "/ClubProfile",
+      "viewport": "mobile",
+      "overflow": true,
+      "docWidth": 382,
+      "viewportWidth": 375,
+      "excess": 7
+    },
+    {
+      "page": "/ClubProfile",
+      "viewport": "tablet",
+      "overflow": true,
+      "docWidth": 776,
+      "viewportWidth": 768,
+      "excess": 8
+    },
+    {
+      "page": "/ClubProfile",
+      "viewport": "desktop",
+      "overflow": true,
+      "docWidth": 1928,
+      "viewportWidth": 1920,
+      "excess": 8
+    },
+    {
+      "page": "/PersonProfile",
+      "viewport": "mobile",
+      "overflow": true,
+      "docWidth": 382,
+      "viewportWidth": 375,
+      "excess": 7
+    },
+    {
+      "page": "/PersonProfile",
+      "viewport": "tablet",
+      "overflow": true,
+      "docWidth": 776,
+      "viewportWidth": 768,
+      "excess": 8
+    },
+    {
+      "page": "/PersonProfile",
+      "viewport": "desktop",
+      "overflow": true,
+      "docWidth": 1928,
+      "viewportWidth": 1920,
+      "excess": 8
+    },
+    {
+      "page": "/StageProfile",
+      "viewport": "mobile",
+      "overflow": false,
+      "docWidth": 375,
+      "viewportWidth": 375,
+      "excess": 0
+    },
+    {
+      "page": "/StageProfile",
+      "viewport": "tablet",
+      "overflow": false,
+      "docWidth": 768,
+      "viewportWidth": 768,
+      "excess": 0
+    },
+    {
+      "page": "/StageProfile",
+      "viewport": "desktop",
+      "overflow": false,
+      "docWidth": 1920,
+      "viewportWidth": 1920,
+      "excess": 0
+    },
+    {
+      "page": "/RecoveryProfile",
+      "viewport": "mobile",
+      "overflow": false,
+      "docWidth": 375,
+      "viewportWidth": 375,
+      "excess": 0
+    },
+    {
+      "page": "/RecoveryProfile",
+      "viewport": "tablet",
+      "overflow": false,
+      "docWidth": 768,
+      "viewportWidth": 768,
+      "excess": 0
+    },
+    {
+      "page": "/RecoveryProfile",
+      "viewport": "desktop",
+      "overflow": false,
+      "docWidth": 1920,
+      "viewportWidth": 1920,
+      "excess": 0
+    },
+    {
+      "page": "/EntryListSeeded",
+      "viewport": "mobile",
+      "overflow": false,
+      "docWidth": 375,
+      "viewportWidth": 375,
+      "excess": 0
+    },
+    {
+      "page": "/EntryListSeeded",
+      "viewport": "tablet",
+      "overflow": false,
+      "docWidth": 768,
+      "viewportWidth": 768,
+      "excess": 0
+    },
+    {
+      "page": "/EntryListSeeded",
+      "viewport": "desktop",
+      "overflow": false,
+      "docWidth": 1920,
+      "viewportWidth": 1920,
+      "excess": 0
+    },
+    {
+      "page": "/EntryListUnseeded",
+      "viewport": "mobile",
+      "overflow": false,
+      "docWidth": 375,
+      "viewportWidth": 375,
+      "excess": 0
+    },
+    {
+      "page": "/EntryListUnseeded",
+      "viewport": "tablet",
+      "overflow": false,
+      "docWidth": 768,
+      "viewportWidth": 768,
+      "excess": 0
+    },
+    {
+      "page": "/EntryListUnseeded",
+      "viewport": "desktop",
+      "overflow": false,
+      "docWidth": 1920,
+      "viewportWidth": 1920,
+      "excess": 0
+    },
+    {
+      "page": "/StageClassification",
+      "viewport": "mobile",
+      "overflow": true,
+      "docWidth": 386,
+      "viewportWidth": 375,
+      "excess": 11
+    },
+    {
+      "page": "/StageClassification",
+      "viewport": "tablet",
+      "overflow": true,
+      "docWidth": 780,
+      "viewportWidth": 768,
+      "excess": 12
+    },
+    {
+      "page": "/StageClassification",
+      "viewport": "desktop",
+      "overflow": true,
+      "docWidth": 1932,
+      "viewportWidth": 1920,
+      "excess": 12
+    },
+    {
+      "page": "/CrewDetail",
+      "viewport": "mobile",
+      "overflow": false,
+      "docWidth": 375,
+      "viewportWidth": 375,
+      "excess": 0
+    },
+    {
+      "page": "/CrewDetail",
+      "viewport": "tablet",
+      "overflow": false,
+      "docWidth": 768,
+      "viewportWidth": 768,
+      "excess": 0
+    },
+    {
+      "page": "/CrewDetail",
+      "viewport": "desktop",
+      "overflow": false,
+      "docWidth": 1920,
+      "viewportWidth": 1920,
+      "excess": 0
+    }
+  ]
+}

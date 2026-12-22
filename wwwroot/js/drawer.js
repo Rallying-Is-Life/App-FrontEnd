@@ -1,9 +1,9 @@
-/* Drawer and Sidebar behavior: open/close, focus trap, Escape-to-close, focus restoration, scroll lock. */
+/* Drawer and Sidebar behavior: open/close, focus trap, Escape-to-close, focus restoration, scroll lock.
+   Uses CSS class toggling (drawer-open on body) instead of inline styles for CSP compliance. */
 (function() {
     'use strict';
 
     var body = document.body;
-    var sidebar = document.getElementById('sidebar');
     var drawer = document.getElementById('drawer');
     var overlay = document.getElementById('drawer-overlay');
     var drawerToggle = document.getElementById('drawer-toggle');
@@ -13,32 +13,15 @@
         return window.innerWidth >= 992;
     }
 
-    // Apply visibility per breakpoint
-    function applyLayout() {
-        if (isDesktop()) {
-            if (sidebar) sidebar.style.display = 'block';
-            if (drawer) drawer.style.display = 'none';
-        } else {
-            if (sidebar) sidebar.style.display = 'none';
-            if (drawer) drawer.style.display = 'block';
-        }
-    }
-
     // Open drawer (mobile/tablet only)
     function openDrawer() {
         body.classList.add('drawer-open');
-        if (drawer) drawer.style.transform = 'translateX(0)';
-        if (overlay) overlay.style.display = 'block';
-        document.body.style.overflow = 'hidden';
         if (drawerToggle) drawerToggle.focus();
     }
 
     // Close drawer
     function closeDrawer() {
         body.classList.remove('drawer-open');
-        if (drawer) drawer.style.transform = 'translateX(-100%)';
-        if (overlay) overlay.style.display = 'none';
-        document.body.style.overflow = '';
         if (drawerToggle) drawerToggle.focus();
     }
 
@@ -99,10 +82,16 @@
         closeDrawerBtn.addEventListener('click', closeDrawer);
     }
 
-    // Apply layout on load and resize
-    applyLayout();
-    window.addEventListener('resize', applyLayout);
-    document.addEventListener('DOMContentLoaded', function() {
-        applyLayout();
+    // ARIA: update drawer-toggle aria-expanded when drawer opens/closes
+    var observer = new MutationObserver(function() {
+        if (drawerToggle) {
+            drawerToggle.setAttribute('aria-expanded', body.classList.contains('drawer-open'));
+        }
     });
+    observer.observe(body, { attributes: true, attributeFilter: ['class'] });
+
+    // Initial ARIA state
+    if (drawerToggle) {
+        drawerToggle.setAttribute('aria-expanded', 'false');
+    }
 })();
