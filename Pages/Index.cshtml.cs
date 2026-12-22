@@ -34,7 +34,7 @@ public class IndexModel : PageModel
     {
         // Run three independent API calls concurrently
         var statsTask = SafeCallAsync(() => _apiClient.GetFromJsonAsync<StatsResponse>("/stats"), "stats");
-        var ralliesTask = SafeCallAsync(() => _apiClient.GetFromJsonAsync<RalliesResponse>("/rallies?page=1&pageSize=1"), "rallies");
+        var ralliesTask = SafeCallAsync(() => _apiClient.GetFromJsonAsync<RalliesResponse>("/rallies?page=1&pageSize=1&sort=timestamp"), "rallies");
         var leaderboardsTask = SafeCallAsync(() => _apiClient.GetFromJsonAsync<StatisticsResponse>("/statistics/leaderboards"), "leaderboards");
 
         await Task.WhenAll(statsTask, ralliesTask, leaderboardsTask);

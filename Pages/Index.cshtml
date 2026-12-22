@@ -20,9 +20,9 @@
             <div class="col-lg-4">
                 <div class="card summary-card h-100">
                     <div class="card-body text-center py-4">
-                        <i class="bi bi-trophy-fill fs-1 text-warning mb-2" aria-hidden="true"></i>
-                        <div class="stat-value fw-bold fs-2 text-dark">@Model.TotalRalliesCard.Value</div>
-                        <div class="stat-label text-muted small mt-2">@Model.TotalRalliesCard.Title</div>
+                        <i class="bi bi-flag-fill fs-1 text-warning mb-2" aria-hidden="true"></i>
+                        <div class="stat-value fw-bold fs-2">@Model.LatestRallyCard?.Value ?? "—"</div>
+                        <div class="stat-label small mt-2">@Model.LatestRallyCard?.Title ?? "Latest Rally"</div>
                     </div>
                 </div>
             </div>
