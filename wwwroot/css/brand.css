@@ -941,7 +941,7 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
 /* Desktop sidebar (≥992px): always visible, no transform */
 @media (min-width: 992px) {
   .sidebar {
-    display: block !important;
+    display: block;
     position: fixed;
     top: 0;
     left: 0;
@@ -955,17 +955,17 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
     transform: none;
   }
   .drawer {
-    display: none !important;
+    display: none;
   }
 }
 
 /* Mobile/tablet drawer (<992px): off-canvas, transform-controlled */
 @media (max-width: 991px) {
   .sidebar {
-    display: none !important;
+    display: none;
   }
   .drawer {
-    display: block !important;
+    display: block;
     position: fixed;
     top: 0;
     left: 0;
@@ -1007,7 +1007,7 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
   display: block;
 }
 
-.drawer-open body {
+body.drawer-open {
   overflow: hidden;
 }
 

@@ -16,13 +16,19 @@
     // Open drawer (mobile/tablet only)
     function openDrawer() {
         body.classList.add('drawer-open');
-        if (drawerToggle) drawerToggle.focus();
+        if (drawerToggle) {
+            drawerToggle.setAttribute('aria-expanded', 'true');
+            drawerToggle.focus();
+        }
     }
 
     // Close drawer
     function closeDrawer() {
         body.classList.remove('drawer-open');
-        if (drawerToggle) drawerToggle.focus();
+        if (drawerToggle) {
+            drawerToggle.setAttribute('aria-expanded', 'false');
+            drawerToggle.focus();
+        }
     }
 
     // Toggle drawer
@@ -81,14 +87,6 @@
     if (closeDrawerBtn) {
         closeDrawerBtn.addEventListener('click', closeDrawer);
     }
-
-    // ARIA: update drawer-toggle aria-expanded when drawer opens/closes
-    var observer = new MutationObserver(function() {
-        if (drawerToggle) {
-            drawerToggle.setAttribute('aria-expanded', body.classList.contains('drawer-open'));
-        }
-    });
-    observer.observe(body, { attributes: true, attributeFilter: ['class'] });
 
     // Initial ARIA state
     if (drawerToggle) {
