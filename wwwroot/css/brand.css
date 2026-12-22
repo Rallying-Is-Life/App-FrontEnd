@@ -617,6 +617,32 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
   padding: 0.75rem 1rem 1rem;
 }
 
+/* Home page - summary cards */
+.summary-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  border: 1px solid var(--ril-border);
+  background: var(--ril-surface);
+  display: flex;
+  flex-direction: column;
+}
+.summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ril-card-hover-shadow);
+  border-color: var(--ril-amber-border);
+}
+.summary-card:focus-visible {
+  outline: var(--ril-link-focus-ring);
+  outline-offset: 2px;
+}
+.summary-card .card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+@media (prefers-reduced-motion: reduce) {
+  .summary-card { transition: none; }
+}
+
 /* ---- Footer ---- */
 .ril-footer {
   border-top: 1px solid var(--ril-border);
