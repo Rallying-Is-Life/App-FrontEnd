@@ -307,6 +307,7 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
   --bs-navbar-active-color: #FFB703;
   --bs-navbar-brand-color: #FFFFFF;
   --bs-navbar-brand-hover-color: #FFFFFF;
+  z-index: 1070;
 }
 .ril-nav .navbar-brand {
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
