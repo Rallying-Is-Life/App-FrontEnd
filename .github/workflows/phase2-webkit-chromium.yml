@@ -1,0 +1,75 @@
+name: Phase 2 - WebKit & Chromium Matrix Tests
+
+on:
+  pull_request:
+    paths:
+      - '**'
+    branches:
+      - '**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        browser: [Chromium, WebKit]
+        viewport: [mobile, tablet, desktop]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0'
+
+      - name: Install Node.js & Playwright
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+        run: |
+          npm ci
+          npx playwright install ${{ matrix.browser }}
+
+      - name: Restore dependencies & build
+        run: dotnet restore && dotnet build -c Release
+
+      - name: Start dev server
+        run: |
+          export ApiBaseUrl="https://dev-rallyingislife-api.azurewebsites.net"
+          export AzureAd__ClientId="dummy-client-id"
+          export AzureAd__TenantId="dummy-tenant-id"
+          export AzureAd__ClientSecret="dummy-secret"
+          timeout 600 bash -c 'dotnet run --project RallyingIsLife.csproj --no-build -c Release --urls http://localhost:5046' &
+          echo "Server starting..."
+          sleep 20
+
+      - name: Run overflow & drawer tests
+        env:
+          API_BASE_URL: https://dev-rallyingislife-api.azurewebsites.net
+          AZURE_AD_CLIENT_ID: dummy-client-id
+          AZURE_AD_TENANT_ID: dummy-tenant-id
+          AZURE_AD_CLIENT_SECRET: dummy-secret
+        run: |
+          # Run strict overflow measurement
+          node measure-strict.js
+          # Run drawer tests
+          node test-drawer.js
+
+      - name: Run axe-core accessibility audit
+        run: |
+          npx axe-core --help 2>&1 | head -5
+          # Run axe on key pages
+          npx axe http://localhost:5046/ tests/axe-results/
+          # Report summary
+          npx axe-report tests/axe-results/axe-report.html 2>&1
+
+      - name: Upload Playwright test results
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results-${{ matrix.browser }}-${{ matrix.viewport }}
+          path: results/
+          retention-days: 30
+
+      - name: Fail on test failure
+        if: failure()
+        run: exit 1
