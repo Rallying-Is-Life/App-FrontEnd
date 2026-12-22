@@ -121,12 +121,6 @@
   --bs-border-radius-sm: 0.25rem;
   --bs-border-radius-lg: 0.625rem;
   --bs-border-radius-xl: 1rem;
-  /* UI redesign Phase 1 spacing scale (reuses existing usage values; supports dashboard cards, sidebar, hero): */
-  --ril-space-1: 0.25rem;
-  --ril-space-2: 0.5rem;
-  --ril-space-3: 1rem;
-  --ril-space-4: 1.5rem;
-  --ril-space-5: 2rem;
 }
 
 /* ---- Dark theme ---- */
