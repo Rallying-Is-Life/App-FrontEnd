@@ -5,7 +5,7 @@
     var body = document.body;
     var sidebar = document.getElementById('sidebar');
     var drawer = document.getElementById('drawer');
-    var overlay = document.querySelector('#drawer .overlay');
+    var overlay = document.getElementById('drawer-overlay');
     var drawerToggle = document.getElementById('drawer-toggle');
 
     // Desktop: persistent sidebar (>=992px). Mobile/tablet: off-canvas drawer (<992px).
