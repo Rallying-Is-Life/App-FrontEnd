@@ -1,5 +1,47 @@
 namespace App_FrontEnd.Models;
 
+using App_FrontEnd.Helpers;
+
+/// <summary>
+/// Response DTO for GET /stats endpoint.
+/// </summary>
+public class StatsResponse
+{
+    public int Clubs { get; set; }
+    public int Rallies { get; set; }
+    public int Stages { get; set; }
+    public int Cars { get; set; }
+    public int RescueUnits { get; set; }
+    public int RecoveryUnits { get; set; }
+    public int Drivers { get; set; }
+    public int CoDrivers { get; set; }
+}
+
+/// <summary>
+/// Response DTO for GET /rallies endpoint (paged list).
+/// </summary>
+public class RalliesResponse
+{
+    public int Count { get; set; }
+    public List<RallyListItem> Items { get; set; } = new();
+}
+
+/// <summary>
+/// Single rally item from the /rallies list endpoint.
+/// </summary>
+public class RallyListItem
+{
+    public int Year { get; set; }
+    public string EventName { get; set; } = "";
+    public string RowKey { get; set; } = "";
+    public double CompetitiveDistanceKm { get; set; }
+    public string DistanceUnit { get; set; } = "";
+    public string FormattedDistance => DistanceUnits.Format(CompetitiveDistanceKm, DistanceUnit);
+    public string? Country { get; set; }
+    public string? Region { get; set; }
+    public string? FlagCode { get; set; }
+}
+
 public class RankedItem
 {
     public int Rank { get; set; }
