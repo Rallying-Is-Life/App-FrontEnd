@@ -1,17 +1,25 @@
+@using RallyingIsLife.Pages.Shared
+@using Microsoft.AspNetCore.Mvc
+
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="auto">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>@ViewData["Title"] - Love Rallying</title>
-@if (App_FrontEnd.Helpers.SiteLogoHelper.IsConfigured)
-{
-    <link rel="icon" type="image/svg+xml" href="@App_FrontEnd.Helpers.SiteLogoHelper.GetFaviconUrl()" />
-    <link rel="apple-touch-icon" href="@App_FrontEnd.Helpers.SiteLogoHelper.GetFaviconUrl()" />
-}
-<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-<link rel="stylesheet" href="~/css/brand.css" asp-append-version="true" />
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Love Rallying</title>
+    @if (App_FrontEnd.Helpers.SiteLogoHelper.IsConfigured)
+    {
+        <link rel="icon" type="image/svg+xml" href="@App_FrontEnd.Helpers.SiteLogoHelper.GetFaviconUrl()" />
+        <link rel="apple-touch-icon" href="@App_FrontEnd.Helpers.SiteLogoHelper.GetFaviconUrl()" />
+    }
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/brand.css" asp-append-version="true" />
 </head>
 <body>
+    <!-- Skip link for keyboard navigation -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Top navigation bar -->
     <header>
         <nav class="navbar navbar-expand-lg navbar-toggleable-sm navbar border-bottom box-shadow mb-3 ril-nav" data-bs-theme="dark">
             <div class="container">
@@ -22,16 +30,32 @@
                     }
                     Love Rallying
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                <!-- Hamburger toggle for tablet/mobile -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <!-- Off-canvas navigation toggle (mobile/tablet only, below 992px) -->
+                <button id="drawer-toggle" class="btn btn-sm btn-outline-secondary d-lg-none" type="button" aria-label="Open navigation menu" aria-expanded="false">
+                    <span class="bi bi-list"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Index">Home</a></li>
                         <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/CanHelp">Can You Help</a></li>
                         <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Statistics">Statistics</a></li>
-                        <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Directories</a>
-                        <ul class="dropdown-menu"><li><a class="dropdown-item" asp-area="" asp-page="/Cars">Cars</a></li><li><a class="dropdown-item" asp-area="" asp-page="/Clubs">Clubs</a></li>
-                        <li><a class="dropdown-item" asp-area="" asp-page="/Drivers">Drivers</a></li>
-                        <li><a class="dropdown-item" asp-area="" asp-page="/CoDrivers">Co-Drivers</a></li><li><a class="dropdown-item" asp-area="" asp-page="/Rallies">Rallies</a></li><li><a class="dropdown-item" asp-area="" asp-page="/RecoveryUnits">Recovery Units</a></li><li><a class="dropdown-item" asp-area="" asp-page="/RescueUnits">Rescue Units</a></li></ul></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Directories</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Cars">Cars</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Clubs">Clubs</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Drivers">Drivers</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/CoDrivers">Co-Drivers</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Rallies">Rallies</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/RecoveryUnits">Recovery Units</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/RescueUnits">Rescue Units</a></li>
+                            </ul>
+                        </li>
                         <li class="nav-item"><a class="nav-link" asp-page="/Privacy">Privacy</a></li>
                         <li class="nav-item"><a class="nav-link" asp-page="/About">About</a></li>
                     </ul>
@@ -57,12 +81,62 @@
                             <li class="nav-item"><a class="nav-link" href="/login">Sign in</a></li>
                         }
                     </ul>
-                    <button class="btn btn-sm btn-outline-secondary" id="themeToggle" aria-label="Toggle theme">Light/Dark</button>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container"><main role="main" class="pb-3" id="main-content">@RenderBody()</main></div>
+    
+    <!-- Main content area with sidebar and breadcrumb -->
+    <div class="layout-container">
+        @{
+            var currentPath = Context.Request.Path.Value ?? string.Empty;
+            var navItems = new List<NavItem>
+            {
+                new NavItem { Label = "Home", Url = "/Index", IsActive = currentPath.Equals("/Index", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Can You Help", Url = "/CanHelp", IsActive = currentPath.Equals("/CanHelp", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Statistics", Url = "/Statistics", IsActive = currentPath.Equals("/Statistics", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Cars", Url = "/Cars", IsActive = currentPath.Equals("/Cars", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Clubs", Url = "/Clubs", IsActive = currentPath.Equals("/Clubs", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Drivers", Url = "/Drivers", IsActive = currentPath.Equals("/Drivers", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Co-Drivers", Url = "/CoDrivers", IsActive = currentPath.Equals("/CoDrivers", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Rallies", Url = "/Rallies", IsActive = currentPath.Equals("/Rallies", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Recovery Units", Url = "/RecoveryUnits", IsActive = currentPath.Equals("/RecoveryUnits", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Rescue Units", Url = "/RescueUnits", IsActive = currentPath.Equals("/RescueUnits", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Privacy", Url = "/Privacy", IsActive = currentPath.Equals("/Privacy", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "About", Url = "/About", IsActive = currentPath.Equals("/About", StringComparison.OrdinalIgnoreCase) }
+            };
+        }
+        
+        <!-- Desktop sidebar: visible at 992px+ -->
+        <aside id="sidebar" class="sidebar d-lg-block" style="width: 260px; position: fixed; top: 0; left: 0; bottom: 0; z-index: 1050; background: var(--ril-sidebar-bg); border-right: 1px solid var(--ril-border); overflow-y: auto;">
+            <div class="container">
+                <nav class="ril-nav ril-nav-sidebar">
+                    @await Html.PartialAsync("_NavItems", navItems)
+                </nav>
+            </div>
+        </aside>
+        
+        <!-- Mobile/tablet drawer: visible below 992px -->
+        <aside id="drawer" class="drawer d-none d-xl-none" style="position: fixed; top: 0; left: 0; bottom: 0; width: 280px; z-index: 1060; background: var(--ril-sidebar-bg); border-right: 1px solid var(--ril-border); transform: translateX(-100%); transition: transform 0.25s ease; overflow-y: auto;">
+            <div class="overlay" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); z-index: 1050; display: none;"></div>
+            <div class="drawer-content" style="padding: 1rem;">
+                <button id="drawer-close" class="btn btn-sm btn-outline-secondary" aria-label="Close navigation"><span class="bi bi-x"></span></button>
+                <nav class="ril-nav">
+                    @await Html.PartialAsync("_NavItems", navItems)
+                </nav>
+            </div>
+        </aside>
+        
+        <!-- Breadcrumb on interior pages -->
+        @await Html.PartialAsync("_Breadcrumb", new App_FrontEnd.Pages.Shared.BreadcrumbModel { ContainerClass = "mb-3", AriaLabel = "breadcrumb" })
+        
+        <!-- Main content -->
+        <main role="main" class="pb-3" id="main-content">
+            @RenderBody()
+        </main>
+    </div>
+    
+    <!-- Footer -->
     <footer class="ril-footer border-top py-3">
         <div class="container">
             <ul class="footer-links">
@@ -72,9 +146,12 @@
             <div class="copyright">&copy; @DateTime.Now.Year - Love Rallying</div>
         </div>
     </footer>
+    
+    <!-- Scripts -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/image-error-handling.js" asp-append-version="true"></script>
+    <script src="~/js/drawer.js" asp-append-version="true"></script>
     <script src="~/js/theme-toggle.js" asp-append-version="true"></script>
     <script src="~/js/account-menu.js" asp-append-version="true"></script>
     <script src="~/js/toast.js" asp-append-version="true"></script>
