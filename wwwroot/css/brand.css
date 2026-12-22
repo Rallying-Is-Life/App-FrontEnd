@@ -69,6 +69,28 @@
   /* Amber text fails contrast on light backgrounds, so use deep forest. */
   --ril-accent-text: #1F5A3C;
 
+  /* ---- UI redesign Phase 1 component tokens (D16: values reuse the existing palette; no new colours) ----
+     Sidebar navigation (implemented Phase 2): */
+  --ril-sidebar-bg: #FFFFFF;            /* = --ril-surface (light) */
+  --ril-sidebar-border: var(--ril-border);
+  --ril-sidebar-text: #111A15;          /* = --bs-body-color (light) */
+  --ril-sidebar-text-muted: #52625A;    /* = --bs-secondary-color (light) */
+  --ril-nav-item-active-bg: #EAF0EB;    /* = --ril-raised (light); active nav state (D12) */
+  --ril-nav-item-hover-bg: #EAF0EB;    /* = --ril-raised (light) */
+  --ril-nav-item-active-text: #1F5A3C;  /* = --ril-accent-text (light) */
+  /* Dashboard summary cards (implemented Phase 3+): */
+  --ril-stat-card-bg: #FFFFFF;          /* = --ril-surface (light) */
+  --ril-stat-card-border: var(--ril-border);
+  --ril-card-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);          /* matches existing toast shadow */
+  --ril-card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);    /* matches existing .stat-card:hover */
+  --ril-link-focus-ring: 3px solid #1F5A3C;                  /* matches existing :focus-visible outline */
+  /* Spacing scale (existing usage; supports dashboard cards and sidebar): */
+  --ril-space-1: 0.25rem;
+  --ril-space-2: 0.5rem;
+  --ril-space-3: 1rem;
+  --ril-space-4: 1.5rem;
+  --ril-space-5: 2rem;
+
   --bs-body-bg: #F4F7F4;
   --bs-body-bg-rgb: 244, 247, 244;
   --bs-body-color: #111A15;
@@ -99,6 +121,12 @@
   --bs-border-radius-sm: 0.25rem;
   --bs-border-radius-lg: 0.625rem;
   --bs-border-radius-xl: 1rem;
+  /* UI redesign Phase 1 spacing scale (reuses existing usage values; supports dashboard cards, sidebar, hero): */
+  --ril-space-1: 0.25rem;
+  --ril-space-2: 0.5rem;
+  --ril-space-3: 1rem;
+  --ril-space-4: 1.5rem;
+  --ril-space-5: 2rem;
 }
 
 /* ---- Dark theme ---- */
@@ -107,6 +135,22 @@
   --ril-raised: #1C2B24;
   --ril-border: #263A31;
   --ril-accent-text: #FFB703;
+
+  /* ---- UI redesign Phase 1 component tokens (dark theme; D16: values reuse existing palette) ----
+     Sidebar navigation (implemented Phase 2): */
+  --ril-sidebar-bg: #141F1A;            /* = --ril-surface (dark) */
+  --ril-sidebar-border: var(--ril-border);
+  --ril-sidebar-text: #E8EFEA;          /* = --bs-body-color (dark) */
+  --ril-sidebar-text-muted: #9FB0A6;    /* = --bs-secondary-color (dark) */
+  --ril-nav-item-active-bg: #1C2B24;    /* = --ril-raised (dark); active nav state (D12) */
+  --ril-nav-item-hover-bg: #1C2B24;     /* = --ril-raised (dark) */
+  --ril-nav-item-active-text: #FFB703;  /* = --ril-accent-text (dark) */
+  /* Dashboard summary cards (implemented Phase 3+): */
+  --ril-stat-card-bg: #141F1A;          /* = --ril-surface (dark) */
+  --ril-stat-card-border: var(--ril-border);
+  --ril-card-shadow: 0 4px 16px rgba(0, 0, 0, 0.30);          /* dark-theme equivalent of existing toast shadow */
+  --ril-card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.30);    /* dark-theme equivalent of existing .stat-card:hover */
+  --ril-link-focus-ring: 3px solid #FFB703;                   /* matches existing :focus-visible outline */
 
   --bs-body-bg: #0B120F;
   --bs-body-bg-rgb: 11, 18, 15;
@@ -126,6 +170,12 @@
   --bs-link-color-rgb: 111, 207, 151;
   --bs-link-hover-color: #9BE0B8;
   --bs-link-hover-color-rgb: 155, 224, 184;
+  /* UI redesign Phase 1 spacing scale (reuses existing usage values): */
+  --ril-space-1: 0.25rem;
+  --ril-space-2: 0.5rem;
+  --ril-space-3: 1rem;
+  --ril-space-4: 1.5rem;
+  --ril-space-5: 2rem;
 }
 
 /* ---- Base typography & layout (responsive font-size, sticky footer support) ---- */
