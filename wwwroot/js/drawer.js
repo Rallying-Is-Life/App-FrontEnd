@@ -8,13 +8,30 @@
     var overlay = document.getElementById('drawer-overlay');
     var drawerToggle = document.getElementById('drawer-toggle');
 
+    // Breakpoint: 992px (Bootstrap LG)
+    var BREAKPOINT = 992;
+    var mql = window.matchMedia('(min-width: ' + BREAKPOINT + 'px)');
+
     // Desktop: persistent sidebar (>=992px). Mobile/tablet: off-canvas drawer (<992px).
     function isDesktop() {
-        return window.innerWidth >= 992;
+        return window.innerWidth >= BREAKPOINT;
+    }
+
+    // Close drawer and reset state (used for breakpoint transitions)
+    function closeDrawerAndReset() {
+        body.classList.remove('drawer-open');
+        if (drawer) {
+            drawer.setAttribute('aria-hidden', 'true');
+            drawer.setAttribute('inert', '');
+        }
+        if (drawerToggle) {
+            drawerToggle.setAttribute('aria-expanded', 'false');
+        }
     }
 
     // Open drawer (mobile/tablet only)
     function openDrawer() {
+        if (isDesktop()) return; // Safety: never open on desktop
         body.classList.add('drawer-open');
         if (drawer) {
             drawer.setAttribute('aria-hidden', 'false');
@@ -28,13 +45,8 @@
 
     // Close drawer
     function closeDrawer() {
-        body.classList.remove('drawer-open');
-        if (drawer) {
-            drawer.setAttribute('aria-hidden', 'true');
-            drawer.setAttribute('inert', '');
-        }
+        closeDrawerAndReset();
         if (drawerToggle) {
-            drawerToggle.setAttribute('aria-expanded', 'false');
             drawerToggle.focus();
         }
     }
@@ -85,7 +97,7 @@
     // Toggle via drawer-toggle button (mobile/tablet only)
     if (drawerToggle) {
         drawerToggle.addEventListener('click', function() {
-            if (window.innerWidth >= 992) return; // desktop: navbar-toggler handles it
+            if (isDesktop()) return; // desktop: navbar-toggler handles it
             toggleDrawer();
         });
     }
@@ -94,6 +106,25 @@
     var closeDrawerBtn = document.getElementById('drawer-close');
     if (closeDrawerBtn) {
         closeDrawerBtn.addEventListener('click', closeDrawer);
+    }
+
+    // Breakpoint change handler: clean up drawer state when crossing 992px
+    function onBreakpointChange(e) {
+        if (e.matches) {
+            // Mobile -> Desktop: close drawer if open, remove scroll lock
+            closeDrawerAndReset();
+        } else {
+            // Desktop -> Mobile: ensure drawer is closed and inert
+            closeDrawerAndReset();
+        }
+    }
+
+    // Use matchMedia for reliable breakpoint detection
+    if (mql.addEventListener) {
+        mql.addEventListener('change', onBreakpointChange);
+    } else if (mql.addListener) {
+        // Safari <14
+        mql.addListener(onBreakpointChange);
     }
 
     // Initial ARIA state: drawer starts closed and inert
