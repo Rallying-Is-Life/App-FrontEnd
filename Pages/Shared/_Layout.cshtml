@@ -92,7 +92,7 @@
             var currentPath = Context.Request.Path.Value ?? string.Empty;
             var navItems = new List<NavItem>
             {
-                new NavItem { Label = "Home", Url = "/Index", IsActive = currentPath.Equals("/Index", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Home", Url = "/Index", IsActive = currentPath.Equals("/Index", StringComparison.OrdinalIgnoreCase) || currentPath == "/" },
                 new NavItem { Label = "Can You Help", Url = "/CanHelp", IsActive = currentPath.Equals("/CanHelp", StringComparison.OrdinalIgnoreCase) },
                 new NavItem { Label = "Statistics", Url = "/Statistics", IsActive = currentPath.Equals("/Statistics", StringComparison.OrdinalIgnoreCase) },
                 new NavItem { Label = "Cars", Url = "/Cars", IsActive = currentPath.Equals("/Cars", StringComparison.OrdinalIgnoreCase) },
@@ -116,9 +116,8 @@
             </div>
         </aside>
         
-        <!-- Mobile/tablet drawer: visible below 992px -->
+<!-- Mobile/tablet drawer: visible below 992px -->
         <aside id="drawer" class="drawer d-none d-xl-none" style="position: fixed; top: 0; left: 0; bottom: 0; width: 280px; z-index: 1060; background: var(--ril-sidebar-bg); border-right: 1px solid var(--ril-border); transform: translateX(-100%); transition: transform 0.25s ease; overflow-y: auto;">
-            <div class="overlay" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); z-index: 1050; display: none;"></div>
             <div class="drawer-content" style="padding: 1rem;">
                 <button id="drawer-close" class="btn btn-sm btn-outline-secondary" aria-label="Close navigation"><span class="bi bi-x"></span></button>
                 <nav class="ril-nav">
@@ -126,6 +125,8 @@
                 </nav>
             </div>
         </aside>
+        <!-- Full-screen backdrop overlay (outside drawer) -->
+        <div id="drawer-overlay" class="drawer-overlay" style="display: block; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); z-index: 1050;"></div>
         
         <!-- Breadcrumb on interior pages -->
         @await Html.PartialAsync("_Breadcrumb", new App_FrontEnd.Pages.Shared.BreadcrumbModel { ContainerClass = "mb-3", AriaLabel = "breadcrumb" })
