@@ -958,6 +958,15 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
   .drawer {
     display: none;
   }
+  /* Main content offset for fixed sidebar */
+  .layout-container {
+    display: flex;
+  }
+  main#main-content {
+    flex: 1;
+    margin-left: 260px;
+    min-width: 0;
+  }
 }
 
 /* Mobile/tablet drawer (<992px): off-canvas, transform-controlled */
