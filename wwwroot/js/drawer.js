@@ -16,6 +16,10 @@
     // Open drawer (mobile/tablet only)
     function openDrawer() {
         body.classList.add('drawer-open');
+        if (drawer) {
+            drawer.setAttribute('aria-hidden', 'false');
+            drawer.removeAttribute('inert');
+        }
         if (drawerToggle) {
             drawerToggle.setAttribute('aria-expanded', 'true');
             drawerToggle.focus();
@@ -25,6 +29,10 @@
     // Close drawer
     function closeDrawer() {
         body.classList.remove('drawer-open');
+        if (drawer) {
+            drawer.setAttribute('aria-hidden', 'true');
+            drawer.setAttribute('inert', '');
+        }
         if (drawerToggle) {
             drawerToggle.setAttribute('aria-expanded', 'false');
             drawerToggle.focus();
@@ -88,7 +96,11 @@
         closeDrawerBtn.addEventListener('click', closeDrawer);
     }
 
-    // Initial ARIA state
+    // Initial ARIA state: drawer starts closed and inert
+    if (drawer) {
+        drawer.setAttribute('aria-hidden', 'true');
+        drawer.setAttribute('inert', '');
+    }
     if (drawerToggle) {
         drawerToggle.setAttribute('aria-expanded', 'false');
     }
