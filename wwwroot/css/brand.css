@@ -307,6 +307,7 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
   --bs-navbar-active-color: #FFB703;
   --bs-navbar-brand-color: #FFFFFF;
   --bs-navbar-brand-hover-color: #FFFFFF;
+  z-index: 1070;
 }
 .ril-nav .navbar-brand {
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
@@ -937,68 +938,99 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
   color: var(--bs-secondary-color);
 }
 /* ---- Layout ---- */
+
+/* Desktop sidebar (≥992px): always visible, no transform */
 @media (min-width: 992px) {
   .sidebar {
-    display: block !important;
-  }
-  .drawer {
-    display: none !important;
-  }
-}
-
-@media (max-width: 991px) {
-  .sidebar {
-    display: none !important;
-  }
-  .drawer {
-    display: block !important;
-  }
-}
-
-.sidebar,
-.drawer {
+    display: block;
     position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
+    width: 260px;
     z-index: 1050;
+    background: var(--ril-sidebar-bg);
+    border-right: 1px solid var(--ril-border);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    transform: none;
+  }
+  .drawer {
+    display: none;
+  }
+}
+
+/* Mobile/tablet drawer (<992px): off-canvas, transform-controlled */
+@media (max-width: 991px) {
+  .sidebar {
+    display: none;
+  }
+  .drawer {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    z-index: 1060;
     background: var(--ril-sidebar-bg);
     border-right: 1px solid var(--ril-border);
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     transform: translateX(-100%);
     transition: transform 0.25s ease;
+  }
 }
 
-/* Desktop sidebar */
-.sidebar-open ~ .layout-main .layout-main-inner,
-.drawer-open ~ .layout-main .layout-main-inner {
-    margin-left: 260px;
+/* Drawer content */
+.drawer-content {
+  padding: 1rem;
 }
 
+/* Drawer backdrop overlay */
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1050;
+  display: none;
+}
+
+/* Open state: drawer slides in, overlay shows, body scroll locked */
 .drawer-open .drawer {
-    transform: translateX(0);
+  transform: translateX(0);
+}
+
+.drawer-open .drawer-overlay {
+  display: block;
+}
+
+body.drawer-open {
+  overflow: hidden;
 }
 
 /* Breadcrumb */
 .ril-breadcrumb {
-    background: transparent;
-    border: none;
-    padding: 0;
-    margin: 0 0 1rem 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0 0 1rem 0;
 }
 
 .ril-breadcrumb .breadcrumb {
-    background: transparent;
-    border: none;
-    padding: 0;
-    margin: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
 }
 
 /* Focus states */
 :focus-visible {
-    outline: 3px solid var(--ril-accent-text);
-    outline-offset: 2px;
+  outline: 3px solid var(--ril-accent-text);
+  outline-offset: 2px;
 }
 
 /* ---- Phase 2 accessibility fixes (verification findings) ----
