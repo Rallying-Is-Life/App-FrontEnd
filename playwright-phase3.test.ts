@@ -70,14 +70,20 @@ test.describe('Phase 3 Home Page Responsive Verification - WebKit', () => {
       const drawer = page.locator('#drawer');
       const drawerToggle = page.locator('#drawer-toggle');
       const navbar = page.locator('.navbar');
+      const mobileHeader = page.locator('#mobile-header');
+      const desktopHeader = page.locator('header:not(#mobile-header)');
 
       if (vp.width >= 992) {
         // Desktop: sidebar visible, drawer hidden, hamburger hidden
         await expect(sidebar).toBeVisible();
         await expect(drawer).toBeHidden();
         await expect(drawerToggle).toBeHidden();
-        await expect(navbar).toBeVisible();
-      
+        
+        // Desktop: no horizontal navbar/header (brand is in sidebar)
+        await expect(navbar).toBeHidden();
+        await expect(mobileHeader).toBeHidden();
+        await expect(desktopHeader).toBeHidden();
+     
         // Main content should have left margin
         const mainContent = page.locator('#main-content');
         const marginLeft = await mainContent.evaluate(el => window.getComputedStyle(el).marginLeft);
@@ -86,20 +92,20 @@ test.describe('Phase 3 Home Page Responsive Verification - WebKit', () => {
         // Mobile/Tablet: sidebar hidden, drawer available, hamburger visible
         await expect(sidebar).toBeHidden();
         await expect(drawerToggle).toBeVisible();
-        await expect(navbar).toBeVisible();
         
+        // Mobile/Tablet: mobile header visible
+        await expect(mobileHeader).toBeVisible();
+        await expect(navbar).toBeVisible();
+        await expect(desktopHeader).toBeHidden();
         // Main content should have no left margin
         const mainContent = page.locator('#main-content');
         const marginLeft = await mainContent.evaluate(el => window.getComputedStyle(el).marginLeft);
         expect(marginLeft).toBe('0px');
       }
 
-      // Navbar width: full-width on mobile/tablet, starts after sidebar on desktop
-      const navbarWidth = await navbar.evaluate(el => el.getBoundingClientRect().width);
-      if (vp.width >= 992) {
-        // Desktop: navbar starts after 240px sidebar
-        expect(navbarWidth).toBe(vp.width - 240);
-      } else {
+      // Navbar width: full-width on mobile/tablet, no navbar on desktop
+      if (vp.width < 992) {
+        const navbarWidth = await navbar.evaluate(el => el.getBoundingClientRect().width);
         // Mobile/Tablet: navbar full-width
         expect(navbarWidth).toBe(vp.width);
       }
@@ -117,7 +123,11 @@ test.describe('Phase 3 Home Page Responsive Verification - WebKit', () => {
 
     // Semantic landmarks
     await expect(page.locator('main')).toBeVisible();
-    await expect(page.locator('header')).toBeVisible();
+    // Header is hidden on desktop (brand in sidebar), but accessible via mobile header
+    const header = page.locator('header');
+    // At least one header exists (mobile header is in DOM but hidden on desktop)
+    // We check that the mobile header is in the DOM
+    await expect(page.locator('#mobile-header')).toHaveCount(1);
     await expect(page.locator('footer')).toBeVisible();
 
     // Heading hierarchy
