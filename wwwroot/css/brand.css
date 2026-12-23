@@ -309,6 +309,42 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
   --bs-navbar-brand-hover-color: #FFFFFF;
   z-index: 1070;
 }
+
+/* Desktop: navbar starts after sidebar */
+@media (min-width: 992px) {
+  .navbar.ril-nav {
+    margin-left: 260px;
+  }
+}
+
+/* Mobile: navbar flex layout - hamburger left, brand center, actions right */
+@media (max-width: 991px) {
+  .navbar.ril-nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .navbar.ril-nav .navbar-brand {
+    order: 1;
+    flex: 1;
+    text-align: center;
+    margin: 0;
+  }
+  .navbar.ril-nav #drawer-toggle {
+    order: 0;
+    flex-shrink: 0;
+  }
+  .navbar.ril-nav #themeToggle {
+    order: 2;
+    flex-shrink: 0;
+  }
+  .navbar.ril-nav .navbar-nav.ms-auto {
+    order: 3;
+    flex-shrink: 0;
+    margin-left: 0;
+  }
+}
 .ril-nav .navbar-brand {
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
   font-weight: 700;
@@ -985,7 +1021,7 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
   .sidebar {
     display: block;
     position: fixed;
-    top: 0;
+    top: 60px;
     left: 0;
     bottom: 0;
     width: 260px;
@@ -1007,6 +1043,7 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
     flex: 1;
     margin-left: 260px;
     min-width: 0;
+    padding-top: 60px;
   }
 }
 
@@ -1018,7 +1055,7 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
   .drawer {
     display: block;
     position: fixed;
-    top: 0;
+    top: 60px;
     left: 0;
     bottom: 0;
     width: 280px;
@@ -1030,6 +1067,10 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
     transform: translateX(-100%);
     transition: transform 0.25s ease;
   }
+  /* Main content padding for fixed navbar */
+  main#main-content {
+    padding-top: 60px;
+  }
 }
 
 /* Drawer content */
@@ -1040,7 +1081,7 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
 /* Drawer backdrop overlay */
 .drawer-overlay {
   position: fixed;
-  top: 0;
+  top: 60px;
   left: 0;
   right: 0;
   bottom: 0;
@@ -1112,10 +1153,3 @@ body.drawer-open {
   align-items: center;
   padding: 0.5rem 0.75rem;
 }
-
-/* Theme toggle icon visibility - show appropriate icon based on theme */
-#themeToggle .theme-icon-light { display: none; }
-[data-bs-theme="light"] #themeToggle .theme-icon-light { display: inline; }
-
-[data-bs-theme="dark"] #themeToggle .theme-icon-light { display: none; }
-[data-bs-theme="dark"] #themeToggle .theme-icon-dark { display: inline; }
