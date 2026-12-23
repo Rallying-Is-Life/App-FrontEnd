@@ -1,5 +1,5 @@
 /* Drawer and Sidebar behavior: open/close, focus trap, Escape-to-close, focus restoration, scroll lock.
-   Uses CSS class toggling (drawer-open on body) instead of inline styles for CSP compliance. */
+   Uses CSS class toggling (drawer-open on body) + JS animation for transform (CSS transition cascade issues). */
 (function() {
     'use strict';
 
@@ -12,14 +12,28 @@
     var BREAKPOINT = 992;
     var mql = window.matchMedia('(min-width: ' + BREAKPOINT + 'px)');
 
+    // Animation duration in ms
+    var ANIMATION_DURATION = 250;
+
     // Desktop: persistent sidebar (>=992px). Mobile/tablet: off-canvas drawer (<992px).
     function isDesktop() {
         return window.innerWidth >= BREAKPOINT;
     }
 
+    // Animate drawer transform
+    function animateDrawer(open) {
+        if (!drawer) return;
+        var targetTransform = open ? 'translateX(0)' : 'translateX(-100%)';
+        drawer.animate(
+            { transform: targetTransform },
+            { duration: ANIMATION_DURATION, easing: 'ease', fill: 'forwards' }
+        );
+    }
+
     // Close drawer and reset state (used for breakpoint transitions)
     function closeDrawerAndReset() {
         body.classList.remove('drawer-open');
+        animateDrawer(false);
         if (drawer) {
             drawer.setAttribute('aria-hidden', 'true');
             drawer.setAttribute('inert', '');
@@ -33,6 +47,7 @@
     function openDrawer() {
         if (isDesktop()) return; // Safety: never open on desktop
         body.classList.add('drawer-open');
+        animateDrawer(true);
         if (drawer) {
             drawer.setAttribute('aria-hidden', 'false');
             drawer.removeAttribute('inert');

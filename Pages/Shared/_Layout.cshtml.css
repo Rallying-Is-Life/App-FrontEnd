@@ -23,16 +23,3 @@ button.accept-policy {
   white-space: nowrap;
   line-height: 60px;
 }
-
-/* Drawer open state - scoped to layout to work with CSS isolation */
-.drawer-open .drawer {
-  transform: translateX(0);
-}
-
-.drawer-open .drawer-overlay {
-  display: block;
-}
-
-body.drawer-open {
-  overflow: hidden;
-}
