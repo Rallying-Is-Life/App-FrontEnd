@@ -24,6 +24,12 @@
     function animateDrawer(open) {
         if (!drawer) return;
         var targetTransform = open ? 'translateX(0)' : 'translateX(-100%)';
+        // Respect prefers-reduced-motion
+        var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+            drawer.style.transform = targetTransform;
+            return;
+        }
         drawer.animate(
             { transform: targetTransform },
             { duration: ANIMATION_DURATION, easing: 'ease', fill: 'forwards' }
