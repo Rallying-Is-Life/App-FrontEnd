@@ -19,9 +19,9 @@
     <!-- Skip link for keyboard navigation -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
     
-    <!-- Top navigation bar -->
+    <!-- Top navigation bar: site-level actions only (brand, drawer toggle, theme toggle, account) -->
     <header>
-        <nav class="navbar navbar-expand-lg navbar-toggleable-sm navbar border-bottom box-shadow mb-3 ril-nav" data-bs-theme="dark">
+        <nav class="navbar navbar border-bottom box-shadow mb-3 ril-nav" data-bs-theme="dark">
             <div class="container">
                 <a class="navbar-brand d-flex align-items-center" asp-area="" asp-page="/Index">
                     @if (App_FrontEnd.Helpers.SiteLogoHelper.IsConfigured)
@@ -30,58 +30,41 @@
                     }
                     Love Rallying
                 </a>
-                <!-- Hamburger toggle for tablet/mobile -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
                 <!-- Off-canvas navigation toggle (mobile/tablet only, below 992px) -->
                 <button id="drawer-toggle" class="btn btn-sm btn-outline-secondary d-lg-none" type="button" aria-label="Open navigation menu" aria-expanded="false">
-                    <span class="bi bi-list"></span>
+                    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
                 </button>
-                
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Index">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/CanHelp">Can You Help</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Statistics">Statistics</a></li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Directories</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" asp-area="" asp-page="/Cars">Cars</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-page="/Clubs">Clubs</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-page="/Drivers">Drivers</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-page="/CoDrivers">Co-Drivers</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-page="/Rallies">Rallies</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-page="/RecoveryUnits">Recovery Units</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-page="/RescueUnits">Rescue Units</a></li>
-                            </ul>
+                <!-- Theme toggle -->
+                <button id="themeToggle" class="btn btn-sm btn-outline-secondary" type="button" aria-label="Toggle theme">
+                    <span class="theme-icon-light" aria-hidden="true">☀</span>
+                    <span class="theme-icon-dark" aria-hidden="true">🌙</span>
+                </button>
+                <ul class="navbar-nav ms-auto">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item account-menu">
+                            <button class="account-menu__trigger" aria-expanded="false" aria-haspopup="true" aria-label="Account menu">
+                                <span class="account-menu__avatar">@User.Identity?.Name?.Substring(0, 1).ToUpper()</span>
+                            </button>
+                            <div class="account-menu__dropdown" role="menu">
+                                <a class="account-menu__item" href="/UserProfile" role="menuitem">My Profile</a>
+                                <div class="account-menu__divider"></div>
+                                <form action="/logout" method="post" class="d-inline" role="menuitem">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="account-menu__item account-menu__item--danger w-100 text-start" style="border: none; background: none; padding: 0.625rem 1rem; font: inherit; cursor: pointer;">Sign out</button>
+                                </form>
+                            </div>
                         </li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/Privacy">Privacy</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/About">About</a></li>
-                    </ul>
-                    <ul class="navbar-nav ms-auto">
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <li class="nav-item account-menu">
-                                <button class="account-menu__trigger" aria-expanded="false" aria-haspopup="true" aria-label="Account menu">
-                                    <span class="account-menu__avatar">@User.Identity?.Name?.Substring(0, 1).ToUpper()</span>
-                                </button>
-                                <div class="account-menu__dropdown" role="menu">
-                                    <a class="account-menu__item" href="/UserProfile" role="menuitem">My Profile</a>
-                                    <div class="account-menu__divider"></div>
-                                    <form action="/logout" method="post" class="d-inline" role="menuitem">
-                                        @Html.AntiForgeryToken()
-                                        <button type="submit" class="account-menu__item account-menu__item--danger w-100 text-start" style="border: none; background: none; padding: 0.625rem 1rem; font: inherit; cursor: pointer;">Sign out</button>
-                                    </form>
-                                </div>
-                            </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item"><a class="nav-link" href="/login">Sign in</a></li>
-                        }
-                    </ul>
-                </div>
+                    }
+                    else
+                    {
+                        <li class="nav-item"><a class="nav-link" href="/login">Sign in</a></li>
+                    }
+                </ul>
             </div>
         </nav>
     </header>
