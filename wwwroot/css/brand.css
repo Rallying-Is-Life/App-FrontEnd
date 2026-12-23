@@ -664,6 +664,12 @@ header {
   object-fit: contain;
 }
 
+.ril-logo-profile {
+  max-width: 80px;
+  max-height: 80px;
+  object-fit: contain;
+}
+
 .ril-flag-user {
   height: 48px;
   width: auto;

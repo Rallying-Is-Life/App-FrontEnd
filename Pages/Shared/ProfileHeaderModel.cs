@@ -13,6 +13,11 @@ namespace App_FrontEnd.Pages.Shared
         public string LogoAlt { get; set; }
 
         /// <summary>
+        /// CSS class for logo sizing (e.g., "ril-logo-car", "ril-logo-rally", "ril-logo-club").
+        /// </summary>
+        public string LogoCssClass { get; set; } = "ril-logo-profile";
+
+        /// <summary>
         /// Icon class (e.g., "bi bi-person") as alternative to logo.
         /// </summary>
         public string IconClass { get; set; }
