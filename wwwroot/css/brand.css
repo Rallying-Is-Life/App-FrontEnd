@@ -1112,3 +1112,10 @@ body.drawer-open {
   align-items: center;
   padding: 0.5rem 0.75rem;
 }
+
+/* Theme toggle icon visibility - show appropriate icon based on theme */
+#themeToggle .theme-icon-light { display: none; }
+[data-bs-theme="light"] #themeToggle .theme-icon-light { display: inline; }
+
+[data-bs-theme="dark"] #themeToggle .theme-icon-light { display: none; }
+[data-bs-theme="dark"] #themeToggle .theme-icon-dark { display: inline; }
