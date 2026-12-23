@@ -19,7 +19,7 @@
     <!-- Skip link for keyboard navigation -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- Mobile/Tablet header: drawer toggle, brand, theme toggle, account -->
+    <!-- Mobile/Tablet header: drawer toggle, brand, theme toggle -->
     <header id="mobile-header" class="d-lg-none">
         <nav class="navbar navbar border-bottom box-shadow ril-nav" data-bs-theme="dark">
             <div class="container">
@@ -44,28 +44,6 @@
                     <span class="theme-icon-light" aria-hidden="true">☀</span>
                     <span class="theme-icon-dark" aria-hidden="true">🌙</span>
                 </button>
-                <ul class="navbar-nav ms-auto">
-                    @if (User.Identity?.IsAuthenticated == true)
-                    {
-                        <li class="nav-item account-menu">
-                            <button class="account-menu__trigger" aria-expanded="false" aria-haspopup="true" aria-label="Account menu">
-                                <span class="account-menu__avatar">@User.Identity?.Name?.Substring(0, 1).ToUpper()</span>
-                            </button>
-                            <div class="account-menu__dropdown" role="menu">
-                                <a class="account-menu__item" href="/UserProfile" role="menuitem">My Profile</a>
-                                <div class="account-menu__divider"></div>
-                                <form action="/logout" method="post" class="d-inline" role="menuitem">
-                                    @Html.AntiForgeryToken()
-                                    <button type="submit" class="account-menu__item account-menu__item--danger w-100 text-start" style="border: none; background: none; padding: 0.625rem 1rem; font: inherit; cursor: pointer;">Sign out</button>
-                                </form>
-                            </div>
-                        </li>
-                    }
-                    else
-                    {
-                        <li class="nav-item"><a class="nav-link" href="/login">Sign in</a></li>
-                    }
-                </ul>
             </div>
         </nav>
     </header>
@@ -107,6 +85,30 @@
                 <nav class="ril-nav ril-nav-sidebar">
                     @await Html.PartialAsync("_NavItems", navItems)
                 </nav>
+                <!-- Desktop account controls at bottom of sidebar -->
+                <div class="sidebar-account">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="account-menu">
+                            <button class="account-menu__trigger d-flex align-items-center w-100 justify-content-start" aria-expanded="false" aria-haspopup="true" aria-label="Account menu">
+                                <span class="account-menu__avatar me-2">@User.Identity?.Name?.Substring(0, 1).ToUpper()</span>
+                                <span>@User.Identity?.Name</span>
+                            </button>
+                            <div class="account-menu__dropdown" role="menu">
+                                <a class="account-menu__item" href="/UserProfile" role="menuitem">My Profile</a>
+                                <div class="account-menu__divider"></div>
+                                <form action="/logout" method="post" class="d-inline" role="menuitem">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="account-menu__item account-menu__item--danger w-100 text-start" style="border: none; background: none; padding: 0.625rem 1rem; font: inherit; cursor: pointer;">Sign out</button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-secondary w-100" href="/login">Sign in</a>
+                    }
+                </div>
             </div>
         </aside>
 
@@ -114,19 +116,33 @@
         <aside id="drawer" class="drawer">
             <div class="drawer-content">
                 <button id="drawer-close" class="btn btn-sm btn-outline-secondary" aria-label="Close navigation"><span class="bi bi-x"></span></button>
-                <!-- Drawer brand: Love Rallying logo and name at top -->
-                <div class="drawer-brand">
-                    <a class="d-flex align-items-center" asp-area="" asp-page="/Index" aria-label="Love Rallying - Home">
-                        @if (App_FrontEnd.Helpers.SiteLogoHelper.IsConfigured)
-                        {
-                            <img src="@App_FrontEnd.Helpers.SiteLogoHelper.GetLogoUrl()" alt="Love Rallying logo" class="me-2 ril-logo-site" />
-                        }
-                        <span class="drawer-brand-text">Love Rallying</span>
-                    </a>
-                </div>
                 <nav class="ril-nav">
                     @await Html.PartialAsync("_NavItems", navItems)
                 </nav>
+                <!-- Mobile account controls at bottom of drawer -->
+                <div class="drawer-account">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="account-menu">
+                            <button class="account-menu__trigger d-flex align-items-center w-100 justify-content-start" aria-expanded="false" aria-haspopup="true" aria-label="Account menu">
+                                <span class="account-menu__avatar me-2">@User.Identity?.Name?.Substring(0, 1).ToUpper()</span>
+                                <span>@User.Identity?.Name</span>
+                            </button>
+                            <div class="account-menu__dropdown" role="menu">
+                                <a class="account-menu__item" href="/UserProfile" role="menuitem">My Profile</a>
+                                <div class="account-menu__divider"></div>
+                                <form action="/logout" method="post" class="d-inline" role="menuitem">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="account-menu__item account-menu__item--danger w-100 text-start" style="border: none; background: none; padding: 0.625rem 1rem; font: inherit; cursor: pointer;">Sign out</button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-secondary w-100" href="/login">Sign in</a>
+                    }
+                </div>
             </div>
         </aside>
         <!-- Full-screen backdrop overlay (outside drawer) -->
