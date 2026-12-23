@@ -339,6 +339,16 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
     --bs-badge-color: #0B120F;
   }
 
+  /* Entity-specific badge variants */
+  .badge-rescue {
+    --bs-badge-bg: var(--bs-danger);
+    --bs-badge-color: #FFFFFF;
+  }
+  .badge-recovery {
+    --bs-badge-bg: var(--bs-warning);
+    --bs-badge-color: #0B120F;
+  }
+
   /* Small badge variant */
   .badge-sm {
     --bs-badge-padding-x: 0.5em;

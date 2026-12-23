@@ -9,6 +9,11 @@ namespace App_FrontEnd.Pages.Shared
         public string SubtitleClass { get; set; }
         public string ContainerClass { get; set; }
         public List<PageHeaderAction> Actions { get; set; }
+
+        // Heading hierarchy extension for entity pages
+        public string PageType { get; set; }      // Eyebrow label (e.g., "DRIVER", "RALLY", "CAR")
+        public string EntityName { get; set; }     // Primary H1 content (e.g., "John Smith", "2024 Plains Rally")
+        public string EyebrowLabel { get; set; }   // Alias for PageType for clarity
     }
 
     public class PageHeaderAction
