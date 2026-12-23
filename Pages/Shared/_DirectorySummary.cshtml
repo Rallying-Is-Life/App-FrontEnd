@@ -1,0 +1,42 @@
+@*
+  _DirectorySummary.cshtml
+  Directory summary bar showing total count, filtered count, and clear filters action.
+  Usage:
+    @await Html.PartialAsync("_DirectorySummary", new DirectorySummaryModel
+    {
+        TotalCount = Model.Pager.TotalCount,
+        FilteredCount = Model.Pager.FilteredCount,
+        SearchQuery = Model.SearchQuery,
+        ClearUrl = "/Rallies",
+        EntityName = "Rallies"
+    })
+*@
+@model App_FrontEnd.Pages.Shared.DirectorySummaryModel
+@{
+    var hasSearch = !string.IsNullOrEmpty(Model.SearchQuery);
+    var showFiltered = Model.FilteredCount.HasValue && Model.FilteredCount != Model.TotalCount;
+    var entityLabel = Model.EntityName ?? "items";
+}
+
+<div class="directory-summary d-flex flex-wrap align-items-center gap-3 mb-3">
+    <div class="directory-summary__counts">
+        @if (showFiltered)
+        {
+            <span class="directory-summary__filtered">
+                Showing <strong>@Model.FilteredCount</strong> of <strong>@Model.TotalCount</strong> @entityLabel.ToLower()
+            </span>
+        }
+        else
+        {
+            <span class="directory-summary__total">
+                <strong>@Model.TotalCount</strong> @entityLabel.ToLower()
+            </span>
+        }
+    </div>
+    @if (hasSearch && !string.IsNullOrEmpty(Model.ClearUrl))
+    {
+        <a href="@Model.ClearUrl" class="directory-summary__clear btn btn-outline-secondary btn-sm">
+            Clear filters
+        </a>
+    }
+</div>

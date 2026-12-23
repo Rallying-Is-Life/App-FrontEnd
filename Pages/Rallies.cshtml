@@ -7,9 +7,18 @@
 }
 @await Html.PartialAsync("_PageHeader", new PageHeaderModel
 {
-    Title = "Rallies",
+    PageType = "DIRECTORY",
+    EntityName = "Rallies",
     Subtitle = "Directory of rallies.",
-    TitleLevel = "h2"
+    TitleLevel = "h1"
+})
+@await Html.PartialAsync("_DirectorySummary", new DirectorySummaryModel
+{
+    TotalCount = Model.Pager.TotalCount,
+    FilteredCount = Model.Pager.FilteredCount,
+    SearchQuery = Model.SearchQuery,
+    ClearUrl = "/Rallies",
+    EntityName = "Rallies"
 })
 @await Html.PartialAsync("_SearchForm", new SearchFormModel
 {

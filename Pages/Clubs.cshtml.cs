@@ -44,11 +44,15 @@ public class ClubsModel : PageModel
             var pagedResp = await _apiClient.GetFromJsonAsync<PagedResponse<ClubItem>>(itemsPath);
             Clubs = pagedResp?.items ?? new List<ClubItem>();
 
+            // Filtered count is the total count when searching, otherwise null (same as total)
+            var filteredCount = string.IsNullOrEmpty(SearchQuery) ? (int?)null : totalCount;
+
             Pager = new PagerModel
             {
                 Page = page,
                 PageSize = pageSize,
                 TotalCount = totalCount,
+                FilteredCount = filteredCount,
                 SearchQuery = SearchQuery,
                 PageName = "Clubs"
             };

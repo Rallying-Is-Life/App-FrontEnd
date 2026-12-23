@@ -62,11 +62,15 @@ public class RalliesModel : PageModel
             var pagedResp = await _apiClient.GetFromJsonAsync<PagedResponse<RallyItem>>(itemsPath);
             Rallies = pagedResp?.items ?? new List<RallyItem>();
 
+            // Filtered count is the total count when searching, otherwise null (same as total)
+            var filteredCount = string.IsNullOrEmpty(SearchQuery) ? (int?)null : totalCount;
+
             Pager = new PagerModel
             {
                 Page = page,
                 PageSize = pageSize,
                 TotalCount = totalCount,
+                FilteredCount = filteredCount,
                 SearchQuery = SearchQuery,
                 PageName = "Rallies"
             };
