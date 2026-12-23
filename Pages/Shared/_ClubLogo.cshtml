@@ -1,0 +1,27 @@
+@*
+  _ClubLogo.cshtml
+  Standardized club logo with placeholder support.
+  Usage:
+    @await Html.PartialAsync("_ClubLogo", new ClubLogoModel
+    {
+        LogoUrl = "https://media.loverallying.uk/clubs/abc123.svg",
+        ClubName = "Broughton-Bretton MC"
+    })
+*@
+@model App_FrontEnd.Pages.Shared.ClubLogoModel
+@{
+    var hasLogo = !string.IsNullOrEmpty(Model.LogoUrl);
+    var logoHtml = hasLogo
+        ? $@"<img src=""{Model.LogoUrl}"" alt="""" class=""ril-logo-club"" loading=""lazy"" />"
+        : $@"<span class=""ril-logo-club ril-logo-club-small-placeholder"" aria-label=""no logo""></span>";
+}
+
+<div class="d-flex align-items-center gap-2">
+    @Html.Raw(logoHtml)
+    @if (!string.IsNullOrEmpty(Model.ClubName))
+    {
+        <a class="text-decoration-none" href="@(Model.RowKey != null ? $"/ClubProfile?id={Model.RowKey}" : "#")">
+            @Model.ClubName
+        </a>
+    }
+</div>
