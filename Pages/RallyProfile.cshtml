@@ -50,12 +50,12 @@
     {
         Headers = new List<DataTableColumn>
         {
-            new DataTableColumn { Title = "#", CssClass = "text-center w-col-60" },
-            new DataTableColumn { Title = "Flag", CssClass = "text-center w-col-80" },
-            new DataTableColumn { Title = "Leg", CssClass = "text-center w-col-80" },
-            new DataTableColumn { Title = "Date", CssClass = "text-center w-col-120", Visible = IsMultiDay },
+            new DataTableColumn { Title = "#", CssClass = "text-center", Width = "60px", ResponsiveCssClass = "d-mobile-none" },
+            new DataTableColumn { Title = "Flag", CssClass = "text-center", Width = "80px", ResponsiveCssClass = "d-mobile-none" },
+            new DataTableColumn { Title = "Leg", CssClass = "text-center", Width = "80px", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Date", CssClass = "text-center", Width = "120px", Visible = IsMultiDay, ResponsiveCssClass = "d-tablet-none" },
             new DataTableColumn { Title = "Stage Name", CssClass = "" },
-            new DataTableColumn { Title = "Length", CssClass = "text-center w-col-100" }
+            new DataTableColumn { Title = "Length", CssClass = "text-center", Width = "100px", ResponsiveCssClass = "d-tablet-none" }
         },
         Rows = Model.Stages.Select(s => new DataTableRow
         {

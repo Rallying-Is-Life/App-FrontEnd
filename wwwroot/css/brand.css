@@ -616,14 +616,321 @@ header {
 }
 
 /* ---- Tables ---- */
-.table {
-  --bs-table-hover-bg: var(--ril-raised);
-  --bs-table-striped-bg: var(--ril-surface);
-  --bs-table-border-color: var(--ril-border);
+.ril-table {
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
-.table td,
-.table th {
+
+.ril-table th {
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 2px solid var(--ril-border);
+  white-space: nowrap;
+}
+
+.ril-table td {
+  padding: 0.5rem 0.5rem;
   vertical-align: middle;
+  border-bottom: 1px solid var(--ril-border);
+}
+
+.ril-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Row hover state */
+.ril-table-row-hover {
+  transition: background-color 0.1s ease;
+}
+.ril-table-row-hover:hover {
+  background-color: var(--ril-raised);
+}
+
+/* Striped rows - more subtle */
+.ril-table.table-striped tbody tr:nth-of-type(odd) {
+  background-color: var(--ril-surface);
+}
+
+.ril-table.table-striped tbody tr.hover-lift:nth-of-type(odd):hover,
+.ril-table.table-striped tbody tr.ril-table-row-hover:nth-of-type(odd):hover {
+  background-color: var(--ril-raised);
+}
+
+/* Table header variants */
+.ril-table thead.table-dark th {
+  background-color: var(--ril-surface);
+  color: var(--ril-text);
+  border-color: var(--ril-border);
+}
+
+.ril-table thead.table-light th {
+  background-color: var(--ril-raised);
+  color: var(--ril-text);
+}
+
+/* Bordered tables */
+.ril-table.table-bordered {
+  border: 1px solid var(--ril-border);
+}
+.ril-table.table-bordered th,
+.ril-table.table-bordered td {
+  border: 1px solid var(--ril-border);
+}
+
+/* Responsive wrapper */
+.ril-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1rem;
+}
+
+/* Scroll indicator for responsive tables */
+.ril-table-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+.ril-table-wrapper::-webkit-scrollbar-track {
+  background: var(--ril-surface);
+  border-radius: 4px;
+}
+.ril-table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--ril-border);
+  border-radius: 4px;
+}
+.ril-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: var(--ril-text-muted);
+}
+
+/* Column alignment utilities */
+.ril-table .text-start { text-align: left; }
+.ril-table .text-center { text-align: center; }
+.ril-table .text-end { text-align: right; }
+
+/* Numeric column - monospace for alignment */
+.ril-table .numeric,
+.ril-table .text-end.numeric,
+.ril-table td.numeric {
+  font-family: "JetBrains Mono", "Fira Mono", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Registration plate */
+.reg-plate {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  font-family: "JetBrains Mono", "Fira Mono", "Consolas", monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  background-color: var(--ril-surface);
+  border: 1px solid var(--ril-border);
+  border-radius: 0.25rem;
+  color: var(--ril-text);
+  white-space: nowrap;
+}
+
+[data-bs-theme="dark"] .reg-plate {
+  background-color: var(--ril-raised);
+  border-color: var(--ril-border);
+}
+
+.reg-plate--front {
+  background-color: #fff;
+  color: #000;
+  border-color: #ddd;
+}
+
+.reg-plate--unknown {
+  background-color: var(--ril-raised);
+  color: var(--ril-text-muted);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Image sizing for tables */
+.ril-table .ril-logo-car,
+.ril-table .ril-logo-car-inline {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.ril-table .ril-logo-club-small {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.ril-table .ril-flag {
+  height: 18px;
+  width: auto;
+  object-fit: contain;
+}
+
+.ril-table .ril-logo-profile {
+  max-width: 60px;
+  max-height: 60px;
+  object-fit: contain;
+}
+
+/* Badge sizing in tables */
+.ril-table .badge {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.5rem;
+  font-weight: 500;
+}
+
+/* Status badge - ensure consistent sizing */
+.ril-table .status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+/* Links in tables */
+.ril-table a {
+  color: var(--ril-accent);
+  text-decoration: none;
+  transition: color 0.1s ease;
+}
+.ril-table a:hover {
+  color: var(--ril-accent-hover);
+  text-decoration: underline;
+}
+.ril-table a:focus-visible {
+  outline: 2px solid var(--ril-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Table row states */
+.ril-table .table-warning td {
+  background-color: rgba(255, 193, 7, 0.15);
+}
+.ril-table .table-danger td {
+  background-color: rgba(220, 53, 69, 0.1);
+}
+.ril-table .table-success td {
+  background-color: rgba(40, 167, 69, 0.1);
+}
+
+/* Loading/skeleton rows */
+.skeleton-table-row {
+  height: 3rem;
+}
+.skeleton-table-row td {
+  padding: 0.75rem 0.5rem;
+}
+
+/* Empty state in table */
+.ril-table .empty-row td {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+/* Small tables */
+.ril-table.table-sm th,
+.ril-table.table-sm td {
+  padding: 0.375rem 0.375rem;
+}
+
+/* Rounded tables */
+.ril-table.rounded {
+  border-radius: var(--bs-border-radius-lg);
+  overflow: hidden;
+}
+.ril-table.rounded thead th:first-child {
+  border-top-left-radius: var(--bs-border-radius-lg);
+}
+.ril-table.rounded thead th:last-child {
+  border-top-right-radius: var(--bs-border-radius-lg);
+}
+.ril-table.rounded tbody tr:last-child td:first-child {
+  border-bottom-left-radius: var(--bs-border-radius-lg);
+}
+.ril-table.rounded tbody tr:last-child td:last-child {
+  border-bottom-right-radius: var(--bs-border-radius-lg);
+}
+
+/* Responsive column priorities */
+@media (max-width: 991px) {
+  .ril-table .d-tablet-none {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .ril-table .d-mobile-none {
+    display: none !important;
+  }
+  
+  .ril-table th,
+  .ril-table td {
+    padding: 0.375rem 0.375rem;
+    font-size: 0.8125rem;
+  }
+  
+  .ril-table .reg-plate {
+    font-size: 0.75rem;
+    padding: 0.125rem 0.375rem;
+  }
+  
+  .ril-table .badge {
+    font-size: 0.65rem;
+    padding: 0.125rem 0.375rem;
+  }
+  
+  .ril-table .ril-logo-car,
+  .ril-table .ril-logo-car-inline {
+    height: 18px;
+  }
+  
+  .ril-table .ril-logo-club-small {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .ril-table .ril-flag {
+    height: 16px;
+  }
+}
+
+/* Focus visible for table cells with interactive content */
+.ril-table td:focus-within,
+.ril-table th:focus-within {
+  outline: 2px solid var(--ril-accent);
+  outline-offset: -2px;
+}
+
+/* Sortable column headers (if implemented) */
+.ril-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+.ril-table th.sortable:hover {
+  background-color: var(--ril-raised);
+}
+.ril-table th.sortable .sort-indicator {
+  display: inline-block;
+  margin-left: 0.25rem;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 5px solid var(--ril-text-muted);
+  vertical-align: middle;
+}
+.ril-table th.sortable.asc .sort-indicator {
+  border-bottom: 5px solid var(--ril-accent);
+  border-top: none;
+}
+.ril-table th.sortable.desc .sort-indicator {
+  border-top: 5px solid var(--ril-accent);
+  border-bottom: none;
 }
 
 /* ---- Image sizing classes (avoid inline styles blocked by CSP) ---- */

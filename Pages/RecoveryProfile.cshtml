@@ -24,11 +24,11 @@
     {
         Headers = new List<DataTableColumn>
         {
-            new DataTableColumn { Title = "Year", CssClass = "" },
+            new DataTableColumn { Title = "Year", CssClass = "", ResponsiveCssClass = "d-tablet-none" },
             new DataTableColumn { Title = "Event", CssClass = "" },
-            new DataTableColumn { Title = "Stage", CssClass = "text-center" },
+            new DataTableColumn { Title = "Stage", CssClass = "text-center", ResponsiveCssClass = "d-tablet-none" },
             new DataTableColumn { Title = "Stage Name", CssClass = "" },
-            new DataTableColumn { Title = "Position", CssClass = "text-center" }
+            new DataTableColumn { Title = "Position", CssClass = "text-center", ResponsiveCssClass = "d-tablet-none" }
         },
         Rows = Model.Events.Select(e => new DataTableRow
         {

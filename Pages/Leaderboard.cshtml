@@ -45,15 +45,15 @@
 {
     Headers = new List<DataTableColumn>
     {
-        new DataTableColumn { Title = "Pos", CssClass = "text-center w-col-60" },
-        new DataTableColumn { Title = "Class Pos", CssClass = "text-center w-col-60" },
-        new DataTableColumn { Title = "Car #", CssClass = "text-center w-col-80" },
+        new DataTableColumn { Title = "Pos", CssClass = "text-center", Width = "60px", ResponsiveCssClass = "d-mobile-none" },
+        new DataTableColumn { Title = "Class Pos", CssClass = "text-center", Width = "60px", ResponsiveCssClass = "d-tablet-none" },
+        new DataTableColumn { Title = "Car #", CssClass = "text-center", Width = "80px" },
         new DataTableColumn { Title = "Driver", CssClass = "" },
-        new DataTableColumn { Title = "Co-Driver", CssClass = "" },
-        new DataTableColumn { Title = "Class", CssClass = "text-center" },
-        new DataTableColumn { Title = "Car", CssClass = "" },
-        new DataTableColumn { Title = "Time", CssClass = "text-end w-col-120" },
-        new DataTableColumn { Title = "Status", CssClass = "text-center w-col-100" }
+        new DataTableColumn { Title = "Co-Driver", CssClass = "", ResponsiveCssClass = "d-mobile-none" },
+        new DataTableColumn { Title = "Class", CssClass = "text-center", ResponsiveCssClass = "d-tablet-none" },
+        new DataTableColumn { Title = "Car", CssClass = "", ResponsiveCssClass = "d-tablet-none" },
+        new DataTableColumn { Title = "Time", CssClass = "text-end", Width = "120px" },
+        new DataTableColumn { Title = "Status", CssClass = "text-center", Width = "100px", ResponsiveCssClass = "d-tablet-none" }
     },
     Rows = Model.Entries.Select(e =>
     {
