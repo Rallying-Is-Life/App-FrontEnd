@@ -18,11 +18,20 @@
 <body>
     <!-- Skip link for keyboard navigation -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    
-    <!-- Top navigation bar: site-level actions only (brand, drawer toggle, theme toggle, account) -->
-    <header>
-        <nav class="navbar navbar border-bottom box-shadow mb-3 ril-nav" data-bs-theme="dark">
+
+    <!-- Mobile/Tablet header: drawer toggle, brand, theme toggle, account -->
+    <header id="mobile-header" class="d-lg-none">
+        <nav class="navbar navbar border-bottom box-shadow ril-nav" data-bs-theme="dark">
             <div class="container">
+                <!-- Off-canvas navigation toggle -->
+                <button id="drawer-toggle" class="btn btn-sm btn-outline-secondary" type="button" aria-label="Open navigation menu" aria-expanded="false">
+                    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <!-- Brand -->
                 <a class="navbar-brand d-flex align-items-center" asp-area="" asp-page="/Index">
                     @if (App_FrontEnd.Helpers.SiteLogoHelper.IsConfigured)
                     {
@@ -30,14 +39,6 @@
                     }
                     Love Rallying
                 </a>
-                <!-- Off-canvas navigation toggle (mobile/tablet only, below 992px) -->
-                <button id="drawer-toggle" class="btn btn-sm btn-outline-secondary d-lg-none" type="button" aria-label="Open navigation menu" aria-expanded="false">
-                    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <line x1="3" y1="12" x2="21" y2="12"></line>
-                        <line x1="3" y1="18" x2="21" y2="18"></line>
-                    </svg>
-                </button>
                 <!-- Theme toggle -->
                 <button id="themeToggle" class="btn btn-sm btn-outline-secondary" type="button" aria-label="Toggle theme">
                     <span class="theme-icon-light" aria-hidden="true">☀</span>
@@ -68,7 +69,7 @@
             </div>
         </nav>
     </header>
-    
+
     <!-- Main content area with sidebar and breadcrumb -->
     <div class="layout-container">
         @{
@@ -89,20 +90,40 @@
                 new NavItem { Label = "About", Url = "/About", IsActive = currentPath.Equals("/About", StringComparison.OrdinalIgnoreCase) }
             };
         }
-        
+
         <!-- Desktop sidebar: visible at 992px+ -->
         <aside id="sidebar" class="sidebar d-lg-block">
             <div class="container">
+                <!-- Sidebar brand: Love Rallying logo and name at top -->
+                <div class="sidebar-brand">
+                    <a class="d-flex align-items-center" asp-area="" asp-page="/Index" aria-label="Love Rallying - Home">
+                        @if (App_FrontEnd.Helpers.SiteLogoHelper.IsConfigured)
+                        {
+                            <img src="@App_FrontEnd.Helpers.SiteLogoHelper.GetLogoUrl()" alt="Love Rallying logo" class="me-2 ril-logo-site" />
+                        }
+                        <span class="sidebar-brand-text">Love Rallying</span>
+                    </a>
+                </div>
                 <nav class="ril-nav ril-nav-sidebar">
                     @await Html.PartialAsync("_NavItems", navItems)
                 </nav>
             </div>
         </aside>
-        
-<!-- Mobile/tablet drawer: visible below 992px -->
+
+        <!-- Mobile/tablet drawer: visible below 992px -->
         <aside id="drawer" class="drawer">
             <div class="drawer-content">
                 <button id="drawer-close" class="btn btn-sm btn-outline-secondary" aria-label="Close navigation"><span class="bi bi-x"></span></button>
+                <!-- Drawer brand: Love Rallying logo and name at top -->
+                <div class="drawer-brand">
+                    <a class="d-flex align-items-center" asp-area="" asp-page="/Index" aria-label="Love Rallying - Home">
+                        @if (App_FrontEnd.Helpers.SiteLogoHelper.IsConfigured)
+                        {
+                            <img src="@App_FrontEnd.Helpers.SiteLogoHelper.GetLogoUrl()" alt="Love Rallying logo" class="me-2 ril-logo-site" />
+                        }
+                        <span class="drawer-brand-text">Love Rallying</span>
+                    </a>
+                </div>
                 <nav class="ril-nav">
                     @await Html.PartialAsync("_NavItems", navItems)
                 </nav>
@@ -110,16 +131,23 @@
         </aside>
         <!-- Full-screen backdrop overlay (outside drawer) -->
         <div id="drawer-overlay" class="drawer-overlay"></div>
-        
+
         <!-- Breadcrumb on interior pages -->
         @await Html.PartialAsync("_Breadcrumb", new App_FrontEnd.Pages.Shared.BreadcrumbModel { ContainerClass = "mb-3", AriaLabel = "breadcrumb" })
-        
+
         <!-- Main content -->
         <main role="main" class="pb-3" id="main-content">
+            <!-- Desktop theme toggle: top-right of main content area -->
+            <div class="d-none d-lg-block main-content-header">
+                <button id="themeToggleDesktop" class="btn btn-sm btn-outline-secondary" type="button" aria-label="Toggle theme">
+                    <span class="theme-icon-light" aria-hidden="true">☀</span>
+                    <span class="theme-icon-dark" aria-hidden="true">🌙</span>
+                </button>
+            </div>
             @RenderBody()
         </main>
     </div>
-    
+
     <!-- Footer -->
     <footer class="ril-footer border-top py-3">
         <div class="container">
@@ -130,7 +158,7 @@
             <div class="copyright">&copy; @DateTime.Now.Year - Love Rallying</div>
         </div>
     </footer>
-    
+
     <!-- Scripts -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

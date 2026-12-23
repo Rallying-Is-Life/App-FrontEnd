@@ -1162,6 +1162,35 @@ header {
     -webkit-overflow-scrolling: touch;
     transform: none;
   }
+
+  /* Sidebar brand */
+  .sidebar-brand {
+    padding: 1rem;
+    border-bottom: 1px solid var(--ril-border);
+    flex-shrink: 0;
+  }
+  .sidebar-brand a {
+    color: var(--ril-sidebar-text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .sidebar-brand a:hover {
+    color: var(--ril-accent-text);
+  }
+  .sidebar-brand-text {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+  }
+
+  .ril-nav-sidebar {
+    flex: 1;
+    overflow-y: auto;
+  }
+
   .drawer {
     display: none;
   }
@@ -1173,14 +1202,27 @@ header {
     flex: 1;
     margin-left: 240px;
     min-width: 0;
-    padding-top: 60px;
+  }
+}
+
+/* Desktop: no header, sidebar full height */
+@media (min-width: 992px) {
+  header#top-header {
+    display: none;
   }
 }
 
 /* Sidebar navigation - align with header height */
 #sidebar .container {
-  padding-top: 60px;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+#sidebar .container > .container {
+  padding-top: 0;
+  flex: 1;
+  overflow-y: auto;
 }
 
 /* Mobile/tablet drawer (<992px): off-canvas, transform-controlled */
@@ -1191,7 +1233,7 @@ header {
   .drawer {
     display: block;
     position: fixed;
-    top: 60px;
+    top: 0;
     left: 0;
     bottom: 0;
     width: 280px;
@@ -1201,8 +1243,53 @@ header {
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     transform: translateX(-100%);
+    display: flex;
+    flex-direction: column;
   }
-  /* Main content padding for fixed navbar */
+
+  /* Drawer brand */
+  .drawer-brand {
+    padding: 1rem;
+    border-bottom: 1px solid var(--ril-border);
+    flex-shrink: 0;
+  }
+  .drawer-brand a {
+    color: var(--ril-sidebar-text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .drawer-brand a:hover {
+    color: var(--ril-accent-text);
+  }
+  .drawer-brand-text {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+  }
+
+  .drawer-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+  }
+
+  /* Mobile header is fixed at top, 60px */
+  header#mobile-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    z-index: 1070;
+  }
+  header#mobile-header .navbar {
+    height: 60px;
+  }
+
+  /* Main content padding for fixed mobile header */
   main#main-content {
     padding-top: 60px;
   }
@@ -1221,21 +1308,25 @@ header {
   }
 }
 
-/* Drawer content */
-.drawer-content {
-  padding: 1rem;
-}
-
 /* Drawer backdrop overlay */
 .drawer-overlay {
   position: fixed;
-  top: 60px;
+  top: 0;
   left: 0;
   right: 0;
   bottom: 0;
   background: rgba(0, 0, 0, 0.4);
   z-index: 1050;
   display: none;
+}
+
+/* Main content header (desktop theme toggle area) */
+.main-content-header {
+  position: fixed;
+  top: 1rem;
+  right: 1.5rem;
+  z-index: 1040;
+  padding: 0.5rem;
 }
 
 /* Breadcrumb */

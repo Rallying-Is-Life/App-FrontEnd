@@ -3,8 +3,13 @@
 
 document.addEventListener('DOMContentLoaded', function () {
     const toggleButton = document.getElementById('themeToggle');
+    const toggleButtonDesktop = document.getElementById('themeToggleDesktop');
+    
     if (toggleButton) {
         toggleButton.addEventListener('click', toggleTheme);
+    }
+    if (toggleButtonDesktop) {
+        toggleButtonDesktop.addEventListener('click', toggleTheme);
     }
     // Initial icon visibility
     updateThemeIcons();
@@ -24,6 +29,8 @@ function toggleTheme() {
 function updateThemeIcons() {
     const html = document.documentElement;
     const theme = html.getAttribute('data-bs-theme');
+    
+    // Mobile/tablet toggle
     const lightIcon = document.querySelector('#themeToggle .theme-icon-light');
     const darkIcon = document.querySelector('#themeToggle .theme-icon-dark');
     if (lightIcon && darkIcon) {
@@ -33,6 +40,19 @@ function updateThemeIcons() {
         } else {
             lightIcon.style.display = 'inline';
             darkIcon.style.display = 'none';
+        }
+    }
+    
+    // Desktop toggle
+    const lightIconDesktop = document.querySelector('#themeToggleDesktop .theme-icon-light');
+    const darkIconDesktop = document.querySelector('#themeToggleDesktop .theme-icon-dark');
+    if (lightIconDesktop && darkIconDesktop) {
+        if (theme === 'dark') {
+            lightIconDesktop.style.display = 'none';
+            darkIconDesktop.style.display = 'inline';
+        } else {
+            lightIconDesktop.style.display = 'inline';
+            darkIconDesktop.style.display = 'none';
         }
     }
 }
