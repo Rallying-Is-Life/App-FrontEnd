@@ -8,28 +8,27 @@
     var hasLink = !string.IsNullOrEmpty(Model.Url);
     var tag = hasLink ? "a" : "div";
     var href = hasLink ? $"href=\"{Model.Url}\"" : "";
-    var linkClass = hasLink ? "text-decoration-none text-reset d-flex flex-column h-100" : "d-flex flex-column h-100";
+    var linkClass = hasLink ? "text-decoration-none d-flex flex-column h-100" : "d-flex flex-column h-100";
     var tabIndex = hasLink ? "0" : "-1";
     var role = hasLink ? "link" : "";
-    var valueClass = Model.IsAvailable ? "text-dark" : "text-muted";
     var ariaLabel = Model.IsAvailable
         ? Model.Title
         : $"{Model.Title} unavailable";
 }
 
-<@tag class="@Model.CssClass @linkClass" @href role="@role" tabindex="@tabIndex" aria-label="@ariaLabel">
+<@tag class="summary-card @linkClass" @href role="@role" tabindex="@tabIndex" aria-label="@ariaLabel">
     <div class="card-body text-center py-4 d-flex flex-column justify-content-between">
         @if (!string.IsNullOrEmpty(Model.IconClass))
         {
-            <i class="@Model.IconClass fs-1 text-warning mb-2" aria-hidden="true"></i>
+            <i class="@Model.IconClass fs-1 summary-card-icon mb-2" aria-hidden="true"></i>
         }
-        <div class="stat-value fw-bold fs-2 @valueClass" aria-label="@ariaLabel">
+        <div class="stat-value fw-bold fs-2 summary-card-value" aria-label="@ariaLabel">
             @Model.Value
         </div>
-        <div class="stat-label text-muted small mt-2">@Model.Title</div>
+        <div class="stat-label summary-card-label small mt-2">@Model.Title</div>
         @if (!string.IsNullOrEmpty(Model.Description))
         {
-            <div class="stat-desc text-muted small mt-1">@Model.Description</div>
+            <div class="stat-desc summary-card-desc small mt-1">@Model.Description</div>
         }
     </div>
 </@tag>

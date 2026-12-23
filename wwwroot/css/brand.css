@@ -639,6 +639,21 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
   flex-direction: column;
   justify-content: space-between;
 }
+
+/* Summary card text colors - theme-aware for WCAG 2.2 AA contrast */
+.summary-card-icon {
+  color: var(--ril-accent-text);
+}
+.summary-card-value {
+  color: var(--bs-body-color);
+}
+.summary-card-label {
+  color: var(--bs-secondary-color);
+}
+.summary-card-desc {
+  color: var(--bs-secondary-color);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .summary-card { transition: none; }
 }
