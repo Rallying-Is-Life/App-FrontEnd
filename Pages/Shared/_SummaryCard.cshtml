@@ -6,10 +6,11 @@
 @model App_FrontEnd.Pages.Shared.SummaryCardModel
 @{
     var hasLink = !string.IsNullOrEmpty(Model.Url);
-    // Defensive: strip any stray quotes from URL
-    var cleanUrl = hasLink ? Model.Url.Trim('"', '\'', ' ') : "";
+    // Defensive: strip any stray quotes (literal or HTML-encoded) and whitespace from URL
+    var cleanUrl = hasLink
+        ? System.Net.WebUtility.HtmlDecode(Model.Url).Trim('"', '\'', ' ')
+        : "";
     var tag = hasLink ? "a" : "div";
-    var href = hasLink ? $"href=\"{cleanUrl}\"" : "";
     var linkClass = hasLink ? "text-decoration-none d-flex flex-column h-100" : "d-flex flex-column h-100";
     var tabIndex = hasLink ? "0" : "-1";
     var role = hasLink ? "link" : "";
@@ -18,7 +19,11 @@
         : $"{Model.Title} unavailable";
 }
 
-<@tag class="summary-card @linkClass" @href role="@role" tabindex="@tabIndex" aria-label="@ariaLabel">
+<@tag class="summary-card @linkClass"
+      href="@(hasLink ? cleanUrl : null)"
+      role="@role"
+      tabindex="@tabIndex"
+      aria-label="@ariaLabel">
     <div class="card-body text-center py-4 d-flex flex-column justify-content-between">
         @if (!string.IsNullOrEmpty(Model.IconClass))
         {
