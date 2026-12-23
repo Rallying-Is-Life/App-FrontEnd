@@ -5,6 +5,7 @@ public class PagerModel
     public int Page { get; set; } = 1;
     public int PageSize { get; set; } = 20;
     public int TotalCount { get; set; }
+    public int? FilteredCount { get; set; }
     public string SearchQuery { get; set; } = "";
     public string PageName { get; set; } = "";
 

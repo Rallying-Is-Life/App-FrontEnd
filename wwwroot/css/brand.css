@@ -1528,3 +1528,42 @@ header {
   align-items: center;
   padding: 0.5rem 0.75rem;
 }
+
+/* Directory Summary */
+.directory-summary {
+  background: var(--ril-card-bg);
+  border: 1px solid var(--ril-border);
+  border-radius: var(--bs-border-radius);
+  padding: 0.75rem 1rem;
+}
+
+.directory-summary__counts {
+  font-size: 0.875rem;
+  color: var(--ril-text);
+}
+
+.directory-summary__filtered {
+  color: var(--ril-text);
+}
+
+.directory-summary__total {
+  color: var(--ril-text);
+}
+
+.directory-summary__clear {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+  .directory-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .directory-summary__clear {
+    margin-left: 0;
+    width: 100%;
+    text-align: center;
+  }
+}
