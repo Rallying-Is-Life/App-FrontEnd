@@ -94,9 +94,15 @@ test.describe('Phase 3 Home Page Responsive Verification - WebKit', () => {
         expect(marginLeft).toBe('0px');
       }
 
-      // Navbar full-width
+      // Navbar width: full-width on mobile/tablet, starts after sidebar on desktop
       const navbarWidth = await navbar.evaluate(el => el.getBoundingClientRect().width);
-      expect(navbarWidth).toBe(vp.width);
+      if (vp.width >= 992) {
+        // Desktop: navbar starts after 260px sidebar
+        expect(navbarWidth).toBe(vp.width - 260);
+      } else {
+        // Mobile/Tablet: navbar full-width
+        expect(navbarWidth).toBe(vp.width);
+      }
     });
   }
 
