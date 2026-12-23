@@ -12,6 +12,7 @@
     Subtitle = $"VRM: {Model.VRM}",
     LogoUrl = CarLogoHelper.GetLogoUrl(Model.Make),
     LogoAlt = Model.Make,
+    LogoCssClass = "ril-logo-car",
     Badges = new List<ProfileBadge>
     {
         new ProfileBadge { Text = Model.DvlaStatusLabel, Variant = Model.DvlaStatusBadgeClass.Replace("bg-", "").Replace("badge-", ""), Size = "normal" }

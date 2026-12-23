@@ -6,8 +6,10 @@
 @model App_FrontEnd.Pages.Shared.SummaryCardModel
 @{
     var hasLink = !string.IsNullOrEmpty(Model.Url);
+    // Defensive: strip any stray quotes from URL
+    var cleanUrl = hasLink ? Model.Url.Trim('"', '\'', ' ') : "";
     var tag = hasLink ? "a" : "div";
-    var href = hasLink ? $"href=\"{Model.Url}\"" : "";
+    var href = hasLink ? $"href=\"{cleanUrl}\"" : "";
     var linkClass = hasLink ? "text-decoration-none d-flex flex-column h-100" : "d-flex flex-column h-100";
     var tabIndex = hasLink ? "0" : "-1";
     var role = hasLink ? "link" : "";

@@ -48,7 +48,7 @@
         <div class="col-auto">
             @if (hasLogo)
             {
-                <img src="@Model.LogoUrl" alt="@Model.LogoAlt" class="ril-logo-profile" />
+                <img src="@Model.LogoUrl" alt="@Model.LogoAlt" class="@Model.LogoCssClass" />
             }
             else if (!string.IsNullOrEmpty(Model.IconClass))
             {

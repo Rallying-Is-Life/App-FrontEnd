@@ -22,6 +22,7 @@
     Subtitle = DateDisplay,
     LogoUrl = Model.LogoUrl,
     LogoAlt = $"{Model.RallyName} logo",
+    LogoCssClass = "ril-logo-rally",
     Badges = new List<ProfileBadge>
     {
         new ProfileBadge { Text = Model.EntryCount > 0 ? "Completed" : "Upcoming", Variant = Model.EntryCount > 0 ? "success" : "info" }
