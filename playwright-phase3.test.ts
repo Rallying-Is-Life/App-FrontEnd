@@ -77,11 +77,11 @@ test.describe('Phase 3 Home Page Responsive Verification - WebKit', () => {
         await expect(drawer).toBeHidden();
         await expect(drawerToggle).toBeHidden();
         await expect(navbar).toBeVisible();
-        
+      
         // Main content should have left margin
         const mainContent = page.locator('#main-content');
         const marginLeft = await mainContent.evaluate(el => window.getComputedStyle(el).marginLeft);
-        expect(marginLeft).toBe('260px');
+        expect(marginLeft).toBe('240px');
       } else {
         // Mobile/Tablet: sidebar hidden, drawer available, hamburger visible
         await expect(sidebar).toBeHidden();
@@ -97,8 +97,8 @@ test.describe('Phase 3 Home Page Responsive Verification - WebKit', () => {
       // Navbar width: full-width on mobile/tablet, starts after sidebar on desktop
       const navbarWidth = await navbar.evaluate(el => el.getBoundingClientRect().width);
       if (vp.width >= 992) {
-        // Desktop: navbar starts after 260px sidebar
-        expect(navbarWidth).toBe(vp.width - 260);
+        // Desktop: navbar starts after 240px sidebar
+        expect(navbarWidth).toBe(vp.width - 240);
       } else {
         // Mobile/Tablet: navbar full-width
         expect(navbarWidth).toBe(vp.width);
