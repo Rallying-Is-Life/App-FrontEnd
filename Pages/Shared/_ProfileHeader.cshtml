@@ -58,7 +58,7 @@
         <div class="col">
             @if (Model.HasEyebrow)
             {
-                <span class="page-header__eyebrow text-uppercase text-muted small fw-semibold mb-1 d-block">@Model.EyebrowLabel</span>
+                <span class="page-header__eyebrow text-uppercase text-muted small fw-semibold mb-1 d-block">@(Model.EyebrowLabel ?? Model.PageType)</span>
             }
             @if (!string.IsNullOrEmpty(entityName))
             {
@@ -95,15 +95,6 @@
             }
         </div>
         <div class="col-auto d-flex flex-column align-items-end gap-2">
-            @if (Model.Badges?.Any() == true)
-            {
-                <div class="d-flex flex-wrap gap-1">
-                    @foreach (var badge in Model.Badges)
-                    {
-                        <span class="badge @badge.CssClass">@badge.Text</span>
-                    }
-                </div>
-            }
             @if (Model.Actions?.Any() == true)
             {
                 <div class="d-flex gap-2 flex-wrap">
