@@ -1,0 +1,34 @@
+@*
+  _ProfileActions.cshtml
+  Standardized action button group for profile pages.
+  Usage:
+    @await Html.PartialAsync("_ProfileActions", new ProfileActionsModel
+    {
+        Actions = new List<PageHeaderAction>
+        {
+            new PageHeaderAction { Text = "Edit Profile", Url = "/Profile/Edit", CssClass = "btn btn-outline-primary btn-sm" },
+            new PageHeaderAction { Text = "View Results", Url = "/Results", CssClass = "btn btn-primary btn-sm" }
+        }
+    })
+*@
+@model App_FrontEnd.Pages.Shared.ProfileActionsModel
+@{
+    var containerClass = Model.ContainerClass ?? "d-flex gap-2 flex-wrap";
+}
+
+@if (Model.Actions?.Any() == true)
+{
+    <div class="@containerClass">
+        @foreach (var action in Model.Actions)
+        {
+            if (!string.IsNullOrEmpty(action.Url))
+            {
+                <a href="@action.Url" class="@action.CssClass">@action.Text</a>
+            }
+            else if (!string.IsNullOrEmpty(action.OnClick))
+            {
+                <button type="button" class="@action.CssClass" onclick="@action.OnClick">@action.Text</button>
+            }
+        }
+    </div>
+}
