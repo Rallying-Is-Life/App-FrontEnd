@@ -617,22 +617,30 @@ header {
 
 /* ---- Tables ---- */
 .ril-table {
+  --bs-table-bg: var(--ril-surface);
+  --bs-table-color: var(--bs-body-color);
+  --bs-table-border-color: var(--ril-border);
+  --bs-table-striped-bg: var(--ril-raised);
+  --bs-table-striped-color: var(--bs-body-color);
+  --bs-table-hover-bg: var(--ril-raised);
+  --bs-table-hover-color: var(--bs-body-color);
   font-size: 0.875rem;
   line-height: 1.5;
+  margin-bottom: 0;
 }
 
 .ril-table th {
   font-weight: 600;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  padding: 0.75rem 0.5rem;
-  border-bottom: 2px solid var(--ril-border);
+  padding: 0.75rem 0.625rem;
+  border-bottom: 2px solid var(--ril-accent-text);
   white-space: nowrap;
 }
 
 .ril-table td {
-  padding: 0.5rem 0.5rem;
+  padding: 0.625rem 0.625rem;
   vertical-align: middle;
   border-bottom: 1px solid var(--ril-border);
 }
@@ -651,7 +659,8 @@ header {
 
 /* Striped rows - more subtle */
 .ril-table.table-striped tbody tr:nth-of-type(odd) {
-  background-color: var(--ril-surface);
+  --bs-table-bg: var(--ril-raised);
+  --bs-table-accent-bg: var(--ril-raised);
 }
 
 .ril-table.table-striped tbody tr.hover-lift:nth-of-type(odd):hover,
@@ -661,14 +670,14 @@ header {
 
 /* Table header variants */
 .ril-table thead.table-dark th {
-  background-color: var(--ril-surface);
-  color: var(--ril-text);
+  background-color: var(--ril-raised);
+  color: var(--bs-body-color);
   border-color: var(--ril-border);
 }
 
 .ril-table thead.table-light th {
   background-color: var(--ril-raised);
-  color: var(--ril-text);
+  color: var(--bs-body-color);
 }
 
 /* Bordered tables */
@@ -677,7 +686,8 @@ header {
 }
 .ril-table.table-bordered th,
 .ril-table.table-bordered td {
-  border: 1px solid var(--ril-border);
+  border-left: 0;
+  border-right: 0;
 }
 
 /* Responsive wrapper */
@@ -685,6 +695,26 @@ header {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   margin-bottom: 1rem;
+  border: 1px solid var(--ril-border);
+  border-radius: var(--bs-border-radius-lg);
+  background: var(--ril-surface);
+  scrollbar-width: thin;
+  scrollbar-color: var(--ril-border) var(--ril-surface);
+}
+
+.ril-table-wrapper:focus-visible {
+  outline: 3px solid var(--ril-accent-text);
+  outline-offset: 2px;
+}
+
+.ril-table-wrapper .ril-table {
+  min-width: 100%;
+}
+
+.ril-table-wrapper .ril-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }
 
 /* Scroll indicator for responsive tables */
@@ -700,7 +730,7 @@ header {
   border-radius: 4px;
 }
 .ril-table-wrapper::-webkit-scrollbar-thumb:hover {
-  background: var(--ril-text-muted);
+  background: var(--bs-secondary-color);
 }
 
 /* Column alignment utilities */
@@ -727,7 +757,7 @@ header {
   background-color: var(--ril-surface);
   border: 1px solid var(--ril-border);
   border-radius: 0.25rem;
-  color: var(--ril-text);
+  color: var(--bs-body-color);
   white-space: nowrap;
 }
 
@@ -744,7 +774,7 @@ header {
 
 .reg-plate--unknown {
   background-color: var(--ril-raised);
-  color: var(--ril-text-muted);
+  color: var(--bs-secondary-color);
   font-style: italic;
   font-weight: 400;
 }
@@ -793,16 +823,16 @@ header {
 
 /* Links in tables */
 .ril-table a {
-  color: var(--ril-accent);
+  color: var(--bs-link-color);
   text-decoration: none;
   transition: color 0.1s ease;
 }
 .ril-table a:hover {
-  color: var(--ril-accent-hover);
+  color: var(--bs-link-hover-color);
   text-decoration: underline;
 }
 .ril-table a:focus-visible {
-  outline: 2px solid var(--ril-accent);
+  outline: 2px solid var(--ril-accent-text);
   outline-offset: 2px;
   border-radius: 2px;
 }

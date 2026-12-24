@@ -49,8 +49,12 @@
     var wrapperClass = responsive ? "table-responsive ril-table-wrapper" : "";
 }
 
-<div class="@wrapperClass">
-    <table class="@tableClass" role="grid">
+<div class="@wrapperClass" role="@(responsive ? "region" : null)" tabindex="@(responsive ? "0" : null)" aria-label="@(responsive ? "Scrollable data table" : null)">
+    <table class="@tableClass" aria-busy="@(Model.Loading ? "true" : "false")">
+        @if (Model.Loading)
+        {
+            <caption class="visually-hidden">Loading table data</caption>
+        }
         @if (Model.Headers?.Any() == true)
         {
             <thead class="@theadClass">
@@ -76,7 +80,7 @@
                 var colSpan = Model.Headers?.Count ?? 1;
                 for (var i = 0; i < 5; i++)
                 {
-                    <tr class="skeleton-table-row">
+                    <tr class="skeleton-table-row" aria-hidden="true">
                         @for (var c = 0; c < colSpan; c++)
                         {
                             <td><div class="skeleton skeleton-text"></div></td>
@@ -93,7 +97,7 @@
                     {
                         rowClass = string.IsNullOrEmpty(rowClass) ? "ril-table-row-hover" : rowClass + " ril-table-row-hover";
                     }
-                    <tr class="@rowClass" role="row">
+                    <tr class="@rowClass">
                         @for (var i = 0; i < row.Cells.Count; i++)
                         {
                             var cell = row.Cells[i];
