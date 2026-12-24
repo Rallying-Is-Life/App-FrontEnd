@@ -811,6 +811,14 @@ header {
 .ril-table .table-warning td {
   background-color: rgba(255, 193, 7, 0.15);
 }
+
+[data-bs-theme="dark"] .ril-table.table-striped tbody tr:nth-of-type(odd).table-warning td {
+    color: #E0E0E0;
+}
+
+[data-bs-theme="dark"] .ril-table.table-striped tbody tr:nth-of-type(even).table-warning td {
+    color: #111111;
+}
 .ril-table .table-danger td {
   background-color: rgba(220, 53, 69, 0.1);
 }
