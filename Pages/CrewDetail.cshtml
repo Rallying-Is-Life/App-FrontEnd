@@ -12,14 +12,14 @@
 {
     Title = "Crew Detail",
     Subtitle = !string.IsNullOrEmpty(Model.RallyName) ? $"{Model.EventDate.Year} {Model.RallyName}" : "Stage Times Detail",
-    TitleLevel = "h2"
+    TitleLevel = "h1"
 })
 <div class="card-modern p-4 mb-4">
     <div class="card mb-3">
         <div class="card-body">
             <div class="row">
                 <div class="col-md-6">
-                    <h4>
+                    <h2 class="h4">
                         @if (!string.IsNullOrEmpty(Model.DriverCountry))
                         {
                             <img src="@Model.GetFlagUrl(Model.DriverCountry)" class="flag-icon me-2 ril-flag-crew" alt="@Model.DriverCountry" />
@@ -34,7 +34,7 @@
                             }
                             @Model.CoDriverName
                         }
-                    </h4>
+                    </h2>
                     <p class="text-muted mb-1">Car #: <strong>@Model.RaceNumber</strong></p>
                     <p class="text-muted mb-1">Class: <strong>@Model.RaceClass</strong></p>
                     @if (Model.OverallPosition.HasValue)

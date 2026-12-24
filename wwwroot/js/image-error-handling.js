@@ -4,6 +4,6 @@
 
 document.body.addEventListener('error', function (e) {
     if (e.target.tagName === 'IMG' && e.target.classList.contains('ril-img-hide-on-error')) {
-        e.target.style.display = 'none';
+        e.target.classList.add('ril-img-hidden');
     }
 }, true); // Use capture phase to catch error events (which don't bubble)
