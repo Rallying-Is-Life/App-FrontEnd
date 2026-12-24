@@ -37,7 +37,7 @@
 @using Microsoft.AspNetCore.Html
 @model App_FrontEnd.Pages.Shared.DataTableModel
 @{
-    var tableClass = "table";
+    var tableClass = "table ril-table";
     if (Model.Sm) tableClass += " table-sm";
     if (Model.Striped) tableClass += " table-striped";
     if (Model.Hover) tableClass += " table-hover";
@@ -46,11 +46,11 @@
 
     var theadClass = Model.DarkHeader ? "table-dark" : "";
     var responsive = Model.Responsive;
-    var wrapperClass = responsive ? "table-responsive" : "";
+    var wrapperClass = responsive ? "table-responsive ril-table-wrapper" : "";
 }
 
 <div class="@wrapperClass">
-    <table class="@tableClass">
+    <table class="@tableClass" role="grid">
         @if (Model.Headers?.Any() == true)
         {
             <thead class="@theadClass">
@@ -58,7 +58,12 @@
                     @foreach (var header in Model.Headers)
                     {
                         var scope = "col";
-                        <th scope="@scope" class="@header.CssClass" @(string.IsNullOrEmpty(header.Width) ? "" : $"style=\"width: {header.Width}\"")>
+                        var thClass = header.CssClass;
+                        if (!string.IsNullOrEmpty(header.ResponsiveCssClass))
+                        {
+                            thClass = string.IsNullOrEmpty(thClass) ? header.ResponsiveCssClass : thClass + " " + header.ResponsiveCssClass;
+                        }
+                        <th scope="@scope" class="@thClass" @(string.IsNullOrEmpty(header.Width) ? "" : $"style=\"width: {header.Width}\"")>
                             @header.Title
                         </th>
                     }
@@ -84,18 +89,24 @@
                 @foreach (var row in Model.Rows)
                 {
                     var rowClass = row.CssClass ?? "";
-                    if (Model.Hover && !string.IsNullOrEmpty(rowClass))
+                    if (Model.Hover)
                     {
-                        rowClass += " hover-lift";
+                        rowClass = string.IsNullOrEmpty(rowClass) ? "ril-table-row-hover" : rowClass + " ril-table-row-hover";
                     }
-                    else if (Model.Hover)
-                    {
-                        rowClass = "hover-lift";
-                    }
-                    <tr class="@rowClass">
-                        @foreach (var cell in row.Cells)
+                    <tr class="@rowClass" role="row">
+                        @for (var i = 0; i < row.Cells.Count; i++)
                         {
+                            var cell = row.Cells[i];
                             var cellClass = cell.CssClass ?? "";
+                            if (!string.IsNullOrEmpty(cell.ResponsiveCssClass))
+                            {
+                                cellClass = string.IsNullOrEmpty(cellClass) ? cell.ResponsiveCssClass : cellClass + " " + cell.ResponsiveCssClass;
+                            }
+                            // Also apply header's responsive class if cell doesn't have one
+                            if (i < Model.Headers.Count && !string.IsNullOrEmpty(Model.Headers[i].ResponsiveCssClass) && string.IsNullOrEmpty(cell.ResponsiveCssClass))
+                            {
+                                cellClass = string.IsNullOrEmpty(cellClass) ? Model.Headers[i].ResponsiveCssClass : cellClass + " " + Model.Headers[i].ResponsiveCssClass;
+                            }
                             var tag = cell.IsHeader ? "th" : "td";
                             var scopeAttr = cell.IsHeader ? " scope=\"row\"" : "";
                             <@tag class="@cellClass"@scopeAttr>@Html.Raw(cell.Content)</@tag>

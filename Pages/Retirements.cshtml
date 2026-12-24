@@ -44,11 +44,11 @@
 {
     Headers = new List<DataTableColumn>
     {
-        new DataTableColumn { Title = "Car #", CssClass = "text-center w-col-80" },
+        new DataTableColumn { Title = "Car #", CssClass = "text-center", Width = "80px" },
         new DataTableColumn { Title = "Driver", CssClass = "" },
-        new DataTableColumn { Title = "Co-Driver", CssClass = "" },
-        new DataTableColumn { Title = "Class", CssClass = "text-center w-col-100" },
-        new DataTableColumn { Title = "Stages Done", CssClass = "text-center w-col-100" },
+        new DataTableColumn { Title = "Co-Driver", CssClass = "", ResponsiveCssClass = "d-mobile-none" },
+        new DataTableColumn { Title = "Class", CssClass = "text-center", Width = "100px", ResponsiveCssClass = "d-tablet-none" },
+        new DataTableColumn { Title = "Stages Done", CssClass = "text-center", Width = "100px", ResponsiveCssClass = "d-tablet-none" },
         new DataTableColumn { Title = "Status / Reason", CssClass = "" }
     },
     Rows = Model.Entries.Select(e =>

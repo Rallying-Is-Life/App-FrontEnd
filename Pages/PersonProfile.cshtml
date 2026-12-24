@@ -94,15 +94,15 @@
     {
         Headers = new List<DataTableColumn>
         {
-            new DataTableColumn { Title = "Year", CssClass = "" },
+            new DataTableColumn { Title = "Year", CssClass = "", ResponsiveCssClass = "d-tablet-none" },
             new DataTableColumn { Title = "Rally", CssClass = "" },
-            new DataTableColumn { Title = "Role", CssClass = "" },
-            new DataTableColumn { Title = "Partner", CssClass = "" },
-            new DataTableColumn { Title = "Car", CssClass = "" },
-            new DataTableColumn { Title = "VRM", CssClass = "" },
-            new DataTableColumn { Title = "Status", CssClass = "text-center" },
-            new DataTableColumn { Title = "Overall", CssClass = "text-center" },
-            new DataTableColumn { Title = "Class", CssClass = "text-center" }
+            new DataTableColumn { Title = "Role", CssClass = "", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Partner", CssClass = "", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Car", CssClass = "", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "VRM", CssClass = "", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Status", CssClass = "text-center", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Overall", CssClass = "text-center", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Class", CssClass = "text-center", ResponsiveCssClass = "d-tablet-none" }
         },
         Rows = eventRows,
         Responsive = true,

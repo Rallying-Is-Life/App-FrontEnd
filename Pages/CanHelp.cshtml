@@ -25,11 +25,11 @@ else
     {
         Headers = new List<DataTableColumn>
         {
-            new DataTableColumn { Title = "Year", CssClass = "text-center w-col-60" },
+            new DataTableColumn { Title = "Year", CssClass = "text-center", Width = "60px", ResponsiveCssClass = "d-tablet-none" },
             new DataTableColumn { Title = "Event", CssClass = "" },
-            new DataTableColumn { Title = "Car #", CssClass = "text-center w-col-80" },
-            new DataTableColumn { Title = "Car", CssClass = "" },
-            new DataTableColumn { Title = "Crew", CssClass = "" }
+            new DataTableColumn { Title = "Car #", CssClass = "text-center", Width = "80px", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Car", CssClass = "", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Crew", CssClass = "", ResponsiveCssClass = "d-tablet-none" }
         },
         Rows = Model.Items.Select(item =>
         {
