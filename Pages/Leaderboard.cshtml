@@ -57,17 +57,10 @@
     },
     Rows = Model.Entries.Select(e =>
     {
-        var isFinished = string.Equals(e.Status, "Finished", StringComparison.OrdinalIgnoreCase);
-        var isRetiredOrExcluded = string.Equals(e.Status, "Retired", StringComparison.OrdinalIgnoreCase) ||
-                                 string.Equals(e.Status, "Excluded", StringComparison.OrdinalIgnoreCase) ||
-                                 string.Equals(e.Status, "SuperRally", StringComparison.OrdinalIgnoreCase);
-        var rowClass = isRetiredOrExcluded ? "table-warning" : "";
-        
         var statusBadge = StatusBadgeHelper.GetBadgeHtml(e.Status);
 
         return new DataTableRow
         {
-            CssClass = rowClass,
             Cells = new List<DataTableCell>
             {
                 new DataTableCell { Content = $@"{Model.FormatPosition(e.OverallPosition, Model.Entries)}", CssClass = "text-center fw-bold" },

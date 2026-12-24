@@ -363,23 +363,6 @@ h3, .h3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem); }
     --bs-badge-font-size: 0.875em;
   }
 
-  /* ---- Registration plate dark theme variant ---- */
-  [data-bs-theme="dark"] .reg-plate {
-    background: #FFD400;
-    color: #111111;
-    border-color: #333333;
-  }
-  [data-bs-theme="dark"] .reg-plate--front {
-    background: #FFFFFF;
-    color: #111111;
-    border-color: #333333;
-  }
-  [data-bs-theme="dark"] .reg-plate--unknown {
-    background: transparent;
-    color: var(--bs-secondary-color);
-    border-color: var(--ril-border);
-  }
-
   /* ---- Semantic color utilities (entity-specific colors) ---- */
   .text-rescue { color: var(--bs-danger) !important; }
   .text-recovery { color: var(--bs-warning) !important; }
@@ -574,10 +557,7 @@ header {
   max-width: 60ch;
 }
 
-/* ---- Registration plate ----
-   Markup: <span class="reg-plate">BNH233X</span>
-   Front plate (white): <span class="reg-plate reg-plate--front">BNH233X</span>
-   Unknown reg: <span class="reg-plate reg-plate--unknown">Reg unknown</span> */
+/* ---- Registration plate: fixed UK rear plate appearance in every theme ---- */
 .reg-plate {
   display: inline-flex;
   align-items: center;
@@ -585,34 +565,25 @@ header {
   min-width: 140px;
   max-width: 100%;
   aspect-ratio: 520 / 111;
-  background-color: var(--ril-surface)
-  color: var(--ril-text)
-  border: 2px solid var(--ril-border)
-  border-radius: 6px;
-  font-family: "Arial Black", Helvetica, sans-serif;
-  font-weight: 900;
-  font-size: clamp(0.75rem, 2vw, 1rem);
-  letter-spacing: 0.06em;
+  background-color: #ffd400;
+  color: #111111;
+  border: 1px solid #111111;
+  border-radius: 0.25rem;
+  font-family: "JetBrains Mono", "Fira Mono", "Consolas", monospace;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
   line-height: 1.1;
   text-transform: uppercase;
   white-space: nowrap;
   box-sizing: border-box;
-  padding: 0.15rem 0.5rem;
+  padding: 0.25rem 0.5rem;
 }
-.reg-plate--front {
-  background: #ffffff;
-}
-.reg-plate--unknown {
-  background: transparent;
-  color: var(--bs-secondary-color);
-  border: 1px dashed var(--ril-border);
-  font-family: var(--bs-body-font-family);
-  font-weight: 500;
-  font-size: 0.9em;
-  letter-spacing: 0;
-  text-transform: none;
-  min-width: auto;
-  aspect-ratio: auto;
+
+.reg-plate:hover {
+  background-color: #ffd400;
+  color: #111111;
+  text-decoration: none;
 }
 
 /* ---- Tables ---- */
@@ -746,39 +717,6 @@ header {
   font-variant-numeric: tabular-nums;
 }
 
-/* Registration plate */
-.reg-plate {
-  display: inline-block;
-  padding: 0.25rem 0.5rem;
-  font-family: "JetBrains Mono", "Fira Mono", "Consolas", monospace;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  background-color: var(--ril-surface);
-  border: 1px solid var(--ril-border);
-  border-radius: 0.25rem;
-  color: var(--bs-body-color);
-  white-space: nowrap;
-}
-
-[data-bs-theme="dark"] .reg-plate {
-  background-color: var(--ril-raised);
-  border-color: var(--ril-border);
-}
-
-.reg-plate--front {
-  background-color: #fff;
-  color: #000;
-  border-color: #ddd;
-}
-
-.reg-plate--unknown {
-  background-color: var(--ril-raised);
-  color: var(--bs-secondary-color);
-  font-style: italic;
-  font-weight: 400;
-}
-
 /* Image sizing for tables */
 .ril-table .ril-logo-car,
 .ril-table .ril-logo-car-inline {
@@ -822,33 +760,22 @@ header {
 }
 
 /* Links in tables */
-.ril-table a {
+.ril-table a:not(.reg-plate) {
   color: var(--bs-link-color);
   text-decoration: none;
   transition: color 0.1s ease;
 }
-.ril-table a:hover {
+.ril-table a:not(.reg-plate):hover {
   color: var(--bs-link-hover-color);
   text-decoration: underline;
 }
-.ril-table a:focus-visible {
+.ril-table a:not(.reg-plate):focus-visible {
   outline: 2px solid var(--ril-accent-text);
   outline-offset: 2px;
   border-radius: 2px;
 }
 
-/* Table row states */
-.ril-table .table-warning td {
-  background-color: rgba(255, 193, 7, 0.15);
-}
-
-[data-bs-theme="dark"] .ril-table.table-striped tbody tr:nth-of-type(odd).table-warning td {
-    color: #E0E0E0;
-}
-
-[data-bs-theme="dark"] .ril-table.table-striped tbody tr:nth-of-type(even).table-warning td {
-    color: #111111;
-}
+/* Non-finishers share the standard leaderboard row treatment. */
 .ril-table .table-danger td {
   background-color: rgba(220, 53, 69, 0.1);
 }
