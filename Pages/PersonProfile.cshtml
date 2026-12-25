@@ -9,33 +9,19 @@
         : Model.DisplayName;
     ViewData["Title"] = displayTitle;
 
-    var driverFlagUrl = !string.IsNullOrEmpty(Model.Nationality)
-        ? FlagHelper.GetFlagUrl(Model.Nationality)
-        : null;
-
-    var personId = Request.Query["id"].ToString();
+    var nationalityFlagUrl = FlagHelper.GetFlagUrl(Model.FlagCode);
 }
 @await Html.PartialAsync("_ProfileHeader", new ProfileHeaderModel
 {
-    PageType = "DRIVER",
     EntityName = displayTitle,
-    Subtitle = $"Rally driver from {Model.Nationality}",
-    LogoUrl = driverFlagUrl,
+    LogoUrl = nationalityFlagUrl,
     LogoAlt = Model.Nationality,
     IconClass = "bi bi-person-circle",
     IconColor = "text-primary",
     MetaItems = new List<ProfileMetaItem>
     {
-        new ProfileMetaItem { Label = "Nationality", Value = Model.Nationality, FlagCode = Model.Nationality?.ToLower() ?? "gb" },
+        new ProfileMetaItem { Label = "Nationality", Value = Model.Nationality, FlagCode = Model.FlagCode },
         new ProfileMetaItem { Label = "Total Events", Value = Model.Events?.Count.ToString() ?? "0" }
-    },
-    Badges = new List<ProfileBadge>
-    {
-        new ProfileBadge { Text = "Driver", Variant = "primary" }
-    },
-    Actions = new List<PageHeaderAction>
-    {
-        new PageHeaderAction { Text = "View Statistics", Url = $"/Statistics?driverId={personId}", CssClass = "btn btn-outline-primary btn-sm" }
     }
 })
 @{
