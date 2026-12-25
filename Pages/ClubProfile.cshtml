@@ -4,17 +4,19 @@
 @{
     ViewData["Title"] = Model.ClubName;
 }
-@await Html.PartialAsync("_PageHeader", new PageHeaderModel
+@await Html.PartialAsync("_ProfileHeader", new ProfileHeaderModel
 {
-    Title = "Club Profile",
-    Subtitle = Model.ClubName,
-    TitleLevel = "h2"
+    PageType = "CLUB",
+    EntityName = Model.ClubName,
+    Subtitle = Model.Website,
+    LogoUrl = Model.LogoUrl,
+    LogoAlt = $"{Model.ClubName} logo",
+    LogoCssClass = "ril-logo-club",
+    Badges = new List<ProfileBadge>
+    {
+        new ProfileBadge { Text = "Organizer", Variant = "success" }
+    }
 })
-<div class="row align-items-center g-3 mb-3">
-    <div class="col-auto"><img src="@Model.LogoUrl" alt="Club logo" class="ril-logo-club" /></div>
-    <div class="col"><h3 class="mb-1">@Model.ClubName</h3><p class="card-text mb-0"><a href="@Model.Website">@Model.Website</a></p></div>
-</div>
-
 @if (Model.Rallies.Any())
 {
     @await Html.PartialAsync("_DataTable", new DataTableModel
@@ -29,7 +31,7 @@
             Cells = new List<DataTableCell>
             {
                 new DataTableCell { Content = r.year.ToString(), CssClass = "" },
-                new DataTableCell { Content = $@"<a class=""text-decoration-none"" href=""/RallyProfile?id={r.rallyRowKey}"">{r.rallyName}</a>", CssClass = "" }
+                new DataTableCell { Content = $"<a class=\"text-decoration-none\" href=\"/RallyProfile?id={r.rallyRowKey}\">{r.rallyName}</a>", CssClass = "" }
             }
         }).ToList(),
         Responsive = true,

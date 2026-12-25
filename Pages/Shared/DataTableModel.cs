@@ -22,6 +22,10 @@ namespace App_FrontEnd.Pages.Shared
         public string CssClass { get; set; }
         public string Width { get; set; }
         public bool Visible { get; set; } = true;
+        /// <summary>
+        /// CSS classes for responsive visibility (e.g., "d-tablet-none", "d-mobile-none")
+        /// </summary>
+        public string ResponsiveCssClass { get; set; }
     }
 
     public class DataTableCell
@@ -29,6 +33,10 @@ namespace App_FrontEnd.Pages.Shared
         public string Content { get; set; }
         public string CssClass { get; set; }
         public bool IsHeader { get; set; }
+        /// <summary>
+        /// CSS classes for responsive visibility (e.g., "d-tablet-none", "d-mobile-none")
+        /// </summary>
+        public string ResponsiveCssClass { get; set; }
     }
 
     public class DataTableRow

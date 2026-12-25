@@ -34,7 +34,7 @@
 {
     Title = !string.IsNullOrEmpty(Model.RallyName) ? $"{Model.EventDate.Year} {Model.RallyName}" : "Stage Classification",
     Subtitle = (hasStageSelected ? $"— SS{Model.SelectedStageSeq}: {Model.SelectedStageName}" : "Select a stage to view classification") + (hasClassFilter ? $" — Class: {Model.ClassId}" : ""),
-    TitleLevel = "h2"
+    TitleLevel = "h1"
 })
 @await Html.PartialAsync("_Breadcrumb", new BreadcrumbModel
 {
@@ -65,24 +65,25 @@
     </div>
 }
 
-<div class="row mb-4">
-    <label class="form-label">Select Stage</label>
-    <select class="form-select" id="stageSelector" data-rally-row-key="@Model.RallyRowKey">
-        @Html.Raw(stageOptions.ToString())
-    </select>
-</div>
-
-@if (hasStageSelected && Model.Entries.Any())
-{
-    <div class="col-md-6 d-flex align-items-end">
-        <div class="w-100">
-            <label class="form-label">Filter by Class</label>
-            <select class="form-select" id="classFilter" data-rally-row-key="@Model.RallyRowKey">
-                @Html.Raw(classOptions.ToString())
+<div class="card p-3 mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-12 @(hasStageSelected && Model.Entries.Any() ? "col-md-6" : "")">
+            <label class="form-label" for="stageSelector">Select Stage</label>
+            <select class="form-select" id="stageSelector" data-rally-row-key="@Model.RallyRowKey">
+                @Html.Raw(stageOptions.ToString())
             </select>
         </div>
+        @if (hasStageSelected && Model.Entries.Any())
+        {
+            <div class="col-12 col-md-6">
+                <label class="form-label" for="classFilter">Filter by Class</label>
+                <select class="form-select" id="classFilter" data-rally-row-key="@Model.RallyRowKey">
+                    @Html.Raw(classOptions.ToString())
+                </select>
+            </div>
+        }
     </div>
-}
+</div>
 
 @if (hasStageSelected)
 {
@@ -90,14 +91,14 @@
     {
         Headers = new List<DataTableColumn>
         {
-            new DataTableColumn { Title = "Ovr Pos", CssClass = "text-center w-col-60" },
-            new DataTableColumn { Title = "Cls Pos", CssClass = "text-center w-col-60" },
-            new DataTableColumn { Title = "Car #", CssClass = "text-center w-col-80" },
+            new DataTableColumn { Title = "Ovr Pos", CssClass = "text-center", Width = "60px", ResponsiveCssClass = "d-mobile-none" },
+            new DataTableColumn { Title = "Cls Pos", CssClass = "text-center", Width = "60px", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Car #", CssClass = "text-center", Width = "80px" },
             new DataTableColumn { Title = "Driver", CssClass = "" },
-            new DataTableColumn { Title = "Co-Driver", CssClass = "" },
-            new DataTableColumn { Title = "Class", CssClass = "text-center w-col-80" },
-            new DataTableColumn { Title = "Time", CssClass = "text-center w-col-120" },
-            new DataTableColumn { Title = "Status", CssClass = "text-center w-col-100" }
+            new DataTableColumn { Title = "Co-Driver", CssClass = "", ResponsiveCssClass = "d-mobile-none" },
+            new DataTableColumn { Title = "Class", CssClass = "text-center", Width = "80px", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Time", CssClass = "text-center", Width = "120px" },
+            new DataTableColumn { Title = "Status", CssClass = "text-center", Width = "100px", ResponsiveCssClass = "d-tablet-none" }
         },
         Rows = Model.Entries.Select(e =>
         {

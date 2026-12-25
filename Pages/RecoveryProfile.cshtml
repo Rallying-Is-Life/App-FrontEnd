@@ -2,68 +2,61 @@
 @model App_FrontEnd.Pages.RecoveryProfile
 @using App_FrontEnd.Pages.Shared
 @{
-    ViewData["Title"] = "Recovery Unit Profile";
+    ViewData["Title"] = Model.Name;
 }
-@await Html.PartialAsync("_PageHeader", new PageHeaderModel
+@await Html.PartialAsync("_ProfileHeader", new ProfileHeaderModel
 {
-    Title = "Recovery Unit Profile",
-    Subtitle = Model.Name,
-    TitleLevel = "h2"
+    PageType = "RECOVERY UNIT",
+    EntityName = Model.Name,
+    Subtitle = Model.Website,
+    Badges = new List<ProfileBadge>
+    {
+        new ProfileBadge { Text = "Recovery", Variant = "recovery" }
+    },
+    MetaItems = new List<ProfileMetaItem>
+    {
+        new ProfileMetaItem { Label = "Type", Value = Model.Events?.FirstOrDefault()?.pointType ?? "—" }
+    }
 })
-<div class="card-modern p-4 mb-4">
-    <div class="row g-3 mb-3">
-        @if (!string.IsNullOrEmpty(Model.Website))
-        {
-            <div class="col-md-6">
-                <div class="card">
-                    <div class="card-body">
-                        <p class="card-text mb-0"><a href="@Model.Website">@Model.Website</a></p>
-                    </div>
-                </div>
-            </div>
-        }
-    </div>
-
-    @if (Model.Events.Any())
+@if (Model.Events.Any())
+{
+    @await Html.PartialAsync("_DataTable", new DataTableModel
     {
-        @await Html.PartialAsync("_DataTable", new DataTableModel
+        Headers = new List<DataTableColumn>
         {
-            Headers = new List<DataTableColumn>
+            new DataTableColumn { Title = "Year", CssClass = "", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Event", CssClass = "" },
+            new DataTableColumn { Title = "Stage", CssClass = "text-center", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Stage Name", CssClass = "" },
+            new DataTableColumn { Title = "Position", CssClass = "text-center", ResponsiveCssClass = "d-tablet-none" }
+        },
+        Rows = Model.Events.Select(e => new DataTableRow
+        {
+            Cells = new List<DataTableCell>
             {
-                new DataTableColumn { Title = "Year", CssClass = "" },
-                new DataTableColumn { Title = "Event", CssClass = "" },
-                new DataTableColumn { Title = "Stage", CssClass = "text-center" },
-                new DataTableColumn { Title = "Stage Name", CssClass = "" },
-                new DataTableColumn { Title = "Position", CssClass = "text-center" }
-            },
-            Rows = Model.Events.Select(e => new DataTableRow
-            {
-                Cells = new List<DataTableCell>
-                {
-                    new DataTableCell { Content = e.year.ToString(), CssClass = "" },
-                    new DataTableCell { Content = e.eventName, CssClass = "" },
-                    new DataTableCell { Content = e.stageNumber.ToString(), CssClass = "text-center" },
-                    new DataTableCell { Content = e.stageName, CssClass = "" },
-                    new DataTableCell { Content = e.pointType, CssClass = "text-center" }
-                }
-            }).ToList(),
-            Responsive = true,
-            Sm = true,
-            Striped = true,
-            Hover = true,
-            Bordered = true,
-            DarkHeader = true,
-            Pager = null,
-            EmptyMessage = "No events found."
-        })
-    }
-    else
+                new DataTableCell { Content = e.year.ToString(), CssClass = "" },
+                new DataTableCell { Content = e.eventName, CssClass = "" },
+                new DataTableCell { Content = e.stageNumber.ToString(), CssClass = "text-center" },
+                new DataTableCell { Content = e.stageName, CssClass = "" },
+                new DataTableCell { Content = e.pointType, CssClass = "text-center" }
+            }
+        }).ToList(),
+        Responsive = true,
+        Sm = true,
+        Striped = true,
+        Hover = true,
+        Bordered = true,
+        DarkHeader = true,
+        Pager = null,
+        EmptyMessage = "No events found."
+    })
+}
+else
+{
+    @await Html.PartialAsync("_EmptyState", new EmptyStateModel
     {
-        @await Html.PartialAsync("_EmptyState", new EmptyStateModel
-        {
-            Title = "No events found",
-            Message = "This recovery unit has not attended any events yet.",
-            Icon = "🔧"
-        })
-    }
-</div>
+        Title = "No events found",
+        Message = "This recovery unit has not attended any events yet.",
+        Icon = "🔧"
+    })
+}

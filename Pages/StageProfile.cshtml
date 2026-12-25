@@ -10,7 +10,7 @@
 {
     Title = "Stage Profile",
     Subtitle = hasStage ? $"SS{Model.Stage.StageNumber}: {Model.Stage.StageName}" : "Stage details, rescue/recovery units, and classification",
-    TitleLevel = "h2"
+    TitleLevel = "h1"
 })
 <div class="card-modern p-4 mb-4">
     @if (hasStage)
@@ -59,7 +59,7 @@
         <!-- Rescue Units -->
         @if (Model.RescueUnits.Any())
         {
-            <h4 class="text-danger mb-3">Rescue Units</h4>
+            <h2 class="h4 text-heading-rescue mb-3">Rescue Units</h2>
             @await Html.PartialAsync("_DataTable", new DataTableModel
             {
                 Headers = new List<DataTableColumn>
@@ -73,10 +73,19 @@
                 {
                     Cells = new List<DataTableCell>
                     {
-                        new DataTableCell { Content = u.Name, CssClass = "text-danger fw-bold" },
+                        new DataTableCell { Content = u.Name, CssClass = "fw-bold" },
                         new DataTableCell { Content = string.IsNullOrEmpty(u.PointType) ? "—" : u.PointType, CssClass = "text-center" },
-                        new DataTableCell { Content = string.IsNullOrEmpty(u.Website) ? "—" : $"<a href=\"{u.Website}\" target=\"_blank\" class=\"btn btn-sm btn-outline-danger\">Website</a>", CssClass = "text-center" },
-                        new DataTableCell { Content = $"<a href=\"/RescueProfile?id={u.UnitId}\" class=\"btn btn-sm btn-danger\">View Profile</a>", CssClass = "text-center" }
+                        new DataTableCell 
+                        { 
+                            Content = string.IsNullOrEmpty(u.Website) ? "—" : 
+                                $"<a href=\"{u.Website}\" target=\"_blank\" class=\"btn btn-sm btn-outline-rescue\">Website</a>", 
+                            CssClass = "text-center" 
+                        },
+                        new DataTableCell 
+                        { 
+                            Content = $"<a href=\"/RescueProfile?id={u.UnitId}\" class=\"btn btn-sm btn-rescue\">View Profile</a>", 
+                            CssClass = "text-center" 
+                        }
                     }
                 }).ToList(),
                 Responsive = true,
@@ -93,7 +102,7 @@
         <!-- Recovery Units -->
         @if (Model.RecoveryUnits.Any())
         {
-            <h4 class="text-warning mb-3 mt-4">Recovery Units</h4>
+            <h2 class="h4 text-heading-recovery mb-3 mt-4">Recovery Units</h2>
             @await Html.PartialAsync("_DataTable", new DataTableModel
             {
                 Headers = new List<DataTableColumn>
@@ -107,10 +116,19 @@
                 {
                     Cells = new List<DataTableCell>
                     {
-                        new DataTableCell { Content = u.Name, CssClass = "text-warning fw-bold" },
+                        new DataTableCell { Content = u.Name, CssClass = "fw-bold" },
                         new DataTableCell { Content = string.IsNullOrEmpty(u.PointType) ? "—" : u.PointType, CssClass = "text-center" },
-                        new DataTableCell { Content = string.IsNullOrEmpty(u.Website) ? "—" : $"<a href=\"{u.Website}\" target=\"_blank\" class=\"btn btn-sm btn-outline-warning\">Website</a>", CssClass = "text-center" },
-                        new DataTableCell { Content = $"<a href=\"/RecoveryProfile?id={u.UnitId}\" class=\"btn btn-sm btn-warning text-dark\">View Profile</a>", CssClass = "text-center" }
+                        new DataTableCell 
+                        { 
+                            Content = string.IsNullOrEmpty(u.Website) ? "—" : 
+                                $"<a href=\"{u.Website}\" target=\"_blank\" class=\"btn btn-sm btn-outline-recovery\">Website</a>", 
+                            CssClass = "text-center" 
+                        },
+                        new DataTableCell 
+                        { 
+                            Content = $"<a href=\"/RecoveryProfile?id={u.UnitId}\" class=\"btn btn-sm btn-recovery\">View Profile</a>", 
+                            CssClass = "text-center" 
+                        }
                     }
                 }).ToList(),
                 Responsive = true,
@@ -125,7 +143,7 @@
         }
 
         <!-- Stage Leaderboard -->
-        <h4 class="text-secondary mb-3 mt-4">Stage Classification — SS@(Model.Stage.StageNumber)</h4>
+        <h2 class="h4 text-heading-stage mb-3 mt-4">Stage Classification — SS@(Model.Stage.StageNumber)</h2>
         @if (Model.Leaderboard.Any())
         {
             @await Html.PartialAsync("_DataTable", new DataTableModel

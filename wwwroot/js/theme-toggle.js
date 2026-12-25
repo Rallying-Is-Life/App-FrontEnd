@@ -3,8 +3,13 @@
 
 document.addEventListener('DOMContentLoaded', function () {
     const toggleButton = document.getElementById('themeToggle');
+    const toggleButtonDesktop = document.getElementById('themeToggleDesktop');
+    
     if (toggleButton) {
         toggleButton.addEventListener('click', toggleTheme);
+    }
+    if (toggleButtonDesktop) {
+        toggleButtonDesktop.addEventListener('click', toggleTheme);
     }
 });
 

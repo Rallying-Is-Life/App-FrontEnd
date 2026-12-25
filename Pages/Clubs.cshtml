@@ -6,9 +6,18 @@
 }
 @await Html.PartialAsync("_PageHeader", new PageHeaderModel
 {
-    Title = "Clubs",
+    PageType = "DIRECTORY",
+    EntityName = "Clubs",
     Subtitle = "Directory of motor clubs that have held rallies.",
-    TitleLevel = "h2"
+    TitleLevel = "h1"
+})
+@await Html.PartialAsync("_DirectorySummary", new DirectorySummaryModel
+{
+    TotalCount = Model.Pager.TotalCount,
+    FilteredCount = Model.Pager.FilteredCount,
+    SearchQuery = Model.SearchQuery,
+    ClearUrl = "/Clubs",
+    EntityName = "Clubs"
 })
 @await Html.PartialAsync("_SearchForm", new SearchFormModel
 {
@@ -56,7 +65,7 @@
     Striped = true,
     Hover = true,
     Bordered = true,
-    DarkHeader = false,
+    DarkHeader = true,
     Pager = Model.Pager,
     EmptyMessage = "No clubs found."
 })

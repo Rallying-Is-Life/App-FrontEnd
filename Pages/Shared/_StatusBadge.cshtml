@@ -1,0 +1,46 @@
+@*
+  _StatusBadge.cshtml
+  Theme-aware status badge using design tokens instead of Bootstrap classes.
+  Usage:
+    @await Html.PartialAsync("_StatusBadge", new StatusBadgeModel
+    {
+        Status = "Finished",
+        Size = "normal"
+    })
+*@
+@model App_FrontEnd.Pages.Shared.StatusBadgeModel
+@{
+    var cssClass = Model.CssClass ?? "badge";
+    var text = Model.Text ?? Model.Status;
+    var themeAware = Model.UseDesignTokens;
+
+    if (themeAware)
+    {
+        var variantClass = Model.Variant switch
+        {
+            "success" => "badge-success",
+            "danger" => "badge-danger",
+            "warning" => "badge-warning",
+            "info" => "badge-info",
+            "dark" => "badge-dark",
+            "secondary" => "badge-secondary",
+            "primary" => "badge-primary",
+            _ => "badge-secondary"
+        };
+        cssClass += " " + variantClass;
+    }
+    else
+    {
+        // Legacy Bootstrap classes for backward compatibility
+        cssClass += " " + App_FrontEnd.Helpers.StatusBadgeHelper.GetBadgeClass(Model.Status);
+    }
+}
+
+@if (!string.IsNullOrEmpty(Model.Text) || !string.IsNullOrEmpty(Model.Status))
+{
+    <span class="@cssClass">@text</span>
+}
+else
+{
+    <span class="text-muted">—</span>
+}

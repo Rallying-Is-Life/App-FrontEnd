@@ -1,6 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using App_Front_End.Pages;
+using App_FrontEnd.Pages;
 using Xunit;
 
 namespace App_Front_End.Tests;
@@ -126,7 +126,8 @@ public class MissingCanHelpResponseTests
 
         // Empty JSON object - simulates failed API response
         var nullResult = JsonSerializer.Deserialize<MissingCanHelpResponse>("{}", options);
-        Assert.Null(nullResult); // null result means no data was parsed
+        // Deserializing "{}" returns a non-null instance with default values (Count=0, Items empty)
+        Assert.NotNull(nullResult);
 
         // Empty string - would throw JsonException, which is handled by existing catch blocks
         Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<MissingCanHelpResponse>("", options));
@@ -137,3 +138,4 @@ public class MissingCanHelpResponseTests
         // This is correct behavior - the empty state shows "No entries found" which
         // is the appropriate UI for a failure to fetch data, not a silent success.
     }
+}

@@ -1,27 +1,79 @@
 ﻿@page
-@model IndexModel
+@model App_FrontEnd.Pages.IndexModel
+@using App_FrontEnd.Pages.Shared
 @{
     ViewData["Title"] = "Home page";
 }
-<div class="text-center">
-    <h1 class="display-4">Love Rallying</h1>
-    <p class="lead text-muted">Love Rallying — a new, free platform for rally results (with live results to come), driver and car profiles, club profiles and all things rallying. Built on crowd-sourced data, the stats and information will grow immense. And best of all — no adverts.</p>
-    <div class="row justify-content-center flex-wrap" id="stats-row">
-        <div class="col-6 col-md-2"><a asp-page="/Clubs" class="text-decoration-none"><div class="card text-center shadow-sm hover-lift h-100"><div class="card-body"><span class="fs-2">🏁</span><h5 class="card-title mt-2">Clubs</h5><p class="card-text fs-4 skeleton skeleton-text" id="clubs-count"></p></div></div></a></div>
-        <div class="col-6 col-md-2"><a asp-page="/Rallies" class="text-decoration-none"><div class="card text-center shadow-sm hover-lift h-100"><div class="card-body"><span class="fs-2">🏆</span><h5 class="card-title mt-2">Rallies</h5><p class="card-text fs-4 skeleton skeleton-text" id="rallies-count"></p></div></div></a></div>
-    </div>
-    <div class="row justify-content-center mt-3 flex-wrap" id="cars-row">
-        <div class="col-6 col-md-2"><a asp-page="/Cars" class="text-decoration-none"><div class="card text-center shadow-sm hover-lift h-100"><div class="card-body"><span class="fs-2">🚗</span><h5 class="card-title mt-2">Cars</h5><p class="card-text fs-4 skeleton skeleton-text" id="cars-count"></p></div></div></a></div>
-        <div class="col-6 col-md-2"><a asp-page="/Drivers" class="text-decoration-none"><div class="card text-center shadow-sm hover-lift h-100"><div class="card-body"><span class="fs-2">👤</span><h5 class="card-title mt-2">Drivers</h5><p class="card-text fs-4 skeleton skeleton-text" id="drivers-count"></p></div></div></a></div>
-        <div class="col-6 col-md-2"><a asp-page="/CoDrivers" class="text-decoration-none"><div class="card text-center shadow-sm hover-lift h-100"><div class="card-body"><span class="fs-2">👥</span><h5 class="card-title mt-2">Co-Drivers</h5><p class="card-text fs-4 skeleton skeleton-text" id="coDrivers-count"></p></div></div></a></div>
-    </div>
-    <div class="row justify-content-center mt-3 flex-wrap" id="rescue-recovery-row">
-        <div class="col-6 col-md-2"><a asp-page="/RescueUnits" class="text-decoration-none"><div class="card text-center shadow-sm hover-lift h-100"><div class="card-body"><span class="fs-2">🚑</span><h5 class="card-title mt-2">Rescue Units</h5><p class="card-text fs-4 skeleton skeleton-text" id="rescue-units-count"></p></div></div></a></div>
-        <div class="col-6 col-md-2"><a asp-page="/RecoveryUnits" class="text-decoration-none"><div class="card text-center shadow-sm hover-lift h-100"><div class="card-body"><span class="fs-2">🔧</span><h5 class="card-title mt-2">Recovery Units</h5><p class="card-text fs-4 skeleton skeleton-text" id="recovery-units-count"></p></div></div></a></div>
-    </div>
-</div>
 
-@section Scripts {
-    <meta name="rally-api-base-url" content="@Model.ApiBaseUrl" />
-    <script src="~/js/homepage-stats.js" asp-append-version="true"></script>
+<!-- Hero Section -->
+<section class="ril-hero mb-5" aria-labelledby="hero-title">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 id="hero-title" class="display-4 mb-3">Love Rallying</h1>
+                <p class="lead mb-4">A free platform for rally results, driver &amp; car profiles, clubs, and all things rallying. Built on crowd-sourced data — no adverts.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="/Rallies" class="btn btn-primary">Explore Rallies</a>
+                    <a href="/Statistics" class="btn btn-outline-light">View Statistics</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Summary Cards Grid -->
+<section aria-labelledby="summary-heading" class="mb-5">
+    <div class="container">
+        <h2 id="summary-heading" class="h3 mb-4 visually-hidden">Quick Statistics</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_SummaryCard", Model.TotalRalliesCard)
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_SummaryCard", Model.TotalDriversCard)
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_SummaryCard", Model.TotalCoDriversCard)
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_SummaryCard", Model.TotalCarsCard)
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_SummaryCard", Model.TotalClubsCard)
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                @await Html.PartialAsync("_SummaryCard", Model.TotalRescueRecoveryCard)
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Content Grid -->
+@if (Model.LatestRallyCard != null || Model.TopDriverCard != null || Model.TopCarCard != null)
+{
+    <section aria-labelledby="featured-heading" class="mb-5">
+        <div class="container">
+            <h2 id="featured-heading" class="h3 mb-4">Featured</h2>
+            <div class="row g-4">
+                @if (Model.LatestRallyCard != null)
+                {
+                    <div class="col-12 col-md-6 col-lg-4">
+                        @await Html.PartialAsync("_SummaryCard", Model.LatestRallyCard)
+                    </div>
+                }
+                @if (Model.TopDriverCard != null)
+                {
+                    <div class="col-12 col-md-6 col-lg-4">
+                        @await Html.PartialAsync("_SummaryCard", Model.TopDriverCard)
+                    </div>
+                }
+                @if (Model.TopCarCard != null)
+                {
+                    <div class="col-12 col-md-6 col-lg-4">
+                        @await Html.PartialAsync("_SummaryCard", Model.TopCarCard)
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
 }

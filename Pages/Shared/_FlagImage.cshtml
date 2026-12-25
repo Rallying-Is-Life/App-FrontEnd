@@ -1,0 +1,27 @@
+@*
+  _FlagImage.cshtml
+  Standardized flag image with lazy loading and accessibility support.
+  Usage:
+    @await Html.PartialAsync("_FlagImage", new FlagImageModel
+    {
+        Code = "gb",
+        Label = "United Kingdom",
+        CssClass = "ril-flag"
+    })
+*@
+@model App_FrontEnd.Pages.Shared.FlagImageModel
+@{
+    var url = App_FrontEnd.Helpers.FlagHelper.GetFlagUrl(Model.Code);
+    var cssClass = Model.CssClass ?? "ril-flag";
+    var alt = Model.Label ?? "Flag";
+    var loading = Model.Lazy ? "lazy" : "eager";
+}
+
+@if (!string.IsNullOrEmpty(url))
+{
+    <img src="@url" alt="@alt" class="@cssClass" loading="@loading" />
+}
+else
+{
+    <span class="@cssClass text-muted" aria-hidden="true">—</span>
+}

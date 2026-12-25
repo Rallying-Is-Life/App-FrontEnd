@@ -37,7 +37,7 @@
 @using Microsoft.AspNetCore.Html
 @model App_FrontEnd.Pages.Shared.DataTableModel
 @{
-    var tableClass = "table";
+    var tableClass = "table ril-table";
     if (Model.Sm) tableClass += " table-sm";
     if (Model.Striped) tableClass += " table-striped";
     if (Model.Hover) tableClass += " table-hover";
@@ -46,19 +46,44 @@
 
     var theadClass = Model.DarkHeader ? "table-dark" : "";
     var responsive = Model.Responsive;
-    var wrapperClass = responsive ? "table-responsive" : "";
+    var wrapperClass = responsive ? "table-responsive ril-table-wrapper" : "";
+    var headers = Model.Headers ?? new List<App_FrontEnd.Pages.Shared.DataTableColumn>();
+    var visibleHeaders = headers.Where(header => header.Visible).ToList();
 }
 
-<div class="@wrapperClass">
-    <table class="@tableClass">
-        @if (Model.Headers?.Any() == true)
+<div class="@wrapperClass" role="@(responsive ? "region" : null)" tabindex="@(responsive ? "0" : null)" aria-label="@(responsive ? "Scrollable data table" : null)">
+    <table class="@tableClass" aria-busy="@(Model.Loading ? "true" : "false")">
+        @if (Model.Loading)
+        {
+            <caption class="visually-hidden">Loading table data</caption>
+        }
+        @if (visibleHeaders.Count > 0)
         {
             <thead class="@theadClass">
                 <tr>
-                    @foreach (var header in Model.Headers)
+                    @foreach (var header in visibleHeaders)
                     {
                         var scope = "col";
-                        <th scope="@scope" class="@header.CssClass" @(string.IsNullOrEmpty(header.Width) ? "" : $"style=\"width: {header.Width}\"")>
+                        var thClass = header.CssClass;
+                        var widthClass = header.Width switch
+                        {
+                            "30px" => "w-col-30",
+                            "60px" => "w-col-60",
+                            "80px" => "w-col-80",
+                            "100px" => "w-col-100",
+                            "120px" => "w-col-120",
+                            "200px" => "w-col-200",
+                            _ => ""
+                        };
+                        if (!string.IsNullOrEmpty(widthClass))
+                        {
+                            thClass = string.IsNullOrEmpty(thClass) ? widthClass : thClass + " " + widthClass;
+                        }
+                        if (!string.IsNullOrEmpty(header.ResponsiveCssClass))
+                        {
+                            thClass = string.IsNullOrEmpty(thClass) ? header.ResponsiveCssClass : thClass + " " + header.ResponsiveCssClass;
+                        }
+                        <th scope="@scope" class="@thClass">
                             @header.Title
                         </th>
                     }
@@ -68,10 +93,10 @@
         <tbody>
             @if (Model.Loading)
             {
-                var colSpan = Model.Headers?.Count ?? 1;
+                var colSpan = Math.Max(visibleHeaders.Count, 1);
                 for (var i = 0; i < 5; i++)
                 {
-                    <tr class="skeleton-table-row">
+                    <tr class="skeleton-table-row" aria-hidden="true">
                         @for (var c = 0; c < colSpan; c++)
                         {
                             <td><div class="skeleton skeleton-text"></div></td>
@@ -84,18 +109,28 @@
                 @foreach (var row in Model.Rows)
                 {
                     var rowClass = row.CssClass ?? "";
-                    if (Model.Hover && !string.IsNullOrEmpty(rowClass))
+                    if (Model.Hover)
                     {
-                        rowClass += " hover-lift";
-                    }
-                    else if (Model.Hover)
-                    {
-                        rowClass = "hover-lift";
+                        rowClass = string.IsNullOrEmpty(rowClass) ? "ril-table-row-hover" : rowClass + " ril-table-row-hover";
                     }
                     <tr class="@rowClass">
-                        @foreach (var cell in row.Cells)
+                        @for (var i = 0; i < row.Cells.Count; i++)
                         {
+                            if (i < headers.Count && !headers[i].Visible)
+                            {
+                                continue;
+                            }
+                            var cell = row.Cells[i];
                             var cellClass = cell.CssClass ?? "";
+                            if (!string.IsNullOrEmpty(cell.ResponsiveCssClass))
+                            {
+                                cellClass = string.IsNullOrEmpty(cellClass) ? cell.ResponsiveCssClass : cellClass + " " + cell.ResponsiveCssClass;
+                            }
+                            // Also apply header's responsive class if cell doesn't have one
+                            if (i < headers.Count && !string.IsNullOrEmpty(headers[i].ResponsiveCssClass) && string.IsNullOrEmpty(cell.ResponsiveCssClass))
+                            {
+                                cellClass = string.IsNullOrEmpty(cellClass) ? headers[i].ResponsiveCssClass : cellClass + " " + headers[i].ResponsiveCssClass;
+                            }
                             var tag = cell.IsHeader ? "th" : "td";
                             var scopeAttr = cell.IsHeader ? " scope=\"row\"" : "";
                             <@tag class="@cellClass"@scopeAttr>@Html.Raw(cell.Content)</@tag>
@@ -105,7 +140,7 @@
             }
             else if (!string.IsNullOrEmpty(Model.EmptyMessage))
             {
-                var colSpan = Model.Headers?.Count ?? 1;
+                var colSpan = Math.Max(visibleHeaders.Count, 1);
                 <tr>
                     <td colspan="@colSpan" class="text-center text-muted py-4">@Model.EmptyMessage</td>
                 </tr>

@@ -48,11 +48,15 @@ public class CoDriversModel : PageModel
             People = resp?.items ?? new();
             _logger.LogInformation("DEBUG CoDrivers people count: {PeopleCount}", People.Count);
 
+            // Filtered count is the total count when searching, otherwise null (same as total)
+            var filteredCount = string.IsNullOrEmpty(SearchQuery) ? (int?)null : totalCount;
+
             Pager = new PagerModel
             {
                 Page = page,
                 PageSize = pageSize,
                 TotalCount = totalCount,
+                FilteredCount = filteredCount,
                 SearchQuery = SearchQuery,
                 PageName = "CoDrivers"
             };

@@ -10,7 +10,7 @@
 {
     Title = hasRally ? $"{Model.EventDate.Year} {Model.RallyName}" : "Entry List - Unseeded",
     Subtitle = hasRally ? "Entry List (Alphabetical by Driver)" : "Alphabetical by Driver",
-    TitleLevel = "h2"
+    TitleLevel = "h1"
 })
 @await Html.PartialAsync("_Breadcrumb", new BreadcrumbModel
 {
@@ -25,9 +25,9 @@
     Headers = new List<DataTableColumn>
     {
         new DataTableColumn { Title = "Driver", CssClass = "" },
-        new DataTableColumn { Title = "Co-Driver", CssClass = "" },
-        new DataTableColumn { Title = "Car", CssClass = "" },
-        new DataTableColumn { Title = "Registration", CssClass = "text-center" }
+        new DataTableColumn { Title = "Co-Driver", CssClass = "", ResponsiveCssClass = "d-mobile-none" },
+        new DataTableColumn { Title = "Car", CssClass = "", ResponsiveCssClass = "d-tablet-none" },
+        new DataTableColumn { Title = "Registration", CssClass = "text-center", ResponsiveCssClass = "d-tablet-none" }
     },
     Rows = Model.Entries.Select(e =>
     {

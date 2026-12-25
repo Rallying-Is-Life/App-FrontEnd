@@ -12,14 +12,14 @@
 {
     Title = "Crew Detail",
     Subtitle = !string.IsNullOrEmpty(Model.RallyName) ? $"{Model.EventDate.Year} {Model.RallyName}" : "Stage Times Detail",
-    TitleLevel = "h2"
+    TitleLevel = "h1"
 })
 <div class="card-modern p-4 mb-4">
     <div class="card mb-3">
         <div class="card-body">
             <div class="row">
                 <div class="col-md-6">
-                    <h4>
+                    <h2 class="h4">
                         @if (!string.IsNullOrEmpty(Model.DriverCountry))
                         {
                             <img src="@Model.GetFlagUrl(Model.DriverCountry)" class="flag-icon me-2 ril-flag-crew" alt="@Model.DriverCountry" />
@@ -34,7 +34,7 @@
                             }
                             @Model.CoDriverName
                         }
-                    </h4>
+                    </h2>
                     <p class="text-muted mb-1">Car #: <strong>@Model.RaceNumber</strong></p>
                     <p class="text-muted mb-1">Class: <strong>@Model.RaceClass</strong></p>
                     @if (Model.OverallPosition.HasValue)
@@ -96,23 +96,35 @@
                 
                 // Determine display status: if stage has a time, it's Completed; otherwise use API status
                 string displayStatus = "—";
-                string statusBadgeClass = "";
+                string statusBadgeVariant = "";
                 if (!isPenaltyOnly && !string.IsNullOrEmpty(s.Status))
                 {
                     if (s.TimeSeconds.HasValue)
                     {
                         displayStatus = "Completed";
-                        statusBadgeClass = "bg-success";
+                        statusBadgeVariant = "success";
                     }
                     else if (string.Equals(s.Status, "Running", StringComparison.OrdinalIgnoreCase))
                     {
                         displayStatus = "Running";
-                        statusBadgeClass = "bg-info";
+                        statusBadgeVariant = "primary";
                     }
                     else
                     {
                         displayStatus = s.Status;
-                        statusBadgeClass = StatusBadgeHelper.GetBadgeClass(s.Status).Replace("badge-", "bg-");
+                        var badgeClass = StatusBadgeHelper.GetBadgeClass(s.Status);
+                        statusBadgeVariant = badgeClass.Replace("badge-", "").Replace("bg-", "");
+                        // Map Bootstrap classes to our variants
+                        statusBadgeVariant = statusBadgeVariant switch
+                        {
+                            "success" => "success",
+                            "danger" => "danger",
+                            "warning" => "warning",
+                            "info" => "info",
+                            "primary" => "primary",
+                            "dark" => "dark",
+                            _ => "secondary"
+                        };
                     }
                 }
                 
@@ -126,7 +138,7 @@
                         new DataTableCell
                         {
                             Content = isPenaltyOnly ? "—" : (!string.IsNullOrEmpty(displayStatus)
-                                ? $"<span class=\"badge {statusBadgeClass}\">{displayStatus}</span>"
+                                ? $@"<span class=\""badge badge-{statusBadgeVariant}\\"">{displayStatus}</span>"
                                 : "—"),
                             CssClass = "text-center"
                         },
@@ -145,16 +157,16 @@
                         new DataTableCell
                         {
                             Content = s.BogeyTimeSeconds.HasValue
-                                ? $"<small>{Model.FormatStageTime(s.BogeyTimeSeconds)}</small>"
-                                  + (s.BogeyTimeHit == true ? "<span class=\"badge bg-warning text-dark\">Bogey Time Hit</span>" : "")
+                                ? $@"<small>{Model.FormatStageTime(s.BogeyTimeSeconds)}</small>"
+                                  + (s.BogeyTimeHit == true ? "<span class=\"badge badge-warning\">Bogey Time Hit</span>" : "")
                                 : "—",
                             CssClass = "text-center"
                         },
                         new DataTableCell
                         {
                             Content = s.MaxTimeSeconds.HasValue
-                                ? $"<small>{Model.FormatStageTime(s.MaxTimeSeconds)}</small>"
-                                  + (s.MaxTimeHit == true ? "<span class=\"badge bg-danger\">Max Time Hit</span>" : "")
+                                ? $@"<small>{Model.FormatStageTime(s.MaxTimeSeconds)}</small>"
+                                  + (s.MaxTimeHit == true ? "<span class=\"badge badge-danger\">Max Time Hit</span>" : "")
                                 : "—",
                             CssClass = "text-center"
                         }

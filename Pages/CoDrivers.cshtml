@@ -7,9 +7,18 @@
 }
 @await Html.PartialAsync("_PageHeader", new PageHeaderModel
 {
-    Title = "Co-Drivers",
+    PageType = "DIRECTORY",
+    EntityName = "Co-Drivers",
     Subtitle = "Directory of co-drivers.",
-    TitleLevel = "h2"
+    TitleLevel = "h1"
+})
+@await Html.PartialAsync("_DirectorySummary", new DirectorySummaryModel
+{
+    TotalCount = Model.Pager.TotalCount,
+    FilteredCount = Model.Pager.FilteredCount,
+    SearchQuery = Model.SearchQuery,
+    ClearUrl = "/CoDrivers",
+    EntityName = "Co-Drivers"
 })
 @await Html.PartialAsync("_SearchForm", new SearchFormModel
 {
