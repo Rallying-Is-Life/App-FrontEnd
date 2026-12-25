@@ -6,9 +6,18 @@
 }
 @await Html.PartialAsync("_PageHeader", new PageHeaderModel
 {
-    Title = "Rescue Units",
+    PageType = "DIRECTORY",
+    EntityName = "Rescue Units",
     Subtitle = "Directory of rescue units.",
-    TitleLevel = "h2"
+    TitleLevel = "h1"
+})
+@await Html.PartialAsync("_DirectorySummary", new DirectorySummaryModel
+{
+    TotalCount = Model.Pager.TotalCount,
+    FilteredCount = Model.Pager.FilteredCount,
+    SearchQuery = Model.SearchQuery,
+    ClearUrl = "/RescueUnits",
+    EntityName = "Rescue Units"
 })
 @await Html.PartialAsync("_SearchForm", new SearchFormModel
 {

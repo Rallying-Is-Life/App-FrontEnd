@@ -11,7 +11,7 @@
 {
     Title = hasRally ? $"{Model.EventDate.Year} {Model.RallyName}" : "Retirements",
     Subtitle = hasRally ? $"Retirements {(hasClassFilter ? $"— Class: {Model.ClassId}" : "")}" : "Did Not Finish",
-    TitleLevel = "h2"
+    TitleLevel = "h1"
 })
 @await Html.PartialAsync("_Breadcrumb", new BreadcrumbModel
 {
@@ -23,32 +23,34 @@
 })
 @if (Model.Entries.Any())
 {
-    <ul class="nav nav-tabs mb-3" role="tablist">
-        <li class="nav-item" role="presentation">
-            <a class="nav-link @(!hasClassFilter ? "active" : "")" href="/Retirements?id=@Model.RallyRowKey" role="tab">All Classes</a>
-        </li>
-        @{
-            var classes = Model.Entries.Where(e => !string.IsNullOrEmpty(e.RaceClass)).Select(e => e.RaceClass).Distinct().OrderBy(c => c);
-            foreach (var cls in classes)
-            {
-                var isActive = string.Equals(cls, Model.ClassId, StringComparison.OrdinalIgnoreCase);
-                <li class="nav-item" role="presentation">
-                    <a class="nav-link @(isActive ? "active" : "")" href="@App_FrontEnd.Helpers.ClassFilterUrl.PageUrl("/Retirements", Model.RallyRowKey, cls)" role="tab">Class @cls</a>
-                </li>
+    <nav aria-label="Retirement filters" class="mb-3">
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link @(!hasClassFilter ? "active" : "")" href="/Retirements?id=@Model.RallyRowKey" aria-current="@(!hasClassFilter ? "page" : null)">All Classes</a>
+            </li>
+            @{
+                var classes = Model.Entries.Where(e => !string.IsNullOrEmpty(e.RaceClass)).Select(e => e.RaceClass).Distinct().OrderBy(c => c);
+                foreach (var cls in classes)
+                {
+                    var isActive = string.Equals(cls, Model.ClassId, StringComparison.OrdinalIgnoreCase);
+                    <li class="nav-item">
+                        <a class="nav-link @(isActive ? "active" : "")" href="@App_FrontEnd.Helpers.ClassFilterUrl.PageUrl("/Retirements", Model.RallyRowKey, cls)" aria-current="@(isActive ? "page" : null)">Class @cls</a>
+                    </li>
+                }
             }
-        }
-    </ul>
+        </ul>
+    </nav>
 }
 
 @await Html.PartialAsync("_DataTable", new DataTableModel
 {
     Headers = new List<DataTableColumn>
     {
-        new DataTableColumn { Title = "Car #", CssClass = "text-center w-col-80" },
+        new DataTableColumn { Title = "Car #", CssClass = "text-center", Width = "80px" },
         new DataTableColumn { Title = "Driver", CssClass = "" },
-        new DataTableColumn { Title = "Co-Driver", CssClass = "" },
-        new DataTableColumn { Title = "Class", CssClass = "text-center w-col-100" },
-        new DataTableColumn { Title = "Stages Done", CssClass = "text-center w-col-100" },
+        new DataTableColumn { Title = "Co-Driver", CssClass = "", ResponsiveCssClass = "d-mobile-none" },
+        new DataTableColumn { Title = "Class", CssClass = "text-center", Width = "100px", ResponsiveCssClass = "d-tablet-none" },
+        new DataTableColumn { Title = "Stages Done", CssClass = "text-center", Width = "100px", ResponsiveCssClass = "d-tablet-none" },
         new DataTableColumn { Title = "Status / Reason", CssClass = "" }
     },
     Rows = Model.Entries.Select(e =>

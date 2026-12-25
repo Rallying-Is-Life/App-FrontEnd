@@ -12,14 +12,14 @@
 {
     Title = "Crew Detail",
     Subtitle = !string.IsNullOrEmpty(Model.RallyName) ? $"{Model.EventDate.Year} {Model.RallyName}" : "Stage Times Detail",
-    TitleLevel = "h2"
+    TitleLevel = "h1"
 })
 <div class="card-modern p-4 mb-4">
     <div class="card mb-3">
         <div class="card-body">
             <div class="row">
                 <div class="col-md-6">
-                    <h4>
+                    <h2 class="h4">
                         @if (!string.IsNullOrEmpty(Model.DriverCountry))
                         {
                             <img src="@Model.GetFlagUrl(Model.DriverCountry)" class="flag-icon me-2 ril-flag-crew" alt="@Model.DriverCountry" />
@@ -34,7 +34,7 @@
                             }
                             @Model.CoDriverName
                         }
-                    </h4>
+                    </h2>
                     <p class="text-muted mb-1">Car #: <strong>@Model.RaceNumber</strong></p>
                     <p class="text-muted mb-1">Class: <strong>@Model.RaceClass</strong></p>
                     @if (Model.OverallPosition.HasValue)
@@ -64,8 +64,7 @@
             {
                 new DataTableColumn { Title = "Stage", CssClass = "text-center w-col-60" },
                 new DataTableColumn { Title = "Stage Name", CssClass = "w-col-200" },
-                new DataTableColumn { Title = "Type", CssClass = "text-center w-col-100" },
-                new DataTableColumn { Title = "Time", CssClass = "text-center w-col-120" },
+                new DataTableColumn { Title = "Time (mm:ss)", CssClass = "text-center w-col-120" },
                 new DataTableColumn { Title = "Status", CssClass = "text-center w-col-100" },
                 new DataTableColumn { Title = "Ovr Pos", CssClass = "text-center w-col-80" },
                 new DataTableColumn { Title = "Cls Pos", CssClass = "text-center w-col-80" },
@@ -79,46 +78,95 @@
                 {
                     rowClass = "table-danger";
                 }
+                var isPenaltyOnly = s.StageSequence == 0 && 
+                                   (string.Equals(s.StageType, "RoadSection", StringComparison.OrdinalIgnoreCase) ||
+                                    string.Equals(s.StageType, "Service", StringComparison.OrdinalIgnoreCase));
+                
+                // For penalty-only entries, show penalty time in mm:ss format
+                string timeDisplay;
+                if (isPenaltyOnly && s.TotalPenaltySeconds > 0)
+                {
+                    var ts = TimeSpan.FromSeconds(s.TotalPenaltySeconds);
+                    timeDisplay = $"{ts.Minutes:D2}:{ts.Seconds:D2}";
+                }
+                else
+                {
+                    timeDisplay = Model.FormatStageTime(s.TimeSeconds);
+                }
+                
+                // Determine display status: if stage has a time, it's Completed; otherwise use API status
+                string displayStatus = "—";
+                string statusBadgeVariant = "";
+                if (!isPenaltyOnly && !string.IsNullOrEmpty(s.Status))
+                {
+                    if (s.TimeSeconds.HasValue)
+                    {
+                        displayStatus = "Completed";
+                        statusBadgeVariant = "success";
+                    }
+                    else if (string.Equals(s.Status, "Running", StringComparison.OrdinalIgnoreCase))
+                    {
+                        displayStatus = "Running";
+                        statusBadgeVariant = "primary";
+                    }
+                    else
+                    {
+                        displayStatus = s.Status;
+                        var badgeClass = StatusBadgeHelper.GetBadgeClass(s.Status);
+                        statusBadgeVariant = badgeClass.Replace("badge-", "").Replace("bg-", "");
+                        // Map Bootstrap classes to our variants
+                        statusBadgeVariant = statusBadgeVariant switch
+                        {
+                            "success" => "success",
+                            "danger" => "danger",
+                            "warning" => "warning",
+                            "info" => "info",
+                            "primary" => "primary",
+                            "dark" => "dark",
+                            _ => "secondary"
+                        };
+                    }
+                }
+                
                 return new DataTableRow
                 {
                     Cells = new List<DataTableCell>
                     {
-                        new DataTableCell { Content = $"SS{s.StageSequence}", CssClass = "text-center fw-bold" },
+                        new DataTableCell { Content = isPenaltyOnly ? "—" : $"SS{s.StageSequence}", CssClass = "text-center fw-bold" },
                         new DataTableCell { Content = s.StageName, CssClass = "" },
-                        new DataTableCell { Content = s.StageType, CssClass = "text-center" },
-                        new DataTableCell { Content = Model.FormatStageTime(s.TimeSeconds), CssClass = "text-center" },
+                        new DataTableCell { Content = timeDisplay, CssClass = "text-center" },
                         new DataTableCell
                         {
-                            Content = !string.IsNullOrEmpty(s.Status)
-                                ? StatusBadgeHelper.GetBadgeHtml(s.Status)
-                                : "—",
+                            Content = isPenaltyOnly ? "—" : (!string.IsNullOrEmpty(displayStatus)
+                                ? $@"<span class=\""badge badge-{statusBadgeVariant}\\"">{displayStatus}</span>"
+                                : "—"),
                             CssClass = "text-center"
                         },
                         new DataTableCell
                         {
-                            Content = s.OverallPosition.HasValue
+                            Content = isPenaltyOnly ? "—" : (s.OverallPosition.HasValue
                                 ? $"{s.OverallPosition}{Model.GetTrophyEmoji(s.OverallPosition.Value)}"
-                                : "—",
+                                : "—"),
                             CssClass = "text-center fw-bold"
                         },
                         new DataTableCell
                         {
-                            Content = s.ClassPosition.HasValue ? s.ClassPosition.ToString() : "—",
+                            Content = isPenaltyOnly ? "—" : (s.ClassPosition.HasValue ? s.ClassPosition.ToString() : "—"),
                             CssClass = "text-center fw-bold"
                         },
                         new DataTableCell
                         {
                             Content = s.BogeyTimeSeconds.HasValue
-                                ? $"<small>{Model.FormatStageTime(s.BogeyTimeSeconds)}</small>"
-                                  + (s.BogeyTimeHit == true ? "<span class=\"badge bg-warning text-dark\">Bogey Time Hit</span>" : "")
+                                ? $@"<small>{Model.FormatStageTime(s.BogeyTimeSeconds)}</small>"
+                                  + (s.BogeyTimeHit == true ? "<span class=\"badge badge-warning\">Bogey Time Hit</span>" : "")
                                 : "—",
                             CssClass = "text-center"
                         },
                         new DataTableCell
                         {
                             Content = s.MaxTimeSeconds.HasValue
-                                ? $"<small>{Model.FormatStageTime(s.MaxTimeSeconds)}</small>"
-                                  + (s.MaxTimeHit == true ? "<span class=\"badge bg-danger\">Max Time Hit</span>" : "")
+                                ? $@"<small>{Model.FormatStageTime(s.MaxTimeSeconds)}</small>"
+                                  + (s.MaxTimeHit == true ? "<span class=\"badge badge-danger\">Max Time Hit</span>" : "")
                                 : "—",
                             CssClass = "text-center"
                         }

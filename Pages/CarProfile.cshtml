@@ -5,36 +5,23 @@
 @{
     ViewData["Title"] = $"{Model.Make} {Model.Model}";
 }
-@await Html.PartialAsync("_PageHeader", new PageHeaderModel
+@await Html.PartialAsync("_ProfileHeader", new ProfileHeaderModel
 {
-    Title = "Car Profile",
-    Subtitle = $"{Model.Make} {Model.Model}",
-    TitleLevel = "h2",
+    PageType = "CAR",
+    EntityName = $"{Model.Make} {Model.Model}",
+    Subtitle = $"VRM: {Model.VRM}",
+    LogoUrl = CarLogoHelper.GetLogoUrl(Model.Make),
+    LogoAlt = Model.Make,
+    LogoCssClass = "ril-logo-car",
+    Badges = new List<ProfileBadge>
+    {
+        new ProfileBadge { Text = Model.DvlaStatusLabel, Variant = Model.DvlaStatusBadgeClass.Replace("bg-", "").Replace("badge-", ""), Size = "normal" }
+    },
     Actions = new List<PageHeaderAction>
     {
-        new PageHeaderAction
-        {
-            Text = Model.VRM,
-            CssClass = "reg-plate",
-            Url = "#"
-        }
+        new PageHeaderAction { Text = Model.VRM, CssClass = "reg-plate", Url = "#" }
     }
 })
-<div class="row align-items-center g-3 mb-3">
-    <div class="col">
-        <h3 class="mb-1">@Model.Make @Model.Model</h3>
-        <p class="card-text mb-0">VRM: @Model.VRM</p>
-    </div>
-    <div class="col-auto">
-        <!-- DVLA Status Badge -->
-        <span class="badge @Model.DvlaStatusBadgeClass fs-6 px-3 py-2 d-inline-flex align-items-center gap-2"
-              title="@Model.DvlaStatusLabel">
-            <span>@Model.DvlaStatusIcon</span>
-            <span>@Model.DvlaStatusLabel</span>
-        </span>
-    </div>
-</div>
-
 @if (Model.Rallies.Any())
 {
     @await Html.PartialAsync("_DataTable", new DataTableModel

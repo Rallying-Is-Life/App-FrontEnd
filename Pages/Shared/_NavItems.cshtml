@@ -1,0 +1,14 @@
+@using RallyingIsLife.Pages.Shared
+
+@model IEnumerable<NavItem>
+
+<ul class="nav flex-column">
+    @foreach (var item in Model)
+    {
+        <li class="nav-item @(item.IsActive ? "active" : "")">
+            <a class="nav-link @(item.IsActive ? "active" : "")" asp-area="" asp-page="@item.Url" aria-current="@(item.IsActive ? "page" : null)">
+                @item.Label
+            </a>
+        </li>
+    }
+</ul>

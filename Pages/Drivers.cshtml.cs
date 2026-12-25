@@ -45,11 +45,15 @@ public class DriversModel : PageModel
             var resp = await _apiClient.GetFromJsonAsync<PeopleResp>(itemsPath) ?? new();
             People = resp?.items ?? new();
 
+            // Filtered count is the total count when searching, otherwise null (same as total)
+            var filteredCount = string.IsNullOrEmpty(SearchQuery) ? (int?)null : totalCount;
+
             Pager = new PagerModel
             {
                 Page = page,
                 PageSize = pageSize,
                 TotalCount = totalCount,
+                FilteredCount = filteredCount,
                 SearchQuery = SearchQuery,
                 PageName = "Drivers"
             };

@@ -41,11 +41,15 @@ public class RecoveryUnitsModel : PageModel
             var pagedResp = await _apiClient.GetFromJsonAsync<PagedResponse<UnitItem>>(itemsPath);
             Units = pagedResp?.items ?? new List<UnitItem>();
 
+            // Filtered count is the total count when searching, otherwise null (same as total)
+            var filteredCount = string.IsNullOrEmpty(SearchQuery) ? (int?)null : totalCount;
+
             Pager = new PagerModel
             {
                 Page = page,
                 PageSize = pageSize,
                 TotalCount = totalCount,
+                FilteredCount = filteredCount,
                 SearchQuery = SearchQuery,
                 PageName = "RecoveryUnits"
             };

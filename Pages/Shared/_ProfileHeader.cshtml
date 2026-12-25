@@ -1,0 +1,121 @@
+@*
+  _ProfileHeader.cshtml
+  Extended page header for entity profile pages with logo/media, meta items, badges, and actions.
+  Usage:
+    @await Html.PartialAsync("_ProfileHeader", new ProfileHeaderModel
+    {
+        PageType = "DRIVER",
+        EntityName = "John Smith",
+        Subtitle = "Rally Driver from United Kingdom",
+        LogoUrl = "/media/drivers/john-smith.jpg",
+        LogoAlt = "John Smith",
+        MetaItems = new List<ProfileMetaItem>
+        {
+            new ProfileMetaItem { Label = "Nationality", Value = "British", FlagCode = "gb" },
+            new ProfileMetaItem { Label = "Events", Value = "42" }
+        },
+        Badges = new List<ProfileBadge>
+        {
+            new ProfileBadge { Text = "Active", Variant = "success" }
+        },
+        Actions = new List<PageHeaderAction>
+        {
+            new PageHeaderAction { Text = "Edit Profile", Url = "/Profile/Edit", CssClass = "btn btn-outline-primary btn-sm" }
+        },
+        Breadcrumb = new BreadcrumbModel { ... }
+    })
+*@
+@model App_FrontEnd.Pages.Shared.ProfileHeaderModel
+@{
+    var titleLevel = Model.TitleLevel ?? "h1";
+    var titleClass = Model.TitleClass ?? "mb-1";
+    var subtitleClass = Model.SubtitleClass ?? "text-muted fs-6 mb-0";
+    var containerClass = Model.ContainerClass ?? "card p-4 mb-4";
+
+    var entityName = Model.EntityName ?? Model.Title;
+    var eyebrowLabel = Model.EyebrowLabel ?? Model.PageType;
+    var hasEntityName = !string.IsNullOrEmpty(entityName);
+    var hasEyebrow = !string.IsNullOrEmpty(eyebrowLabel);
+    var hasSubtitle = !string.IsNullOrEmpty(Model.Subtitle);
+    var hasLogo = !string.IsNullOrEmpty(Model.LogoUrl);
+    var hasMeta = Model.MetaItems?.Any() == true;
+    var hasBadges = Model.Badges?.Any() == true;
+    var hasActions = Model.Actions?.Any() == true;
+}
+
+<div class="@containerClass">
+    <div class="row align-items-center g-3 mb-3">
+        <div class="col-auto">
+            @if (hasLogo)
+            {
+                <img src="@Model.LogoUrl" alt="@Model.LogoAlt" class="@Model.LogoCssClass" />
+            }
+            else if (!string.IsNullOrEmpty(Model.IconClass))
+            {
+                <i class="@Model.IconClass fs-1 @Model.IconColor"></i>
+            }
+        </div>
+        <div class="col">
+            @if (Model.HasEyebrow)
+            {
+                <span class="page-header__eyebrow text-uppercase text-muted small fw-semibold mb-1 d-block">@(Model.EyebrowLabel ?? Model.PageType)</span>
+            }
+            @if (!string.IsNullOrEmpty(entityName))
+            {
+                <h1 class="@titleClass">@entityName</h1>
+            }
+            @if (Model.Subtitle != null)
+            {
+                <p class="@subtitleClass">@Model.Subtitle</p>
+            }
+            @if (Model.MetaItems?.Any() == true)
+            {
+                <div class="profile-header__meta d-flex flex-wrap gap-3 mt-2">
+                    @foreach (var item in Model.MetaItems)
+                    {
+                        <div class="profile-meta-item">
+                            @if (!string.IsNullOrEmpty(item.FlagCode))
+                            {
+                                <img src="@App_FrontEnd.Helpers.FlagHelper.GetFlagUrl(item.FlagCode)" alt="@item.Label flag" class="ril-flag me-1" />
+                            }
+                            <span class="profile-meta-label text-muted small">@item.Label:</span>
+                            <span class="profile-meta-value fw-semibold">@item.Value</span>
+                        </div>
+                    }
+                </div>
+            }
+            @if (Model.Badges?.Any() == true)
+            {
+                <div class="profile-header__badges d-flex flex-wrap gap-2 mt-2">
+                    @foreach (var badge in Model.Badges)
+                    {
+                        <span class="badge @badge.CssClass">@badge.Text</span>
+                    }
+                </div>
+            }
+        </div>
+        <div class="col-auto d-flex flex-column align-items-end gap-2">
+            @if (Model.Actions?.Any() == true)
+            {
+                <div class="d-flex gap-2 flex-wrap">
+                    @foreach (var action in Model.Actions)
+                    {
+                        if (!string.IsNullOrEmpty(action.Url))
+                        {
+                            <a href="@action.Url" class="@action.CssClass">@action.Text</a>
+                        }
+                        else if (!string.IsNullOrEmpty(action.OnClick))
+                        {
+                            <button type="button" class="@action.CssClass" onclick="@action.OnClick">@action.Text</button>
+                        }
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    @if (Model.Breadcrumb != null)
+    {
+        @await Html.PartialAsync("_Breadcrumb", Model.Breadcrumb)
+    }
+</div>

@@ -1,6 +1,12 @@
 @*
   _PageHeader.cshtml
   Standardized page header with title, optional subtitle, and optional actions.
+  Supports entity-first heading hierarchy:
+    - PageType / EyebrowLabel: Page type as eyebrow label (e.g., "DRIVER", "RALLY", "CAR")
+    - EntityName: Primary H1 content (e.g., "John Smith", "2024 Plains Rally")
+    - Title: Falls back to EntityName if not explicitly set
+    - Subtitle: Optional description/context
+    - Actions: Optional action buttons
   Usage:
     @await Html.PartialAsync("_PageHeader", new PageHeaderModel
     {
@@ -18,14 +24,29 @@
     var titleClass = Model.TitleClass ?? "mb-1";
     var subtitleClass = Model.SubtitleClass ?? "text-muted fs-6 mb-0";
     var containerClass = Model.ContainerClass ?? "card p-4 mb-4";
+
+    // Entity-first heading hierarchy
+    var entityName = Model.EntityName ?? Model.Title;
+    var eyebrowLabel = Model.EyebrowLabel ?? Model.PageType;
+    var hasEntityName = !string.IsNullOrEmpty(entityName);
+    var hasEyebrow = !string.IsNullOrEmpty(eyebrowLabel);
+    var hasSubtitle = !string.IsNullOrEmpty(Model.Subtitle);
 }
 
 <div class="@containerClass">
-    @if (!string.IsNullOrEmpty(Model.Title))
+    @if (hasEyebrow)
+    {
+        <span class="page-header__eyebrow text-uppercase text-muted small fw-semibold mb-1 d-block">@eyebrowLabel</span>
+    }
+    @if (hasEntityName)
+    {
+        <@(titleLevel) class="@titleClass">@entityName</@(titleLevel)>
+    }
+    else if (!string.IsNullOrEmpty(Model.Title))
     {
         <@(titleLevel) class="@titleClass">@Model.Title</@(titleLevel)>
     }
-    @if (!string.IsNullOrEmpty(Model.Subtitle))
+    @if (hasSubtitle)
     {
         <p class="@subtitleClass">@Model.Subtitle</p>
     }

@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 using System.Linq;
-using App_FrontEnd.Helpers;
 using App_FrontEnd.Services;
 
 namespace App_FrontEnd.Pages;
@@ -20,8 +19,27 @@ public class RallyProfile : PageModel
     public List<StageInfo> Stages { get; set; } = new();
     public string? Country { get; set; }
     public string? Region { get; set; }
+    public string? CountryDisplay
+    {
+        get
+        {
+            if (!string.Equals(Country, "GB", StringComparison.OrdinalIgnoreCase))
+                return Country;
+
+            if (string.IsNullOrWhiteSpace(Region))
+                return "GB";
+
+            return Region.Trim().ToLowerInvariant() switch
+            {
+                "england" => "England",
+                "scot" or "scotland" => "Scotland",
+                "wales" => "Wales",
+                "n.ireland" or "northern ireland" or "ni" => "Northern Ireland",
+                _ => Region.Trim()
+            };
+        }
+    }
     public string? FlagCode { get; set; }
-    public string FlagUrl => FlagHelper.GetFlagUrl(FlagCode);
     public string? LogoUrl { get; set; }
     public string RallyRowKey { get; set; } = string.Empty;
 

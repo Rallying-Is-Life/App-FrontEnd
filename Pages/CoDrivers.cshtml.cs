@@ -36,19 +36,27 @@ public class CoDriversModel : PageModel
         {
             // Get total count
             var countPath = $"people?type=co-driver&countOnly=true{(string.IsNullOrEmpty(SearchQuery) ? "" : $"&q={Uri.EscapeDataString(SearchQuery)}")}";
+            _logger.LogInformation("DEBUG CoDrivers countPath: {Path}", countPath);
             var countResp = await _apiClient.GetFromJsonAsync<CountResp>(countPath);
             var totalCount = countResp?.count ?? 0;
+            _logger.LogInformation("DEBUG CoDrivers countResp count: {TotalCount}", totalCount);
 
             // Get paged items
             var itemsPath = $"people?type=co-driver&page={page}&pageSize={pageSize}{(string.IsNullOrEmpty(SearchQuery) ? "" : $"&q={Uri.EscapeDataString(SearchQuery)}")}";
+            _logger.LogInformation("DEBUG CoDrivers itemsPath: {Path}", itemsPath);
             var resp = await _apiClient.GetFromJsonAsync<PeopleResp>(itemsPath) ?? new();
             People = resp?.items ?? new();
+            _logger.LogInformation("DEBUG CoDrivers people count: {PeopleCount}", People.Count);
+
+            // Filtered count is the total count when searching, otherwise null (same as total)
+            var filteredCount = string.IsNullOrEmpty(SearchQuery) ? (int?)null : totalCount;
 
             Pager = new PagerModel
             {
                 Page = page,
                 PageSize = pageSize,
                 TotalCount = totalCount,
+                FilteredCount = filteredCount,
                 SearchQuery = SearchQuery,
                 PageName = "CoDrivers"
             };

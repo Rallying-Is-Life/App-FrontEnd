@@ -1,0 +1,32 @@
+@*
+  _CarLogo.cshtml
+  Standardized car manufacturer logo with link support.
+  Usage:
+    @await Html.PartialAsync("_CarLogo", new CarLogoModel
+    {
+        Make = "Ford",
+        Model = "Fiesta Rally3",
+        RowKey = "abc123"
+    })
+*@
+@model App_FrontEnd.Pages.Shared.CarLogoModel
+@{
+    var logoUrl = App_FrontEnd.Helpers.CarLogoHelper.GetLogoUrl(Model.Make);
+    var logoHtml = !string.IsNullOrEmpty(logoUrl)
+        ? $@"<img src=""{logoUrl}"" alt=""{Model.Make}"" class=""ril-logo-car ril-img-hide-on-error"" loading=""lazy"" /> "
+        : "";
+    var carName = $"{Model.Make} {Model.Model}";
+    var linkUrl = Model.RowKey != null ? $"/CarProfile?id={Model.RowKey}" : "#";
+}
+
+@if (!string.IsNullOrEmpty(Model.Make))
+{
+    <a class="text-decoration-none" href="@linkUrl">
+        @Html.Raw(logoHtml)
+        <strong>@Model.Make @Model.Model</strong>
+    </a>
+}
+else
+{
+    <span class="text-muted">Unknown car</span>
+}

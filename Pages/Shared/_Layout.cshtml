@@ -1,20 +1,37 @@
+@using RallyingIsLife.Pages.Shared
+@using Microsoft.AspNetCore.Mvc
+
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="auto">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>@ViewData["Title"] - Love Rallying</title>
-@if (App_FrontEnd.Helpers.SiteLogoHelper.IsConfigured)
-{
-    <link rel="icon" type="image/svg+xml" href="@App_FrontEnd.Helpers.SiteLogoHelper.GetFaviconUrl()" />
-    <link rel="apple-touch-icon" href="@App_FrontEnd.Helpers.SiteLogoHelper.GetFaviconUrl()" />
-}
-<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-<link rel="stylesheet" href="~/css/brand.css" asp-append-version="true" />
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Love Rallying</title>
+    @if (App_FrontEnd.Helpers.SiteLogoHelper.IsConfigured)
+    {
+        <link rel="icon" type="image/svg+xml" href="@App_FrontEnd.Helpers.SiteLogoHelper.GetFaviconUrl()" />
+        <link rel="apple-touch-icon" href="@App_FrontEnd.Helpers.SiteLogoHelper.GetFaviconUrl()" />
+    }
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/brand.css" asp-append-version="true" />
 </head>
 <body>
+    <!-- Skip link for keyboard navigation -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-toggleable-sm navbar border-bottom box-shadow mb-3 ril-nav" data-bs-theme="dark">
+
+    <!-- Mobile/Tablet header: drawer toggle, brand, theme toggle -->
+    <header id="mobile-header" class="d-lg-none">
+        <nav class="navbar navbar border-bottom box-shadow ril-nav" data-bs-theme="dark">
             <div class="container">
+                <!-- Off-canvas navigation toggle -->
+                <button id="drawer-toggle" class="btn btn-sm btn-outline-secondary" type="button" aria-label="Open navigation menu" aria-expanded="false">
+                    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <!-- Brand -->
                 <a class="navbar-brand d-flex align-items-center" asp-area="" asp-page="/Index">
                     @if (App_FrontEnd.Helpers.SiteLogoHelper.IsConfigured)
                     {
@@ -22,47 +39,132 @@
                     }
                     Love Rallying
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Index">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/CanHelp">Can You Help</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Statistics">Statistics</a></li>
-                        <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Directories</a>
-                        <ul class="dropdown-menu"><li><a class="dropdown-item" asp-area="" asp-page="/Cars">Cars</a></li><li><a class="dropdown-item" asp-area="" asp-page="/Clubs">Clubs</a></li>
-                        <li><a class="dropdown-item" asp-area="" asp-page="/Drivers">Drivers</a></li>
-                        <li><a class="dropdown-item" asp-area="" asp-page="/CoDrivers">Co-Drivers</a></li><li><a class="dropdown-item" asp-area="" asp-page="/Rallies">Rallies</a></li><li><a class="dropdown-item" asp-area="" asp-page="/RecoveryUnits">Recovery Units</a></li><li><a class="dropdown-item" asp-area="" asp-page="/RescueUnits">Rescue Units</a></li></ul></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/Privacy">Privacy</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-page="/About">About</a></li>
-                    </ul>
-                    <ul class="navbar-nav ms-auto">
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <li class="nav-item account-menu">
-                                <button class="account-menu__trigger" aria-expanded="false" aria-haspopup="true" aria-label="Account menu">
-                                    <span class="account-menu__avatar">@User.Identity?.Name?.Substring(0, 1).ToUpper()</span>
-                                </button>
-                                <div class="account-menu__dropdown" role="menu">
-                                    <a class="account-menu__item" href="/UserProfile" role="menuitem">My Profile</a>
-                                    <div class="account-menu__divider"></div>
-                                    <form action="/logout" method="post" class="d-inline" role="menuitem">
-                                        @Html.AntiForgeryToken()
-                                        <button type="submit" class="account-menu__item account-menu__item--danger w-100 text-start" style="border: none; background: none; padding: 0.625rem 1rem; font: inherit; cursor: pointer;">Sign out</button>
-                                    </form>
-                                </div>
-                            </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item"><a class="nav-link" href="/login">Sign in</a></li>
-                        }
-                    </ul>
-                    <button class="btn btn-sm btn-outline-secondary" id="themeToggle" aria-label="Toggle theme">Light/Dark</button>
-                </div>
+                <!-- Theme toggle -->
+                <button id="themeToggle" class="btn btn-sm btn-outline-secondary" type="button" aria-label="Toggle theme">
+                    <span class="theme-icon-light" aria-hidden="true">☀</span>
+                    <span class="theme-icon-dark" aria-hidden="true">🌙</span>
+                </button>
             </div>
         </nav>
     </header>
-    <div class="container"><main role="main" class="pb-3" id="main-content">@RenderBody()</main></div>
+
+    <!-- Main content area with sidebar and breadcrumb -->
+    <div class="layout-container">
+        @{
+            var currentPath = Context.Request.Path.Value ?? string.Empty;
+            var navItems = new List<NavItem>
+            {
+                new NavItem { Label = "Home", Url = "/Index", IsActive = currentPath.Equals("/Index", StringComparison.OrdinalIgnoreCase) || currentPath == "/" },
+                new NavItem { Label = "Can You Help", Url = "/CanHelp", IsActive = currentPath.Equals("/CanHelp", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Statistics", Url = "/Statistics", IsActive = currentPath.Equals("/Statistics", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Cars", Url = "/Cars", IsActive = currentPath.Equals("/Cars", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Clubs", Url = "/Clubs", IsActive = currentPath.Equals("/Clubs", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Drivers", Url = "/Drivers", IsActive = currentPath.Equals("/Drivers", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Co-Drivers", Url = "/CoDrivers", IsActive = currentPath.Equals("/CoDrivers", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Rallies", Url = "/Rallies", IsActive = currentPath.Equals("/Rallies", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Recovery Units", Url = "/RecoveryUnits", IsActive = currentPath.Equals("/RecoveryUnits", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Rescue Units", Url = "/RescueUnits", IsActive = currentPath.Equals("/RescueUnits", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "Privacy", Url = "/Privacy", IsActive = currentPath.Equals("/Privacy", StringComparison.OrdinalIgnoreCase) },
+                new NavItem { Label = "About", Url = "/About", IsActive = currentPath.Equals("/About", StringComparison.OrdinalIgnoreCase) }
+            };
+        }
+
+        <!-- Desktop sidebar: visible at 992px+ -->
+        <aside id="sidebar" class="sidebar d-lg-block">
+            <div class="container">
+                <!-- Sidebar brand: Love Rallying logo and name at top -->
+                <div class="sidebar-brand">
+                    <a class="d-flex align-items-center" asp-area="" asp-page="/Index" aria-label="Love Rallying - Home">
+                        @if (App_FrontEnd.Helpers.SiteLogoHelper.IsConfigured)
+                        {
+                            <img src="@App_FrontEnd.Helpers.SiteLogoHelper.GetLogoUrl()" alt="Love Rallying logo" class="me-2 ril-logo-site" />
+                        }
+                        <span class="sidebar-brand-text">Love Rallying</span>
+                    </a>
+                </div>
+                <nav class="ril-nav ril-nav-sidebar">
+                    @await Html.PartialAsync("_NavItems", navItems)
+                </nav>
+                <!-- Desktop account controls at bottom of sidebar -->
+                <div class="sidebar-account">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="account-menu">
+                            <button class="account-menu__trigger d-flex align-items-center w-100 justify-content-start" aria-expanded="false" aria-haspopup="true" aria-label="Account menu">
+                                <span class="account-menu__avatar me-2">@User.Identity?.Name?.Substring(0, 1).ToUpper()</span>
+                                <span>@User.Identity?.Name</span>
+                            </button>
+                            <div class="account-menu__dropdown" role="menu">
+                                <a class="account-menu__item" href="/UserProfile" role="menuitem">My Profile</a>
+                                <div class="account-menu__divider"></div>
+                                <form action="/logout" method="post" class="d-inline" role="menuitem">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="account-menu__item account-menu__item--danger account-menu__signout w-100 text-start">Sign out</button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-secondary w-100" href="/login">Sign in</a>
+                    }
+                </div>
+            </div>
+        </aside>
+
+        <!-- Mobile/tablet drawer: visible below 992px -->
+        <aside id="drawer" class="drawer">
+            <div class="drawer-content">
+                <button id="drawer-close" class="btn btn-sm btn-outline-secondary" aria-label="Close navigation"><span class="bi bi-x"></span></button>
+                <nav class="ril-nav">
+                    @await Html.PartialAsync("_NavItems", navItems)
+                </nav>
+                <!-- Mobile account controls at bottom of drawer -->
+                <div class="drawer-account">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="account-menu">
+                            <button class="account-menu__trigger d-flex align-items-center w-100 justify-content-start" aria-expanded="false" aria-haspopup="true" aria-label="Account menu">
+                                <span class="account-menu__avatar me-2">@User.Identity?.Name?.Substring(0, 1).ToUpper()</span>
+                                <span>@User.Identity?.Name</span>
+                            </button>
+                            <div class="account-menu__dropdown" role="menu">
+                                <a class="account-menu__item" href="/UserProfile" role="menuitem">My Profile</a>
+                                <div class="account-menu__divider"></div>
+                                <form action="/logout" method="post" class="d-inline" role="menuitem">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="account-menu__item account-menu__item--danger account-menu__signout w-100 text-start">Sign out</button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-secondary w-100" href="/login">Sign in</a>
+                    }
+                </div>
+            </div>
+        </aside>
+        <!-- Full-screen backdrop overlay (outside drawer) -->
+        <div id="drawer-overlay" class="drawer-overlay"></div>
+
+        <!-- Breadcrumb on interior pages -->
+        @await Html.PartialAsync("_Breadcrumb", new App_FrontEnd.Pages.Shared.BreadcrumbModel { ContainerClass = "mb-3", AriaLabel = "breadcrumb" })
+
+        <!-- Main content -->
+        <main role="main" class="pb-3" id="main-content">
+            <!-- Desktop theme toggle: top-right of main content area -->
+            <div class="d-none d-lg-block main-content-header">
+                <button id="themeToggleDesktop" class="btn btn-sm btn-outline-secondary" type="button" aria-label="Toggle theme">
+                    <span class="theme-icon-light" aria-hidden="true">☀</span>
+                    <span class="theme-icon-dark" aria-hidden="true">🌙</span>
+                </button>
+            </div>
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Footer -->
     <footer class="ril-footer border-top py-3">
         <div class="container">
             <ul class="footer-links">
@@ -72,9 +174,12 @@
             <div class="copyright">&copy; @DateTime.Now.Year - Love Rallying</div>
         </div>
     </footer>
+
+    <!-- Scripts -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/image-error-handling.js" asp-append-version="true"></script>
+    <script src="~/js/drawer.js" asp-append-version="true"></script>
     <script src="~/js/theme-toggle.js" asp-append-version="true"></script>
     <script src="~/js/account-menu.js" asp-append-version="true"></script>
     <script src="~/js/toast.js" asp-append-version="true"></script>

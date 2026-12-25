@@ -4,27 +4,26 @@
 @using App_FrontEnd.Helpers
 @using App_FrontEnd.Pages.Shared
 @{
-    ViewData["Title"] = $"{Model.FirstName} {Model.Surname}";
-}
-@await Html.PartialAsync("_PageHeader", new PageHeaderModel
-{
-    Title = "Person Profile",
-    Subtitle = $"{Model.FirstName} {Model.Surname}",
-    TitleLevel = "h2"
-})
-<div class="row align-items-center g-3 mb-3">
-    <div class="col">
-        <h3 class="mb-1">@Model.FirstName @Model.Surname</h3>
-        <p class="card-text mb-0">
-            Nationality: @Model.Nationality
-            @if (!string.IsNullOrEmpty(Model.FlagUrl))
-            {
-                <img src="@Model.FlagUrl" alt="Flag" class="ril-flag-inline" />
-            }
-        </p>
-    </div>
-</div>
+    var displayTitle = string.IsNullOrWhiteSpace(Model.DisplayName)
+        ? $"{Model.FirstName} {Model.Surname}".Trim()
+        : Model.DisplayName;
+    ViewData["Title"] = displayTitle;
 
+    var nationalityFlagUrl = FlagHelper.GetFlagUrl(Model.FlagCode);
+}
+@await Html.PartialAsync("_ProfileHeader", new ProfileHeaderModel
+{
+    EntityName = displayTitle,
+    LogoUrl = nationalityFlagUrl,
+    LogoAlt = Model.Nationality,
+    IconClass = "bi bi-person-circle",
+    IconColor = "text-primary",
+    MetaItems = new List<ProfileMetaItem>
+    {
+        new ProfileMetaItem { Label = "Nationality", Value = Model.Nationality, FlagCode = Model.FlagCode },
+        new ProfileMetaItem { Label = "Total Events", Value = Model.Events?.Count.ToString() ?? "0" }
+    }
+})
 @{
     var eventRows = new List<DataTableRow>();
     foreach (var e in Model.Events)
@@ -81,15 +80,15 @@
     {
         Headers = new List<DataTableColumn>
         {
-            new DataTableColumn { Title = "Year", CssClass = "" },
+            new DataTableColumn { Title = "Year", CssClass = "", ResponsiveCssClass = "d-tablet-none" },
             new DataTableColumn { Title = "Rally", CssClass = "" },
-            new DataTableColumn { Title = "Role", CssClass = "" },
-            new DataTableColumn { Title = "Partner", CssClass = "" },
-            new DataTableColumn { Title = "Car", CssClass = "" },
-            new DataTableColumn { Title = "VRM", CssClass = "" },
-            new DataTableColumn { Title = "Status", CssClass = "text-center" },
-            new DataTableColumn { Title = "Overall", CssClass = "text-center" },
-            new DataTableColumn { Title = "Class", CssClass = "text-center" }
+            new DataTableColumn { Title = "Role", CssClass = "", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Partner", CssClass = "", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Car", CssClass = "", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "VRM", CssClass = "", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Status", CssClass = "text-center", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Overall", CssClass = "text-center", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Class", CssClass = "text-center", ResponsiveCssClass = "d-tablet-none" }
         },
         Rows = eventRows,
         Responsive = true,

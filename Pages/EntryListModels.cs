@@ -106,6 +106,10 @@ namespace App_FrontEnd.Pages
         public double? MaxTimeSeconds { get; set; }
         public int? OverallPosition { get; set; }
         public int? ClassPosition { get; set; }
+        public int StagePenaltySeconds { get; set; }
+        public int RoadPenaltySeconds { get; set; }
+        public int ServicePenaltySeconds { get; set; }
+        public int TotalPenaltySeconds { get; set; }
     }
 
     public class CrewDetailResponse

@@ -15,117 +15,76 @@
     bool IsMultiDay = Model.EndDate.HasValue && Model.EndDate.Value != Model.EventDate;
     ViewData["Title"] = $"{Model.EventDate.Year} {Model.RallyName}";
 }
-@await Html.PartialAsync("_PageHeader", new PageHeaderModel
+@await Html.PartialAsync("_ProfileHeader", new ProfileHeaderModel
 {
-    Title = "Rally Profile",
-    Subtitle = $"{Model.EventDate.Year} {Model.RallyName}",
-    TitleLevel = "h2"
-})
-<div class="card-modern p-4 mb-4">
-    @if (!string.IsNullOrEmpty(Model.LogoUrl) && !string.IsNullOrEmpty(Model.RallyName) && Model.EventDate != null)
+    PageType = "RALLY",
+    EntityName = $"{Model.EventDate.Year} {Model.RallyName}",
+    Subtitle = DateDisplay,
+    LogoUrl = Model.LogoUrl,
+    LogoAlt = $"{Model.RallyName} logo",
+    LogoCssClass = "ril-logo-rally",
+    Badges = new List<ProfileBadge>
     {
-        <div class="text-center mb-3">
-            <img src="@Model.LogoUrl" alt="Rally logo" class="ril-logo-rally" />
-            <h2>@Model.EventDate.Year @Model.RallyName</h2>
-        </div>
+        new ProfileBadge { Text = Model.EntryCount > 0 ? "Completed" : "Upcoming", Variant = Model.EntryCount > 0 ? "success" : "info" }
+    },
+    MetaItems = new List<ProfileMetaItem>
+    {
+        new ProfileMetaItem { Label = "Length", Value = $"{Model.LengthKm} km" },
+        new ProfileMetaItem { Label = "Stages", Value = Model.StageCount.ToString() },
+        new ProfileMetaItem { Label = "Entries", Value = Model.EntryCount.ToString() },
+        new ProfileMetaItem { Label = "Finishers", Value = Model.FinishCount.ToString() },
+        new ProfileMetaItem { Label = "Retirements", Value = Model.RetireCount.ToString() },
+        new ProfileMetaItem { Label = "Country", Value = Model.CountryDisplay, FlagCode = Model.FlagCode }
+    },
+    Actions = new List<PageHeaderAction>
+    {
+        new PageHeaderAction { Text = "Entry List (Seeded)", Url = $"/EntryListSeeded?id={Model.RallyRowKey}", CssClass = "btn btn-outline-primary btn-sm" },
+        new PageHeaderAction { Text = "Entry List (Unseeded)", Url = $"/EntryListUnseeded?id={Model.RallyRowKey}", CssClass = "btn btn-outline-secondary btn-sm" },
+        new PageHeaderAction { Text = "Results", Url = $"/Leaderboard?id={Model.RallyRowKey}", CssClass = "btn btn-outline-success btn-sm" },
+        new PageHeaderAction { Text = "Stage Results", Url = $"/StageClassification?id={Model.RallyRowKey}", CssClass = "btn btn-outline-info btn-sm" }
     }
-
-    <div class="row g-3">
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-body">
-                    @if (!string.IsNullOrEmpty(Model.Website))
-                    {
-                        <p class="card-text"><a href="@(Model.Website.StartsWith("@url:") ? Model.Website.Substring(5).Trim('`') : Model.Website)" target="_blank">@(Model.Website.StartsWith("@url:") ? Model.Website.Substring(5).Trim('`') : Model.Website)</a></p>
-                    }
-                    <p class="card-text">
-                        <strong>Date:</strong> @DateDisplay
-                    </p>
-                    <p class="card-text">
-                        <strong>Length:</strong> @Model.LengthKm km
-                    </p>
-                    <p class="card-text">
-                        <strong>Stages:</strong> @Model.StageCount
-                    </p>
-                    <p class="card-text">
-                        <strong>Entries:</strong> @Model.EntryCount
-                    </p>
-                    <p class="card-text">
-                        <strong>Finishers:</strong> @Model.FinishCount
-                    </p>
-                    <p class="card-text">
-                        <strong>Retirements:</strong> @Model.RetireCount
-                    </p>
-                    @if (!string.IsNullOrEmpty(Model.Country))
-                    {
-                        <p class="card-text"><strong>Country:</strong> <span><img src="@Model.FlagUrl" alt="Flag" class="ril-flag-inline" /></span></p>
-                    }
-                    @if (Model.EntryCount > 0)
-                    {
-                        <div class="d-flex gap-2 flex-wrap mt-2">
-                            <a class="btn btn-sm btn-outline-primary" href="/EntryListSeeded?id=@Model.RallyRowKey">Entry List (Seeded)</a>
-                            <a class="btn btn-sm btn-outline-secondary" href="/EntryListUnseeded?id=@Model.RallyRowKey">Entry List (Unseeded)</a>
-                        </div>
-                    }
-                    @if (Model.FinishCount > 0 || Model.RetireCount > 0)
-                    {
-                        <div class="d-flex gap-2 flex-wrap mt-2">
-                            <a class="btn btn-sm btn-outline-success" href="/Leaderboard?id=@Model.RallyRowKey">Results</a>
-                            <a class="btn btn-sm btn-outline-info" href="/StageClassification?id=@Model.RallyRowKey">Stage Results</a>
-                        </div>
-                    }
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-body">
-                    @if (Model.Stages.Any())
-                    {
-                        @await Html.PartialAsync("_DataTable", new DataTableModel
-                        {
-                            Headers = new List<DataTableColumn>
-                            {
-                                new DataTableColumn { Title = "#", CssClass = "text-center w-col-60" },
-                                new DataTableColumn { Title = "Flag", CssClass = "text-center w-col-80" },
-                                new DataTableColumn { Title = "Leg", CssClass = "text-center w-col-80" },
-                                new DataTableColumn { Title = "Date", CssClass = "text-center w-col-120", Visible = IsMultiDay },
-                                new DataTableColumn { Title = "Stage Name", CssClass = "" },
-                                new DataTableColumn { Title = "Length", CssClass = "text-center w-col-100" }
-                            },
-                            Rows = Model.Stages.Select(s => new DataTableRow
-                            {
-                                Cells = new List<DataTableCell>
-                                {
-                                    new DataTableCell { Content = s.StageNumber.ToString(), CssClass = "text-center fw-bold" },
-                                    new DataTableCell { Content = !string.IsNullOrEmpty(s.FlagUrl) ? $"<img src=\"{s.FlagUrl}\" alt=\"Flag\" class=\"ril-flag\" />" : "—", CssClass = "text-center" },
-                                    new DataTableCell { Content = s.Leg, CssClass = "text-center" },
-                                    new DataTableCell { Content = s.StageDate.HasValue ? s.StageDate.Value.ToString("dd/MM/yyyy") : string.Empty, CssClass = "text-center" },
-                                    new DataTableCell { Content = s.StageName, CssClass = "" },
-                                    new DataTableCell { Content = s.StageLength.ToString(), CssClass = "text-center" }
-                                }
-                            }).ToList(),
-                            Responsive = true,
-                            Sm = true,
-                            Striped = true,
-                            Hover = true,
-                            Bordered = true,
-                            DarkHeader = true,
-                            Pager = null,
-                            EmptyMessage = "No stages found."
-                        })
-                    }
-                    else
-                    {
-                        @await Html.PartialAsync("_EmptyState", new EmptyStateModel
-                        {
-                            Title = "No stages found",
-                            Message = "No stage information available for this rally.",
-                            Icon = "🏁"
-                        })
-                    }
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+})
+@if (Model.Stages.Any())
+{
+    @await Html.PartialAsync("_DataTable", new DataTableModel
+    {
+        Headers = new List<DataTableColumn>
+        {
+            new DataTableColumn { Title = "#", CssClass = "text-center", Width = "60px", ResponsiveCssClass = "d-mobile-none" },
+            new DataTableColumn { Title = "Flag", CssClass = "text-center", Width = "80px", ResponsiveCssClass = "d-mobile-none" },
+            new DataTableColumn { Title = "Leg", CssClass = "text-center", Width = "80px", ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Date", CssClass = "text-center", Width = "120px", Visible = IsMultiDay, ResponsiveCssClass = "d-tablet-none" },
+            new DataTableColumn { Title = "Stage Name", CssClass = "" },
+            new DataTableColumn { Title = "Length", CssClass = "text-center", Width = "100px", ResponsiveCssClass = "d-tablet-none" }
+        },
+        Rows = Model.Stages.Select(s => new DataTableRow
+        {
+            Cells = new List<DataTableCell>
+            {
+                new DataTableCell { Content = s.StageNumber.ToString(), CssClass = "text-center fw-bold" },
+                new DataTableCell { Content = !string.IsNullOrEmpty(s.FlagUrl) ? $"<img src=\"{s.FlagUrl}\" alt=\"Flag\" class=\"ril-flag\" />" : "—", CssClass = "text-center" },
+                new DataTableCell { Content = s.Leg, CssClass = "text-center" },
+                new DataTableCell { Content = s.StageDate.HasValue ? s.StageDate.Value.ToString("dd/MM/yyyy") : string.Empty, CssClass = "text-center" },
+                new DataTableCell { Content = s.StageName, CssClass = "" },
+                new DataTableCell { Content = s.StageLength.ToString(), CssClass = "text-center" }
+            }
+        }).ToList(),
+        Responsive = true,
+        Sm = true,
+        Striped = true,
+        Hover = true,
+        Bordered = true,
+        DarkHeader = true,
+        Pager = null,
+        EmptyMessage = "No stages found."
+    })
+}
+else
+{
+    @await Html.PartialAsync("_EmptyState", new EmptyStateModel
+    {
+        Title = "No stages found",
+        Message = "No stage information available for this rally.",
+        Icon = "🏁"
+    })
+}

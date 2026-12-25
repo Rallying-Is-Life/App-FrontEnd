@@ -1,0 +1,41 @@
+@*
+  _SummaryCard.cshtml
+  Reusable summary metric card for the Home page dashboard.
+  Renders as a link when Url is provided, otherwise as a non-interactive card.
+*@
+@model App_FrontEnd.Pages.Shared.SummaryCardModel
+@{
+    var hasLink = !string.IsNullOrEmpty(Model.Url);
+    // Defensive: strip any stray quotes (literal or HTML-encoded) and whitespace from URL
+    var cleanUrl = hasLink
+        ? System.Net.WebUtility.HtmlDecode(Model.Url).Trim('"', '\'', ' ')
+        : "";
+    var tag = hasLink ? "a" : "div";
+    var linkClass = hasLink ? "text-decoration-none d-flex flex-column h-100" : "d-flex flex-column h-100";
+    var tabIndex = hasLink ? "0" : "-1";
+    var role = hasLink ? "link" : "";
+    var ariaLabel = Model.IsAvailable
+        ? Model.Title
+        : $"{Model.Title} unavailable";
+}
+
+<@tag class="summary-card @linkClass"
+      href="@(hasLink ? cleanUrl : null)"
+      role="@role"
+      tabindex="@tabIndex"
+      aria-label="@ariaLabel">
+    <div class="card-body text-center py-4 d-flex flex-column justify-content-between">
+        @if (!string.IsNullOrEmpty(Model.IconClass))
+        {
+            <i class="@Model.IconClass fs-1 summary-card-icon mb-2" aria-hidden="true"></i>
+        }
+        <div class="stat-value fw-bold fs-2 summary-card-value" aria-label="@ariaLabel">
+            @Model.Value
+        </div>
+        <div class="stat-label summary-card-label small mt-2">@Model.Title</div>
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <div class="stat-desc summary-card-desc small mt-1">@Model.Description</div>
+        }
+    </div>
+</@tag>

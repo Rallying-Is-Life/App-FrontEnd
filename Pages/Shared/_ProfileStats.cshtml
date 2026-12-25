@@ -1,0 +1,38 @@
+@*
+  _ProfileStats.cshtml
+  Grid of statistic cards for profile pages.
+  Usage:
+    @await Html.PartialAsync("_ProfileStats", new ProfileStatsModel
+    {
+        Stats = new List<StatCardData>
+        {
+            new StatCardData { Title = "Events", Value = "42", ProfileUrl = "/PersonProfile?id=123" },
+            new StatCardData { Title = "Wins", Value = "12", ProfileUrl = "/PersonProfile?id=123" },
+            new StatCardData { Title = "Podiums", Value = "28", ProfileUrl = "/PersonProfile?id=123" }
+        }
+    })
+*@
+@model App_FrontEnd.Pages.Shared.ProfileStatsModel
+@{
+    var containerClass = Model.ContainerClass ?? "row g-3";
+    var cardClass = "stat-card h-100";
+}
+
+@if (Model.Stats?.Any() == true)
+{
+    <div class="@containerClass">
+        @foreach (var stat in Model.Stats)
+        {
+            <div class="col-12 col-md-6 col-lg-4">
+                <Partial Name="_StatCard" Model="stat" />
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="text-center py-4 text-muted">
+        <div class="icon mb-2">📊</div>
+        <p class="mb-0">No statistics available</p>
+    </div>
+}
