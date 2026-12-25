@@ -10,7 +10,7 @@
 {
     Title = hasRally ? $"{Model.EventDate.Year} {Model.RallyName}" : "Entry List - Seeded",
     Subtitle = hasRally ? "Entry List (Seeded by Car Number)" : "Sorted by Car Number",
-    TitleLevel = "h2"
+    TitleLevel = "h1"
 })
 @await Html.PartialAsync("_Breadcrumb", new BreadcrumbModel
 {

@@ -23,16 +23,12 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         function openDropdown() {
-            dropdown.style.opacity = '1';
-            dropdown.style.visibility = 'visible';
-            dropdown.style.transform = 'translateY(0)';
+            dropdown.classList.add('show');
             trigger.setAttribute('aria-expanded', 'true');
         }
 
         function closeDropdown() {
-            dropdown.style.opacity = '0';
-            dropdown.style.visibility = 'hidden';
-            dropdown.style.transform = 'translateY(-8px)';
+            dropdown.classList.remove('show');
             trigger.setAttribute('aria-expanded', 'false');
         }
 

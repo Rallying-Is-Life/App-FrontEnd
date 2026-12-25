@@ -9,7 +9,7 @@
 {
     Title = "My Profile",
     Subtitle = "Manage your account settings",
-    TitleLevel = "h2"
+    TitleLevel = "h1"
 })
 <div class="card-modern p-4 mb-4">
     @if (!string.IsNullOrEmpty(Model.ErrorMessage))
@@ -69,7 +69,7 @@
         <hr />
 
         <div class="col-12">
-            <h5>Read-only Information</h5>
+            <h2 class="h5">Read-only Information</h2>
             <dl class="row">
                 <dt class="col-sm-3">Entra OID</dt>
                 <dd class="col-sm-9"><code>@Model.EntraOid</code></dd>

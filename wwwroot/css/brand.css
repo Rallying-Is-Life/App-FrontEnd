@@ -474,6 +474,17 @@ header {
   font-size: 1.4rem;
   letter-spacing: 0.02em;
 }
+
+/* Theme toggle icons follow the root theme without inline styles. */
+.theme-icon-dark {
+  display: none;
+}
+html[data-bs-theme="dark"] .theme-icon-light {
+  display: none;
+}
+html[data-bs-theme="dark"] .theme-icon-dark {
+  display: inline;
+}
 .ril-nav .nav-link {
   position: relative;
   font-weight: 500;
@@ -534,8 +545,7 @@ header {
   color: var(--bs-secondary-color);
 }
 
-/* ---- Hero ----
-   Markup: <section class="ril-hero" style="--ril-hero-image: url('/img/hero.jpg')"> */
+/* ---- Hero ---- */
 .ril-hero {
   position: relative;
   padding: clamp(3rem, 8vw, 6rem) 1.5rem;
@@ -718,6 +728,10 @@ header {
 }
 
 /* Image sizing for tables */
+.ril-img-hidden {
+  display: none !important;
+}
+
 .ril-table .ril-logo-car,
 .ril-table .ril-logo-car-inline {
   height: 20px;
@@ -1349,6 +1363,13 @@ header {
   background: rgba(220, 53, 69, 0.1);
   color: #dc3545;
 }
+.account-menu__signout {
+  border: 0;
+  background: none;
+  padding: 0.625rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
 
 /* ---- Breadcrumb ---- */
 .breadcrumb {
@@ -1388,6 +1409,7 @@ header {
 .invalid-feedback { color: #dc3545; }
 
 /* ---- Table column width utilities ---- */
+.w-col-30 { width: 30px !important; }
 .w-col-60 { width: 60px !important; }
 .w-col-80 { width: 80px !important; }
 .w-col-100 { width: 100px !important; }
@@ -1559,6 +1581,9 @@ header {
   color: var(--ril-accent-text);
   text-decoration: none;
 }
+.sidebar-account .account-menu__signout {
+  padding: 0.625rem 1rem;
+}
 .sidebar-account .account-menu__divider {
   border-top: 1px solid var(--ril-border);
   margin: 0.25rem 0;
@@ -1611,6 +1636,7 @@ header {
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     transform: translateX(-100%);
+    transition: transform 250ms ease;
     display: flex;
     flex-direction: column;
   }
@@ -1687,6 +1713,9 @@ header {
     color: var(--ril-accent-text);
     text-decoration: none;
   }
+  .drawer-account .account-menu__signout {
+    padding: 0.625rem 1rem;
+  }
   .drawer-account .account-menu__divider {
     border-top: 1px solid var(--ril-border);
     margin: 0.25rem 0;
@@ -1726,6 +1755,12 @@ header {
 
   body.drawer-open {
     overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    transition: none;
   }
 }
 

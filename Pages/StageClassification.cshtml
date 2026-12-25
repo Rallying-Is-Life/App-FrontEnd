@@ -34,7 +34,7 @@
 {
     Title = !string.IsNullOrEmpty(Model.RallyName) ? $"{Model.EventDate.Year} {Model.RallyName}" : "Stage Classification",
     Subtitle = (hasStageSelected ? $"— SS{Model.SelectedStageSeq}: {Model.SelectedStageName}" : "Select a stage to view classification") + (hasClassFilter ? $" — Class: {Model.ClassId}" : ""),
-    TitleLevel = "h2"
+    TitleLevel = "h1"
 })
 @await Html.PartialAsync("_Breadcrumb", new BreadcrumbModel
 {
@@ -65,24 +65,25 @@
     </div>
 }
 
-<div class="row mb-4">
-    <label class="form-label">Select Stage</label>
-    <select class="form-select" id="stageSelector" data-rally-row-key="@Model.RallyRowKey">
-        @Html.Raw(stageOptions.ToString())
-    </select>
-</div>
-
-@if (hasStageSelected && Model.Entries.Any())
-{
-    <div class="col-md-6 d-flex align-items-end">
-        <div class="w-100">
-            <label class="form-label">Filter by Class</label>
-            <select class="form-select" id="classFilter" data-rally-row-key="@Model.RallyRowKey">
-                @Html.Raw(classOptions.ToString())
+<div class="card p-3 mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-12 @(hasStageSelected && Model.Entries.Any() ? "col-md-6" : "")">
+            <label class="form-label" for="stageSelector">Select Stage</label>
+            <select class="form-select" id="stageSelector" data-rally-row-key="@Model.RallyRowKey">
+                @Html.Raw(stageOptions.ToString())
             </select>
         </div>
+        @if (hasStageSelected && Model.Entries.Any())
+        {
+            <div class="col-12 col-md-6">
+                <label class="form-label" for="classFilter">Filter by Class</label>
+                <select class="form-select" id="classFilter" data-rally-row-key="@Model.RallyRowKey">
+                    @Html.Raw(classOptions.ToString())
+                </select>
+            </div>
+        }
     </div>
-}
+</div>
 
 @if (hasStageSelected)
 {
